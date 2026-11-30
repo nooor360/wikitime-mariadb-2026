@@ -1,0 +1,13 @@
+# Local secrets
+.env
+
+# Python-generated files
+__pycache__/
+*.pyc
+.venv/
+
+# macOS-generated files
+.DS_Store
+
+# Local editor files
+.vscode/

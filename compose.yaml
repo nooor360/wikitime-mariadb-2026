@@ -1,0 +1,22 @@
+services:
+  db:
+    image: mariadb:11.8.10
+
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:?Set password in .env}
+      MARIADB_DATABASE: wikitime
+
+    ports:
+      - "127.0.0.1:3307:3306"
+
+    volumes:
+      - mariadb_data:/var/lib/mysql
+
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  mariadb_data:
