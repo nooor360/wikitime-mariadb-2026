@@ -163,6 +163,67 @@ def get_system_history(revision_id):
 
 
 # --------------------------------------------------
+# Controlled bitemporal correction experiment
+# --------------------------------------------------
+
+LAB_AS_OF_SQL = """
+SELECT
+    lab_id,
+    source_revision_id,
+    imported_editor,
+    valid_from,
+    valid_to
+FROM wiki_correction_lab
+FOR SYSTEM_TIME AS OF TIMESTAMP %s
+WHERE lab_id = 1
+  AND valid_from <= %s
+  AND valid_to > %s
+"""
+
+
+def get_lab_versions():
+    """Read both stored beliefs without changing the lab data."""
+
+    return execute_query(
+        """
+        SELECT
+            lab_id,
+            source_revision_id,
+            imported_editor,
+            valid_from,
+            valid_to,
+            ROW_START AS system_from,
+            ROW_END AS system_to
+        FROM wiki_correction_lab FOR SYSTEM_TIME ALL
+        WHERE lab_id = 1
+        ORDER BY ROW_START
+        """
+    )
+
+
+def get_lab_at_time(system_time, wikipedia_time):
+    """Ask what MariaDB knew then about a Wikipedia date."""
+
+    return execute_query(
+        LAB_AS_OF_SQL,
+        (system_time, wikipedia_time, wikipedia_time),
+    )
+
+
+def get_original_editor(revision_id):
+    """Read the unchanged original Wikipedia attribution."""
+
+    return execute_query(
+        """
+        SELECT editor_name
+        FROM wiki_revisions
+        WHERE revision_id = %s
+        """,
+        (revision_id,),
+    )
+
+
+# --------------------------------------------------
 # Interface styling
 # --------------------------------------------------
 
@@ -405,12 +466,13 @@ st.success(
 # Tabs
 # --------------------------------------------------
 
-article_tab, timeline_tab, system_tab, sql_tab = st.tabs(
+article_tab, timeline_tab, system_tab, sql_tab, lab_tab = st.tabs(
     [
         "📖 Historical Article",
         "🕒 Revision Timeline",
         "🗃️ Database History",
         "🧪 SQL Explorer",
+        "🔬 Bitemporal Lab",
     ]
 )
 
@@ -583,3 +645,267 @@ with sql_tab:
         "and valid_to > selected_time select the "
         "appropriate application-time interval."
     )
+
+
+# --------------------------------------------------
+# TAB 5: Controlled bitemporal correction
+# --------------------------------------------------
+
+with lab_tab:
+
+    st.subheader("Bitemporal Correction Lab")
+
+    st.write(
+        "This controlled experiment uses a real Wikipedia "
+        "revision, but deliberately introduces a typo in a "
+        "separate database table. MariaDB preserves what "
+        "we recorded before and after correcting it."
+    )
+
+    st.info(
+        "The typo is **simulated**. It was never an actual "
+        "Wikipedia edit. The original `wiki_revisions` "
+        "table has not been changed."
+    )
+
+    try:
+        lab_versions = get_lab_versions()
+
+    except pymysql.MySQLError as error:
+        st.warning(
+            "The bitemporal lab is not ready yet. "
+            "First run `sql/04_bitemporal_correction_lab.sql`, "
+            "then `sql/05_bitemporal_correction_results.sql`."
+        )
+        st.caption(f"Database response: {error}")
+
+    else:
+        before_version = next(
+            (
+                item for item in lab_versions
+                if "SIMULATED IMPORT ERROR"
+                in item["imported_editor"]
+            ),
+            None,
+        )
+
+        after_version = next(
+            (
+                item for item in reversed(lab_versions)
+                if "SIMULATED IMPORT ERROR"
+                not in item["imported_editor"]
+            ),
+            None,
+        )
+
+        if before_version is None or after_version is None:
+            st.warning(
+                "Both the incorrect and corrected versions "
+                "are needed to compare system-time viewpoints. "
+                "Run the two lab SQL files in order."
+            )
+
+            if lab_versions:
+                st.dataframe(lab_versions, hide_index=True)
+
+        else:
+            st.markdown("### Two different clocks")
+
+            st.write(
+                "**Wikipedia valid time** tells us which "
+                "revision applied on Wikipedia. "
+                "**MariaDB system time** tells us which "
+                "editor name our database believed at that point."
+            )
+
+            example_wikipedia_time = datetime(2026, 11, 20, 12)
+
+            if not (
+                before_version["valid_from"]
+                <= example_wikipedia_time
+                < before_version["valid_to"]
+            ):
+                example_wikipedia_time = (
+                    before_version["valid_from"]
+                    + (
+                        before_version["valid_to"]
+                        - before_version["valid_from"]
+                    ) / 2
+                )
+
+            wikipedia_date_column, wikipedia_time_column = (
+                st.columns(2)
+            )
+
+            with wikipedia_date_column:
+                lab_wikipedia_date = st.date_input(
+                    "Wikipedia validity date (UTC)",
+                    value=example_wikipedia_time.date(),
+                    key="lab_wikipedia_date",
+                )
+
+            with wikipedia_time_column:
+                lab_wikipedia_clock = st.time_input(
+                    "Wikipedia validity time (UTC)",
+                    value=example_wikipedia_time.time(),
+                    key="lab_wikipedia_clock",
+                )
+
+            lab_wikipedia_time = datetime.combine(
+                lab_wikipedia_date,
+                lab_wikipedia_clock,
+            )
+
+            # A timestamp inside each system-version interval,
+            # derived from actual database history on this machine.
+            before_system_time = (
+                before_version["system_from"]
+                + timedelta(microseconds=1)
+            )
+
+            after_system_time = (
+                after_version["system_from"]
+                + timedelta(microseconds=1)
+            )
+
+            try:
+                before_rows = get_lab_at_time(
+                    before_system_time,
+                    lab_wikipedia_time,
+                )
+
+                after_rows = get_lab_at_time(
+                    after_system_time,
+                    lab_wikipedia_time,
+                )
+
+                original_rows = get_original_editor(
+                    before_version["source_revision_id"]
+                )
+
+            except pymysql.MySQLError as error:
+                st.error(f"Bitemporal query failed: {error}")
+
+            else:
+                left, right = st.columns(2)
+
+                with left:
+                    with st.container(border=True):
+                        st.markdown("**Before the correction**")
+                        st.caption(
+                            "MariaDB system time: "
+                            f"{before_system_time} UTC"
+                        )
+
+                        if before_rows:
+                            st.code(
+                                before_rows[0]["imported_editor"],
+                                language="text",
+                            )
+                        else:
+                            st.warning(
+                                "No row was valid on Wikipedia "
+                                "at this selected time."
+                            )
+
+                with right:
+                    with st.container(border=True):
+                        st.markdown("**After the correction**")
+                        st.caption(
+                            "MariaDB system time: "
+                            f"{after_system_time} UTC"
+                        )
+
+                        if after_rows:
+                            st.code(
+                                after_rows[0]["imported_editor"],
+                                language="text",
+                            )
+                        else:
+                            st.warning(
+                                "No row was valid on Wikipedia "
+                                "at this selected time."
+                            )
+
+                if before_rows and after_rows:
+                    st.success(
+                        "Same Wikipedia validity period, "
+                        "different MariaDB system-time beliefs."
+                    )
+                else:
+                    st.info(
+                        "This is a useful boundary case: "
+                        "the selected Wikipedia time is "
+                        "outside the revision's validity interval."
+                    )
+
+                if original_rows:
+                    st.caption(
+                        "Actual Wikipedia editor for revision "
+                        f"#{before_version['source_revision_id']}: "
+                        f"{original_rows[0]['editor_name']}. "
+                        "The source record remains unchanged."
+                    )
+
+                st.markdown("### What MariaDB stored")
+
+                st.dataframe(
+                    lab_versions,
+                    hide_index=True,
+                    use_container_width=True,
+                )
+
+                st.caption(
+                    "The far-future `system_to` value on "
+                    "the last row is MariaDB's marker "
+                    "for the currently active version, "
+                    "not a future Wikipedia edit."
+                )
+
+                perspective = st.radio(
+                    "Inspect the SQL for a system-time viewpoint",
+                    ("Before correction", "After correction"),
+                    horizontal=True,
+                    key="lab_perspective",
+                )
+
+                inspection_time = (
+                    before_system_time
+                    if perspective == "Before correction"
+                    else after_system_time
+                )
+
+                system_as_text = inspection_time.strftime(
+                    "%Y-%m-%d %H:%M:%S.%f"
+                )
+
+                wikipedia_as_text = lab_wikipedia_time.strftime(
+                    "%Y-%m-%d %H:%M:%S.%f"
+                )
+
+                st.code(
+                    "SELECT imported_editor, valid_from, valid_to\n"
+                    "FROM wiki_correction_lab\n"
+                    "FOR SYSTEM_TIME AS OF TIMESTAMP "
+                    f"'{system_as_text}'\n"
+                    "WHERE lab_id = 1\n"
+                    f"  AND valid_from <= '{wikipedia_as_text}'\n"
+                    f"  AND valid_to > '{wikipedia_as_text}';",
+                    language="sql",
+                )
+
+                st.caption(
+                    "You can copy this query into the MariaDB "
+                    "client to reproduce the selected result. "
+                    "The app itself executes a parameterized query."
+                )
+
+                st.markdown("### Reproduce the experiment")
+
+                st.markdown(
+                    "Run `sql/04_bitemporal_correction_lab.sql` "
+                    "to seed the simulated mistake, then "
+                    "`sql/05_bitemporal_correction_results.sql` "
+                    "to correct it and verify both system-time "
+                    "versions. No Wikipedia source data is changed."
+                )
