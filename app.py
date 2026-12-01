@@ -852,7 +852,7 @@ with lab_tab:
                 st.dataframe(
                     lab_versions,
                     hide_index=True,
-                    use_container_width=True,
+                    width="stretch",
                 )
 
                 st.caption(
