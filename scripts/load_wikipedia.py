@@ -9,17 +9,20 @@ System time represents MariaDB's own record history.
 
 import getpass
 import json
+import os
 
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
 
 import pymysql
+from dotenv import load_dotenv
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 DATA_FILE = PROJECT_ROOT / "data" / "wiki_snapshot.json"
+load_dotenv(PROJECT_ROOT / ".env")
 
 
 def parse_timestamp(value):
@@ -50,13 +53,15 @@ def main():
     print("WikiTime Wikipedia Importer")
     print("---------------------------")
 
-    password = getpass.getpass(
-    "Enter your WikiTime loader password: "
-)
+    # Interactive use remains supported. Automated setup can use the
+    # same private .env file as the Streamlit app and integration tests.
+    password = os.getenv("WIKITIME_DB_PASSWORD") or getpass.getpass(
+        "Enter your WikiTime loader password: "
+    )
 
     connection = pymysql.connect(
         host="127.0.0.1",
-        port=3307,
+        port=int(os.getenv("WIKITIME_DB_PORT", "3307")),
         user="wikitime_loader",
         password=password,
         database="wikitime",
