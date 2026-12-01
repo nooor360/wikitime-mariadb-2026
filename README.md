@@ -1,63 +1,369 @@
 A project for area 3, "System-versioned tables: history for free" for the [MariaDB student database projects, 2026-09](https://mariadb.org/bachelor_hackathon_2026-09/).
 
-# WikiTime: A Bitemporal Wikipedia Time Machine
+# ⏳ WikiTime: A Bitemporal Wikipedia Time Machine
 
-## Project Overview
+**An interactive, reproducible MariaDB 11.8 tutorial using real Wikipedia revisions.**
 
-WikiTime is a MariaDB-based tutorial exploring historical data
-management using system-versioned tables and application-time periods.
+WikiTime lets a user choose a Wikipedia article and UTC date to view a saved historical revision. It then goes further: a controlled correction shows how the *same* Wikipedia-valid revision can have two different answers depending on **when MariaDB knew about the data**.
 
-The project will demonstrate how historical Wikipedia revisions can
-be stored, queried, and compared using MariaDB's temporal capabilities.
+The project demonstrates `WITH SYSTEM VERSIONING`, `FOR SYSTEM_TIME ALL`, `FOR SYSTEM_TIME AS OF`, `PERIOD FOR`, and `PARTITION BY SYSTEM_TIME`. It includes pinned source data, nine SQL files, a five-tab Streamlit interface, twelve automated tests, and reports based on actual observed results.
 
-## Development Environment
+## 1. Research questions and the two clocks
 
-- Database: MariaDB 11.8.10
-- Operating system: macOS 26.6.2
-- Architecture: Apple Silicon (ARM64)
-- Container environment: Docker Compose
-- Programming language: Python 3.13.7
+| Question | Clock | How it is answered |
+| --- | --- | --- |
+| Which saved Wikipedia revision applied on November 20, 2026? | **Wikipedia application/valid time** | `valid_from <= selected_time AND valid_to > selected_time` |
+| What editor did our database believe before a correction? | **MariaDB system time** | `FOR SYSTEM_TIME AS OF TIMESTAMP ...` |
+| What previous values did MariaDB keep after an update? | **Full system history** | `FOR SYSTEM_TIME ALL` and `ROW_START` / `ROW_END` |
+| Can historical rows be separated from current ones? | **System-time partitioning** | `PARTITION BY SYSTEM_TIME` and `EXPLAIN PARTITIONS` |
+| What storage cost accompanies retained history? | **Physical allocation** | Controlled versioned-versus-ordinary InnoDB experiment |
 
-## Current Progress
+**Critical timestamp distinction:** importing a Wikipedia edit from November into MariaDB in December does **not** make MariaDB's generated `ROW_START` a November timestamp. The original source edit time belongs in the **application-time period**. MariaDB system time represents when the *local database* recorded and later changed its knowledge. [Experiment 09 proves this trap](results/temporal_limitations_2026-12-01.md).
 
-The initial system-versioning demonstration has been completed.
+## 2. Quick start: reproduce from a fresh clone
 
-The introductory example demonstrates:
+Prerequisites: **Git, Docker Desktop (or Docker Engine with Compose), and Python 3.13**. The project was tested with **MariaDB 11.8.10** on Apple Silicon macOS. A local Docker database is sufficient; no hosted server is required.
 
-1. Creating a table with `WITH SYSTEM VERSIONING`.
-2. Inserting an article.
-3. Updating the article.
-4. Retrieving historical versions using `FOR SYSTEM_TIME ALL`.
-5. Retrieving an earlier version using `FOR SYSTEM_TIME AS OF`.
+### A. Clone and prepare Python
 
-The complete Wikipedia implementation and experiments are in progress.
+Open Terminal and run the commands below, pressing Return after each:
 
-## Running MariaDB
+```bash
+git clone https://github.com/nooor360/wikitime-mariadb-2026.git
+cd wikitime-mariadb-2026
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
-1. Install Docker Desktop.
-2. Copy `.env.example` to `.env`.
-3. Replace the placeholder password with a private password.
-4. Open Terminal in the project directory.
-5. Run:
+For Windows PowerShell, use `.venv\Scripts\Activate.ps1` instead of `source`. Dependencies are pinned in [`requirements.txt`](requirements.txt).
 
-   docker compose up -d
+### B. Set private passwords
 
-6. Check the database status:
+```bash
+cp .env.example .env
+```
 
-   docker compose ps
+Open the **new** `.env` file in a text editor. Replace both example password values with **two private passwords you choose**. For the standard setup, keep the port `3307`:
 
-MariaDB is accessible locally on port 3307.
+```dotenv
+MARIADB_ROOT_PASSWORD=choose_a_private_root_password
+WIKITIME_DB_PASSWORD=choose_a_private_loader_password
+WIKITIME_DB_PORT=3307
+```
 
-## Project Structure
+Do **not** commit `.env` or reveal passwords in screenshots; `.gitignore` excludes it. The MariaDB container creates the `wikitime` database and `wikitime_loader` account when initializing a *new* data volume. Python and the app use this database-specific account; the root account is only needed for administration and optional manual SQL experiments.
 
-- `compose.yaml`: MariaDB container configuration.
-- `sql/`: SQL examples and temporal database experiments.
-- `.env.example`: Example environment configuration.
+### C. Start MariaDB and bootstrap all data
+
+Open Docker Desktop, wait until the engine is running, then:
+
+```bash
+docker compose config --quiet
+docker compose up -d --wait
+docker compose ps
+python scripts/bootstrap_wikitime.py
+```
+
+Expected after the **first** successful import into an empty database:
+
+```text
+New revisions: 72
+Already present: 0
+Snapshot: 6 articles, 72 revisions.
+Correction lab: two versions; source untouched. PASS
+Bootstrap PASS: WikiTime is ready for its 12 existing tests.
+```
+
+The bootstrap creates missing schema, loads the committed Wikipedia JSON snapshot, performs the separate simulated correction and verifies its system history. It **does not delete tables or existing history** and refuses to overwrite a revision if its saved contents differ. Run it a second time to check repeatability: expected `New revisions: 0`, `Already present: 72`, and the same two correction versions.
+
+### D. Run automated tests
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Expected: **`Ran 12 tests`** followed by **`OK`**. The integration tests require a healthy running MariaDB container and configured `.env`.
+
+### E. Launch the interactive time machine
+
+```bash
+python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501
+```
+
+Open **http://127.0.0.1:8501**. Leave this Terminal process running while exploring the app. Press **Control+C** in that Terminal to stop Streamlit later. The database container can remain running.
+
+## 3. Guided demonstration: five tabs
+
+Choose **MariaDB** in the sidebar and set the main historical date to **2026-11-20 at 12:00 UTC**.
+
+| Tab | What to see |
+| --- | --- |
+| **Historical Article** | Revision **1386178565**, original editor **GreenC bot**, validity dates, text and Wikipedia source link |
+| **Revision Timeline** | Twelve imported revisions with editor names, edit comments and validity intervals |
+| **Database History** | MariaDB's system-time versions and timestamps |
+| **SQL Explorer** | Reproducible SQL examples for the selected article and date |
+| **Bitemporal Lab** | Before-and-after views of the *same* Wikipedia-valid revision, using live `FOR SYSTEM_TIME AS OF` queries |
+
+In **Bitemporal Lab** (which has its **own** date selector, independent of the main selector):
+
+1. Select **2026-11-20 at 12:00 UTC**. The before-correction card should show **`GreenC bto (SIMULATED IMPORT ERROR)`**, and the after-correction card **`GreenC bot`**. Both share the *same* Wikipedia validity interval.
+2. Switch **Before correction / After correction** under the SQL query. The `FOR SYSTEM_TIME AS OF` checkpoint changes. The checkpoints are derived from **your local MariaDB history**, not hardcoded from another machine.
+3. Change the **Lab's** date to **2026-11-16 at 12:00 UTC**. Both cards should say **`No row was valid on Wikipedia at this selected time.`** The full history table below still lists both system versions; it answers a different, unfiltered question.
+
+The typo is **entirely simulated in a separate lab table**; it was **never** an actual Wikipedia edit. The authentic `wiki_revisions` record stays `GreenC bot`.
+
+## 4. Architecture, schema and provenance
+
+```mermaid
+flowchart TD
+    A["Pinned MediaWiki JSON: 6 articles, 72 revisions"] --> B["Python importer and bootstrap"]
+    B --> C["wiki_articles and wiki_revisions"]
+    B --> D["wiki_correction_lab: simulated typo"]
+    C --> E["Streamlit: historical article and SQL"]
+    D --> E
+    C --> F["Tests and temporal experiments"]
+    D --> F
+```
+
+[`sql/02_bitemporal_schema.sql`](sql/02_bitemporal_schema.sql) defines:
+
+- `wiki_articles`: Wikipedia article ID, title and original URL.
+- `wiki_revisions`: real revision ID and article ID, editor, edit comment, article wikitext (`MEDIUMTEXT`), and Wikipedia `valid_from` / `valid_to` columns.
+
+The main table is created by the following SQL (also saved in the schema script):
+
+```sql
+CREATE TABLE IF NOT EXISTS wiki_revisions (
+    revision_id BIGINT NOT NULL PRIMARY KEY,
+    article_id BIGINT NOT NULL,
+    editor_name VARCHAR(255),
+    edit_comment TEXT,
+    content MEDIUMTEXT NOT NULL,
+    valid_from DATETIME(6) NOT NULL,
+    valid_to DATETIME(6) NOT NULL,
+    PERIOD FOR wikipedia_validity (valid_from, valid_to),
+    INDEX idx_article_validity (article_id, valid_from, valid_to)
+) ENGINE=InnoDB WITH SYSTEM VERSIONING;
+```
+
+The importer gives each revision a **half-open** Wikipedia interval **`[valid_from, valid_to)`**: from the real edit timestamp up to the *next imported* edit timestamp, or to the fixed snapshot cutoff for the last selected revision. Thus adjacent captured periods do not overlap at the boundary. All historical dates in WikiTime are treated as **UTC**.
+
+For versioned rows, MariaDB additionally maintains `ROW_START` (when the local database began storing that version) and `ROW_END` (when it was superseded). The far-future value `2106-02-07 ...` marks an **active** version, **not** a future Wikipedia edit.
+
+[`sql/04_bitemporal_correction_lab.sql`](sql/04_bitemporal_correction_lab.sql) defines the independent `wiki_correction_lab` with both `PERIOD FOR` and `WITH SYSTEM VERSIONING`. This combines the two clocks without changing authentic Wikipedia metadata.
+
+### Source data and attribution
+
+The committed [`data/wiki_snapshot.json`](data/wiki_snapshot.json) contains **twelve revisions each** for **MariaDB, Herman Hollerith, Relational database, SQL, IBM and Bremen**: 72 total. Each saved entry includes a real Wikipedia revision ID, UTC edit timestamp, editor, edit summary and wikitext. The sampling cutoff is **2026-11-30 00:00:00 UTC**.
+
+Data originates from the [English Wikipedia MediaWiki Action API](https://en.wikipedia.org/w/api.php). Source histories, contributor attribution and the Wikipedia **CC BY-SA 4.0** terms are explained in [`data/README.md`](data/README.md). Wikipedia text belongs to its original contributors.
+
+**Why pin data?** Normal setup loads the committed snapshot rather than asking a changing online API for history. The optional [`scripts/fetch_wikipedia.py`](scripts/fetch_wikipedia.py) can regenerate a sample for research, but it can **overwrite** that JSON snapshot and may return different results if Wikipedia edits have since been hidden or removed. Do not run it during a standard reproduction. Twelve selected revisions per article are **not** a complete archive.
+
+## 5. Copyable SQL: the two clocks
+
+### A. Which revision was valid on Wikipedia at noon on November 20?
+
+```sql
+SELECT revision_id, editor_name, valid_from, valid_to
+FROM wiki_revisions
+WHERE article_id = (SELECT article_id FROM wiki_articles WHERE title = 'MariaDB')
+  AND valid_from <= '2026-11-20 12:00:00'
+  AND valid_to > '2026-11-20 12:00:00';
+```
+
+Expected: revision **1386178565**, editor **GreenC bot**, valid from `2026-11-17 03:34:02` until (excluding) `2026-11-22 15:52:33` UTC.
+
+### B. What versions did MariaDB retain after the correction?
+
+```sql
+SELECT imported_editor, valid_from, valid_to,
+       ROW_START AS system_from, ROW_END AS system_to
+FROM wiki_correction_lab FOR SYSTEM_TIME ALL
+WHERE lab_id = 1
+ORDER BY ROW_START;
+```
+
+Expected: **two** versions (simulated typo, then correction) and **identical Wikipedia validity dates**.
+
+### C. What did MariaDB believe *before* the correction?
+
+```sql
+SET @before_correction = (
+    SELECT DATE_ADD(ROW_START, INTERVAL 1 MICROSECOND)
+    FROM wiki_correction_lab FOR SYSTEM_TIME ALL
+    WHERE lab_id = 1
+      AND imported_editor = 'GreenC bto (SIMULATED IMPORT ERROR)'
+    LIMIT 1
+);
+
+SELECT imported_editor, valid_from, valid_to
+FROM wiki_correction_lab
+FOR SYSTEM_TIME AS OF TIMESTAMP @before_correction
+WHERE lab_id = 1
+  AND valid_from <= '2026-11-20 12:00:00'
+  AND valid_to > '2026-11-20 12:00:00';
+
+SELECT imported_editor, valid_from, valid_to
+FROM wiki_correction_lab
+WHERE lab_id = 1
+  AND valid_from <= '2026-11-20 12:00:00'
+  AND valid_to > '2026-11-20 12:00:00';
+```
+
+The historical system-time query returns the **old typo**, while the current query returns **GreenC bot**. The Wikipedia-valid instant is identical in both. See the saved [`sql/05_bitemporal_correction_results.sql`](sql/05_bitemporal_correction_results.sql) for a scripted verification.
+
+## 6. Actual experiments and findings
+
+The following observations were recorded **December 1, 2026**. System timestamps and UUIDs are database-specific; none of these numbers is presented as a general performance guarantee.
+
+| Experiment and report | Observed result | Finding |
+| --- | --- | --- |
+| [Fresh-volume setup](results/fresh_install_2026-12-01.md) | Separate new database: **72 new / 0 existing** revisions; **12/12 tests PASS**; repeat bootstrap **0 new / 72 existing**; five-tab app worked | Repeatability on a fresh Docker volume **on the same Mac** (not a different-computer validation) |
+| [Logical history growth](results/history_growth_2026-12-01.md) | **1,000 current rows** after three updates; versioned table contains **4,000 total versions**; ordinary control still **1,000 current rows** | MariaDB automatically retained **3,000 superseded versions** |
+| [Physical storage](results/history_growth_2026-12-01.md) | **17.004 MiB** versioned vs **9.004 MiB** ordinary allocated tablespaces = **8.000 MiB more** (roughly **88.85%** in this run) | Measured tablespace allocation difference, **not** a universal storage ratio or exactly 8 MiB of historical text |
+| [History partitioning](results/system_time_partitioning_2026-12-01.md) | One current + two historical versions; `EXPLAIN PARTITIONS` selects **`p_current`** for current-only and **`p_history,p_current`** for `FOR SYSTEM_TIME ALL`; **PASS** | Separation and optimizer partition selection, **not** a timed speedup |
+| [Timestamp trap / boundaries](results/temporal_limitations_2026-12-01.md) | Wikipedia-valid lookup on Nov 20: **1**; using Nov 20 as database `AS OF`: **0**; half-open boundaries **0,1,1,0**; correction history **PASS** | Wikipedia edit time differs from MariaDB import time; boundaries are inclusive-start/exclusive-end |
+
+The storage study uses **separate synthetic tables** with 1,000-character payloads to isolate versioning; it does not change the 72 Wikipedia records. The InnoDB tablespace measurement includes allocated pages, metadata, possible free space, and indexes. Initial `information_schema.TABLES` byte estimates were stale and were not treated as physical usage. **No controlled latency benchmark was conducted.**
+
+### Run a SQL experiment
+
+For example, to run the **read-only** timestamp-trap and boundary experiment on the standard database:
+
+```bash
+docker compose cp sql/09_temporal_limitations_readonly.sql db:/tmp/09_temporal_limitations_readonly.sql
+docker compose exec db mariadb -u root -p
+```
+
+Enter your private `MARIADB_ROOT_PASSWORD`. At the MariaDB prompt, enter:
+
+```sql
+SOURCE /tmp/09_temporal_limitations_readonly.sql;
+exit;
+```
+
+For another experiment, substitute its filename in both the `docker compose cp` command and the `SOURCE` command. The bootstrap has already run the correction scripts (`04`, `05`) as needed; the regular interactive demo does not require repeating them.
+
+| Script | Purpose | Database effect |
+| --- | --- | --- |
+| [`01_system_time_demo.sql`](sql/01_system_time_demo.sql) | Small introductory system-time example | Creates/updates demo rows |
+| [`02_bitemporal_schema.sql`](sql/02_bitemporal_schema.sql) | Wikipedia main schema | Creates missing schema and tables |
+| [`03_historical_queries.sql`](sql/03_historical_queries.sql) | Time-oriented query examples | Read-only |
+| [`04_bitemporal_correction_lab.sql`](sql/04_bitemporal_correction_lab.sql) | Seed separate simulated import mistake | Creates/seeds lab if missing |
+| [`05_bitemporal_correction_results.sql`](sql/05_bitemporal_correction_results.sql) | Correct mistake and verify two versions | Updates lab only if typo is current |
+| [`06_history_growth_lab.sql`](sql/06_history_growth_lab.sql) | Versioned versus ordinary synthetic history | Adds and updates synthetic lab rows |
+| [`07_storage_measurements.sql`](sql/07_storage_measurements.sql) | Physical metadata and exact logical counts | Read-only |
+| [`08_system_time_partition_lab.sql`](sql/08_system_time_partition_lab.sql) | Partitioned current/history demonstration | Adds and updates separate lab rows |
+| [`09_temporal_limitations_readonly.sql`](sql/09_temporal_limitations_readonly.sql) | Timestamp trap, boundaries, corrections | Read-only |
+
+Scripts `06` and `08` generate a **new UUID each run** rather than removing prior experiments. Repeated runs therefore accumulate rows and may alter disk allocation/partition counts. For a strict new-run storage comparison, start with a truly fresh database and record the initial state.
+
+### Optional: test a separate fresh database volume
+
+The December 1 verification used another Compose project and port **3308**, without touching the original container on **3307**. First check whether that name is unused:
+
+```bash
+docker compose -p wikitime_freshcheck1 ps -a
+docker volume ls --filter name=wikitime_freshcheck1
+```
+
+Proceed with the following **only if both lists are empty**. Otherwise choose a fresh project name **and** unused port and adapt every command:
+
+```bash
+WIKITIME_DB_PORT=3308 docker compose -p wikitime_freshcheck1 up -d --wait
+WIKITIME_DB_PORT=3308 python scripts/bootstrap_wikitime.py
+WIKITIME_DB_PORT=3308 python -m unittest discover -s tests -v
+WIKITIME_DB_PORT=3308 python scripts/bootstrap_wikitime.py
+```
+
+The first bootstrap should report **72 new revisions**, the second **0**. Optionally run a second Streamlit app:
+
+```bash
+WIKITIME_DB_PORT=3308 python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8502
+```
+
+Open **http://127.0.0.1:8502**. The database experiments documented in [`results/fresh_install_2026-12-01.md`](results/fresh_install_2026-12-01.md) intentionally **preserved both data volumes**.
+
+## 7. Automated test coverage
+
+The committed tests provide **12 automated functional and integrity checks**:
+
+- [`tests/test_snapshot.py`](tests/test_snapshot.py): exactly six articles and 72 unique, complete, ordered revisions, with positive-duration validity periods.
+- [`tests/test_mariadb_integration.py`](tests/test_mariadb_integration.py): MariaDB versioning and schema exist; database rows match the pinned JSON; validity intervals are contiguous/nonoverlapping; start/end boundaries; two correction viewpoints; source metadata preserved; no lab match outside the revision interval.
+
+The 12 tests passed on the development database and a newly initialized Docker volume. This demonstrates functional correctness in those environments, **not** production-scale throughput or universal portability.
+
+## 8. Trade-offs, limitations, and what this feature replaces
+
+Without system versioning, a developer would typically use **application-written audit rows, custom history tables, or triggers** to retain prior values. MariaDB captures superseded versions on updates and exposes SQL for historical reconstruction. But the application must still distinguish source validity from database recording time.
+
+1. **Import-time trap:** old Wikipedia edits imported today do not receive old MariaDB system timestamps. WikiTime correctly stores their edit dates in the application-time period.
+2. **Limited historical coverage:** six selected articles, twelve sampled revisions each, fixed cutoff. Outside the sampled interval, a missing match does **not** prove Wikipedia lacked content.
+3. **Storage overhead:** automatic history increases retained versions and tablespace allocation. The one-run 8 MiB result is workload-specific.
+4. **Retention/partitioning:** current/history partitions can aid access and administration; they do not automatically cap storage. Purging history destroys evidence and is **not** performed by this project.
+5. **Current-version sentinel:** MariaDB's far-future `ROW_END` marks an open-ended *system* version, not a future Wikipedia action.
+6. **Versioning modes:** these labs use ordinary timestamp-based system versioning; transaction-precise versioning and its incompatibility with `PARTITION BY SYSTEM_TIME` are not implemented here.
+7. **Scope of validation:** no formal security audit, production concurrency test, controlled query-latency benchmark, or independent second-computer clone test was completed. The fresh-volume test was performed on the same developer Mac.
+8. **Live Wikipedia may change:** future API fetches can differ if edits are suppressed or removed. The committed snapshot is the reproducible baseline; content requires contributor attribution.
+
+For detailed evidence and caveats, read the [temporal limitations](results/temporal_limitations_2026-12-01.md), [storage growth](results/history_growth_2026-12-01.md), and [partitioning](results/system_time_partitioning_2026-12-01.md) reports.
+
+## 9. Troubleshooting and data safety
+
+| Problem | Safe next step |
+| --- | --- |
+| `docker: command not found` or engine unavailable | Install/open Docker Desktop (Apple Silicon edition for M-series Macs); check `docker compose ps` |
+| Password variable missing | Check `.env` beside `compose.yaml`; replace both placeholders |
+| New database is unhealthy | Allow it to initialize; inspect `docker compose ps` and `docker compose logs db` |
+| Python `Access denied` | Verify private `.env`, port and account. Changing container password variables **does not recreate users in an already initialized volume** |
+| Port `3307` already used | Choose an available host port in `WIKITIME_DB_PORT`; keep Compose, Python, tests and app consistent |
+| Historical query shows no row | Check the article's sampled coverage; the Bitemporal Lab has a **separate date selector** |
+| Streamlit says `use_container_width` is deprecated | Observed warning in this version; the tested UI still worked |
+| `ModuleNotFoundError` | Activate `.venv` and rerun `python -m pip install -r requirements.txt` |
+
+**Protect your work:** do **not** use `docker compose down -v`, delete named volumes, or reset the database as a routine fix. Those operations can permanently erase system history. Plain `docker compose stop` stops containers without deliberately deleting the named data volume.
+
+## 10. Repository map
+
+```text
+WikiTime/
+├── README.md
+├── compose.yaml                 # MariaDB 11.8.10, local port, healthcheck
+├── .env.example                 # Public credential placeholders
+├── requirements.txt             # Pinned Python dependencies
+├── app.py                       # Five Streamlit tabs
+├── data/
+│   ├── README.md                # Source attribution and license
+│   └── wiki_snapshot.json       # Pinned real Wikipedia revisions
+├── scripts/
+│   ├── fetch_wikipedia.py       # Optional live snapshot retrieval
+│   ├── load_wikipedia.py        # Snapshot importer
+│   └── bootstrap_wikitime.py    # Safe repeatable setup and lab
+├── sql/                         # Nine numbered SQL files
+├── tests/
+│   ├── test_snapshot.py
+│   └── test_mariadb_integration.py
+└── results/
+    ├── history_growth_2026-12-01.md
+    ├── system_time_partitioning_2026-12-01.md
+    ├── fresh_install_2026-12-01.md
+    └── temporal_limitations_2026-12-01.md
+```
+
+## 11. Sources and documentation
+
+- [MariaDB Foundation: 2026 student database projects, Area 3](https://mariadb.org/bachelor_hackathon_2026-09/)
+- [MariaDB: System-Versioned Tables](https://mariadb.com/docs/server/reference/sql-structure/temporal-tables/system-versioned-tables)
+- [MariaDB: Application-Time Periods](https://mariadb.com/docs/server/reference/sql-structure/temporal-tables/application-time-periods)
+- [MariaDB: Bitemporal Tables](https://mariadb.com/docs/server/reference/sql-structure/temporal-tables/bitemporal-tables)
+- [MariaDB: InnoDB tablespace metadata](https://mariadb.com/docs/server/reference/system-tables/information-schema/information-schema-tables/information-schema-innodb-tables/information-schema-innodb_sys_tablespaces-table)
+- [MediaWiki Action API](https://www.mediawiki.org/wiki/API:Main_page)
+- [Wikipedia source histories and contributor attribution](data/README.md)
 
 ## Authors
 
-Nour Nail, Jessica Nasser, Alda Mohammed, Aya Kedadria.
+**Nour Nail, Jessica Nasser, Alda Mohammed, Aya Kedadria.**
 
-## Status
-
-Work in progress.
+WikiTime is an educational MariaDB Area 3 demonstration, not a live or complete Wikipedia archival service.
