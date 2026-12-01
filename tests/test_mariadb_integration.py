@@ -41,7 +41,7 @@ class MariaDBIntegrationTests(unittest.TestCase):
 
         cls.connection = pymysql.connect(
             host="127.0.0.1",
-            port=3307,
+            port=int(os.getenv("WIKITIME_DB_PORT", "3307")),
             user="wikitime_loader",
             password=password,
             database="wikitime",
