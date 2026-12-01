@@ -5,6 +5,8 @@ services:
     environment:
       MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:?Set password in .env}
       MARIADB_DATABASE: wikitime
+      MARIADB_USER: wikitime_loader
+      MARIADB_PASSWORD: ${WIKITIME_DB_PASSWORD:?Set loader password in .env}
 
     ports:
       - "127.0.0.1:3307:3306"
