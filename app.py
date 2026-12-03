@@ -6,6 +6,8 @@ application-time periods and system-versioned tables.
 """
 
 import os
+import re
+from html import escape
 
 from datetime import datetime, time, timedelta
 from pathlib import Path
@@ -27,8 +29,9 @@ load_dotenv(PROJECT_ROOT / ".env")
 
 st.set_page_config(
     page_title="WikiTime | Wikipedia Time Machine",
-    page_icon="⏳",
+    page_icon=":material/history:",
     layout="wide",
+    initial_sidebar_state="expanded",
 )
 
 
@@ -224,414 +227,472 @@ def get_original_editor(revision_id):
 
 
 # --------------------------------------------------
-# Interface styling
+# Workspace styling and permanent navigation
 # --------------------------------------------------
 
 st.markdown(
     """
     <style>
-        .block-container {
-            max-width: 1200px;
-            padding-top: 2rem;
-            padding-bottom: 3rem;
+      /* WikiTime's compact, cool-charcoal workspace. */
+      [data-testid="stAppViewContainer"], [data-testid="stMain"], .stApp {
+        background: #181c1f;
+      }
+      [data-testid="stHeader"] { background: #181c1f; }
+      [data-testid="stSidebar"], [data-testid="stSidebarContent"] {
+        background: #202529;
+      }
+      .block-container, [data-testid="stMainBlockContainer"] {
+        max-width: 1160px;
+        padding-top: 2.8rem;
+        padding-bottom: 2.5rem;
+      }
+      [data-testid="stSidebarUserContent"] {
+        padding-top: 1.6rem;
+        padding-bottom: 1.25rem;
+      }
+      /* Keep Streamlit's normal spacing outside the navigation group. */
+      .st-key-wt_nav[data-testid="stVerticalBlock"],
+      .st-key-wt_nav [data-testid="stVerticalBlock"] {
+        gap: 0.35rem;
+      }
+      [data-testid="stMain"] h1 {
+        font-size: 1.85rem;
+        line-height: 1.25;
+        padding: 0.35rem 0 0.55rem;
+      }
+      [data-testid="stMain"] h2 { font-size: 1.4rem; line-height: 1.4; padding: 0.45rem 0 0.35rem; }
+      [data-testid="stMain"] h3 { font-size: 1.25rem; line-height: 1.4; padding: 0.4rem 0 0.3rem; }
+      [data-testid="stMain"] h4 { font-size: 1.1rem; line-height: 1.4; padding: 0.35rem 0 0.25rem; }
+      [data-testid="stSidebar"] h1 {
+        font-size: 1.65rem;
+        line-height: 1.2;
+        padding: 0.25rem 0 0.4rem;
+      }
+      [data-testid="stSidebar"] hr { margin: 0.5rem 0; border-color: #3a4348; }
+      [data-testid="stSidebar"] [data-testid="stButton"] button {
+        display: flex;
+        justify-content: flex-start !important;
+        align-items: center;
+        text-align: left !important;
+        min-height: 2.4rem;
+        padding: 0.42rem 0.65rem;
+        border-radius: 0.5rem;
+        border: 1px solid transparent;
+        background: transparent;
+        box-shadow: none;
+      }
+      /* Streamlit nests icon and label in a flex wrapper in some releases. */
+      [data-testid="stSidebar"] [data-testid="stButton"] button > div,
+      [data-testid="stSidebar"] [data-testid="stButton"] button [data-testid="stMarkdownContainer"] {
+        justify-content: flex-start !important;
+        text-align: left !important;
+      }
+      [data-testid="stSidebar"] [data-testid="stButton"] button > div {
+        width: 100%;
+      }
+      [data-testid="stSidebar"] [data-testid="stButton"] button p {
+        font-size: 0.95rem;
+        font-weight: 500;
+        text-align: left !important;
+      }
+      [data-testid="stSidebar"] [data-testid="stButton"] button[kind="primary"] {
+        background: #244043;
+        border-color: #36585b;
+        color: #a4e0e0;
+      }
+      [data-testid="stSidebar"] [data-testid="stButton"] button[kind="secondary"]:hover {
+        background: #2a3338;
+      }
+      .wt-section-label {
+        font-size: 0.73rem;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: #b6c1c6;
+        margin: 0;
+        padding: 0.15rem 0;
+        line-height: 1.5;
+      }
+      .wt-dataset { font-size: 0.95rem; line-height: 1.75; color: #c1cbd0; }
+      .wt-dataset strong { font-size: 1.15rem; color: #f0f3f4; }
+      .st-key-wt_search_panel {
+        background: #22292d;
+        border: 1px solid #374249;
+        border-radius: 0.7rem;
+        padding: 1rem;
+      }
+      .st-key-wt_search_panel [data-baseweb="select"] > div,
+      .st-key-wt_search_panel [data-baseweb="input"] {
+        background: #2b3338;
+      }
+      .wt-revision {
+        border: 1px solid #394349;
+        border-radius: 0.7rem;
+        background: #1c2226;
+        padding: 1rem 1.15rem;
+        margin-bottom: 0.25rem;
+        color: #e9edef;
+        overflow-wrap: anywhere;
+      }
+      .wt-revision .wt-status { color: #88d0d0; font-size: 0.9rem; font-weight: 600; }
+      .wt-revision .wt-title { font-size: 1.4rem; font-weight: 650; margin: 0.3rem 0; }
+      .wt-revision .wt-meta { font-size: 0.95rem; color: #c6cfd3; line-height: 1.55; }
+      .wt-revision .wt-valid { border-top: 1px solid #38434a; margin-top: 0.6rem; padding-top: 0.6rem; }
+      .wt-revision .wt-label { color: #b4c1c8; font-size: 0.85rem; }
+      .wt-revision .wt-value { font-size: 0.95rem; margin-top: 0.15rem; }
+      @media (max-width: 640px) {
+        .block-container, [data-testid="stMainBlockContainer"] {
+          padding-left: 1rem; padding-right: 1rem;
         }
-
-        [data-testid="stMetric"] {
-            padding: 18px;
-            border-radius: 14px;
-            border: 1px solid rgba(130, 150, 170, 0.25);
-            background: rgba(100, 120, 150, 0.06);
-        }
+      }
     </style>
     """,
     unsafe_allow_html=True,
 )
 
+PAGES = {
+    "Article": ":material/article:",
+    "Timeline": ":material/timeline:",
+    "System History": ":material/storage:",
+    "SQL Explained": ":material/code:",
+    "Correction Lab": ":material/compare_arrows:",
+}
 
-# --------------------------------------------------
-# Main application
-# --------------------------------------------------
+if "workspace_page" not in st.session_state:
+    st.session_state.workspace_page = "Article"
 
-st.title("⏳ WikiTime")
 
-st.markdown(
-    "**A Bitemporal Wikipedia Time Machine powered by MariaDB**"
-)
+def navigate(page):
+    """Keep navigation independent of the article lookup."""
+    st.session_state.workspace_page = page
 
-st.caption(
-    "Explore what Wikipedia said at a particular moment, "
-    "and investigate when MariaDB recorded that information."
-)
 
-st.divider()
+with st.sidebar:
+    st.title("WikiTime", icon=":material/history:")
+    st.caption("Bitemporal Wikipedia explorer · MariaDB")
+    st.divider()
+    st.markdown(
+        '<div class="wt-section-label">Workspace</div>',
+        unsafe_allow_html=True,
+    )
+    with st.container(key="wt_nav"):
+        for page_name, page_icon in PAGES.items():
+            st.button(
+                page_name,
+                icon=page_icon,
+                key=f"nav_{page_name}",
+                type=("primary" if st.session_state.workspace_page == page_name
+                      else "secondary"),
+                width="stretch",
+                on_click=navigate,
+                args=(page_name,),
+            )
 
+
+page = st.session_state.workspace_page
 
 # Check configuration before connecting.
-
 if not os.getenv("WIKITIME_DB_PASSWORD"):
-
-    st.error(
-        "Missing WIKITIME_DB_PASSWORD in your private .env file."
-    )
-
+    st.error("Missing WIKITIME_DB_PASSWORD in your private .env file.")
     st.stop()
-
-
-# Load available articles.
 
 try:
     articles = get_articles()
-
 except pymysql.MySQLError as error:
-
     st.error(f"Database connection failed: {error}")
-
-    st.info(
-        "Check that Docker Desktop is running and "
-        "the WikiTime loader credentials are correct."
-    )
-
+    st.info("Check Docker Desktop and your WikiTime loader credentials.")
     st.stop()
-
 
 if not articles:
-
-    st.warning(
-        "No Wikipedia articles found. "
-        "Run the Wikipedia importer first."
-    )
-
+    st.warning("No Wikipedia articles found. Run the WikiTime bootstrap first.")
     st.stop()
-
-
-# --------------------------------------------------
-# Article selection
-# --------------------------------------------------
-
-article_titles = [
-    article["title"]
-    for article in articles
-]
-
-default_index = (
-    article_titles.index("MariaDB")
-    if "MariaDB" in article_titles
-    else 0
-)
 
 with st.sidebar:
-
-    st.header("Explore History")
-
-    selected_title = st.selectbox(
-        "Wikipedia article",
-        article_titles,
-        index=default_index,
-    )
-
     st.divider()
-
-    st.caption(
-        "All historical dates are interpreted as UTC."
+    st.markdown(
+        '<div class="wt-section-label">Dataset</div>'
+        '<div class="wt-dataset">'
+        f'<strong>{len(articles)} articles</strong><br>'
+        f"{sum(item['revision_count'] for item in articles)} historical revisions"
+        '</div>',
+        unsafe_allow_html=True,
     )
-
-    st.info(
-        "WikiTime uses real Wikipedia revision data "
-        "stored in MariaDB."
-    )
-
-
-article = next(
-    item
-    for item in articles
-    if item["title"] == selected_title
-)
-
-article_id = article["article_id"]
-
-earliest_date = article["first_revision"].date()
-
-latest_date = (
-    article["coverage_end"]
-    - timedelta(microseconds=1)
-).date()
+    st.caption("Pinned Wikipedia snapshot · all times UTC")
 
 
 # --------------------------------------------------
-# Project metrics
+# Shared article controls (not displayed in the Correction Lab)
 # --------------------------------------------------
 
-metric1, metric2, metric3 = st.columns(3)
-
-with metric1:
-    st.metric(
-        "Wikipedia articles",
-        len(articles),
+article_titles = [article["title"] for article in articles]
+if st.session_state.get("saved_article") not in article_titles:
+    st.session_state.saved_article = (
+        "MariaDB" if "MariaDB" in article_titles else article_titles[0]
     )
 
-with metric2:
-    st.metric(
-        "Total revisions",
-        sum(
-            item["revision_count"]
-            for item in articles
-        ),
-    )
+if page != "Correction Lab":
+    page_titles = {
+        "Article": "Explore history",
+        "Timeline": "Revision timeline",
+        "System History": "System history",
+        "SQL Explained": "SQL explained",
+    }
+    st.title(page_titles[page], icon=PAGES[page])
+    st.write({
+        "Article": "Choose an article and a point in its Wikipedia history.",
+        "Timeline": "Browse the imported edits and their Wikipedia validity intervals.",
+        "System History": "Inspect when MariaDB recorded the selected Wikipedia revision.",
+        "SQL Explained": "See the query that selects a revision by Wikipedia validity time.",
+    }[page])
 
-with metric3:
-    st.metric(
-        "Selected article revisions",
-        article["revision_count"],
-    )
+    with st.container(key="wt_search_panel"):
+        selected_title = st.selectbox(
+            "Wikipedia article",
+            article_titles,
+            index=article_titles.index(st.session_state.saved_article),
+            key="workspace_article_input",
+        )
+        st.session_state.saved_article = selected_title
+        article = next(item for item in articles if item["title"] == selected_title)
+        article_id = article["article_id"]
+        earliest_date = article["first_revision"].date()
+        latest_date = (article["coverage_end"] - timedelta(microseconds=1)).date()
 
+        # Timeline is article-wide and does not require a point-in-time selection.
+        if page != "Timeline":
+            saved_date = st.session_state.get("saved_date", latest_date)
+            if not earliest_date <= saved_date <= latest_date:
+                saved_date = latest_date
+            # A change in the article's range must not leave the date widget
+            # with a value that is invalid for the newly selected article.
+            if not earliest_date <= st.session_state.get(
+                "workspace_date_input", saved_date
+            ) <= latest_date:
+                st.session_state.workspace_date_input = saved_date
+            date_col, time_col = st.columns(2)
+            with date_col:
+                selected_date = st.date_input(
+                    "Date (UTC)", value=saved_date,
+                    min_value=earliest_date, max_value=latest_date,
+                    key="workspace_date_input",
+                )
+            with time_col:
+                selected_clock_time = st.time_input(
+                    "Time (UTC)",
+                    value=st.session_state.get("saved_clock", time(12, 0)),
+                    key="workspace_clock_input",
+                )
+            st.session_state.saved_date = selected_date
+            st.session_state.saved_clock = selected_clock_time
+            selected_datetime = datetime.combine(selected_date, selected_clock_time)
 
-st.divider()
+        st.caption(
+            f"Snapshot coverage: {article['first_revision']} to "
+            f"{article['coverage_end']} UTC (end exclusive)."
+        )
 
+    if page != "Timeline":
+        try:
+            revision = get_revision_at_time(article_id, selected_datetime)
+        except pymysql.MySQLError as error:
+            st.error(f"Revision query failed: {error}")
+            st.stop()
 
-# --------------------------------------------------
-# Historical date selection
-# --------------------------------------------------
-
-st.subheader(f"Explore: {selected_title}")
-
-date_column, time_column = st.columns(2)
-
-with date_column:
-
-    selected_date = st.date_input(
-        "Historical date (UTC)",
-        value=latest_date,
-        min_value=earliest_date,
-        max_value=latest_date,
-    )
-
-with time_column:
-
-    selected_clock_time = st.time_input(
-        "Historical time (UTC)",
-        value=time(12, 0),
-    )
-
-
-selected_datetime = datetime.combine(
-    selected_date,
-    selected_clock_time,
-)
-
-st.caption(
-    f"Available coverage: "
-    f"{article['first_revision']} UTC "
-    f"to {article['coverage_end']} UTC "
-    "(end exclusive)"
-)
-
-
-# --------------------------------------------------
-# Find the matching revision
-# --------------------------------------------------
-
-try:
-
-    revision = get_revision_at_time(
-        article_id,
-        selected_datetime,
-    )
-
-    history = get_revisions(article_id)
-
-except pymysql.MySQLError as error:
-
-    st.error(f"Query failed: {error}")
-
-    st.stop()
-
-
-if revision is None:
-
-    st.warning(
-        "No revision is available at this exact time. "
-        "Try another date or time within the "
-        "downloaded historical coverage."
-    )
-
-    st.stop()
-
-
-st.success(
-    f"Historical revision #{revision['revision_id']} found!"
-)
-
-
-# --------------------------------------------------
-# Tabs
-# --------------------------------------------------
-
-article_tab, timeline_tab, system_tab, sql_tab, lab_tab = st.tabs(
-    [
-        "📖 Historical Article",
-        "🕒 Revision Timeline",
-        "🗃️ Database History",
-        "🧪 SQL Explorer",
-        "🔬 Bitemporal Lab",
-    ]
-)
+        if page == "Article" or page == "System History":
+            if revision is None:
+                st.warning(
+                    "No revision matches this date and time. Choose another "
+                    "time within the coverage, or open Timeline or Correction Lab."
+                )
+            else:
+                # Escape database strings before using them in a styled HTML card.
+                title_text = escape(str(selected_title))
+                revision_text = escape(str(revision["revision_id"]))
+                editor_text = escape(str(revision["editor_name"] or "Unknown"))
+                valid_start = escape(str(revision["valid_from"]))
+                valid_end = escape(str(revision["valid_to"]))
+                st.markdown(
+                    '<div class="wt-revision">'
+                    '<div class="wt-status">&#10003; Revision found</div>'
+                    f'<div class="wt-title">{title_text}</div>'
+                    f'<div class="wt-meta">Revision #{revision_text}<br>'
+                    f'Edited by <strong>{editor_text}</strong></div>'
+                    '<div class="wt-valid">'
+                    '<div class="wt-label">Wikipedia validity period (UTC)</div>'
+                    f'<div class="wt-value">{valid_start} &rarr; '
+                    f'{valid_end} (end exclusive)</div></div></div>',
+                    unsafe_allow_html=True,
+                )
 
 
 # --------------------------------------------------
 # TAB 1: Historical article
 # --------------------------------------------------
 
-with article_tab:
+if page == "Article":
 
-    st.subheader(selected_title)
-
-    st.caption(
-        f"Wikipedia revision: {revision['revision_id']}"
-    )
-
-    st.write(
-        "**Valid from:**",
-        revision["valid_from"],
-        "UTC",
-    )
-
-    st.write(
-        "**Valid until:**",
-        revision["valid_to"],
-        "UTC",
-    )
-
-    st.write(
-        "**Wikipedia editor:**",
-        revision["editor_name"] or "Unknown",
-    )
-
-    st.link_button(
-        "View original revision on Wikipedia",
-        (
-            "https://en.wikipedia.org/w/index.php?oldid="
-            f"{revision['revision_id']}"
-        ),
-    )
-
-    st.divider()
-
-    st.subheader("Article content")
-
-    # Convert Wikipedia markup into readable plain text.
-    parsed = mwparserfromhell.parse(
-        revision["content"]
-    )
-
-    readable_text = parsed.strip_code()
-
-    if readable_text.strip():
-
-        st.markdown(
-            readable_text[:25000]
+    if revision is not None:
+        st.subheader("Historical article", icon=":material/article:")
+        st.link_button(
+            "View original revision on Wikipedia",
+            (
+                "https://en.wikipedia.org/w/index.php?oldid="
+                f"{revision['revision_id']}"
+            ),
         )
 
-    else:
+        st.markdown(f"**{selected_title} · preview**")
 
-        st.info(
-            "No readable text could be extracted."
+        # Convert Wikipedia markup into readable plain text.
+        parsed = mwparserfromhell.parse(
+            revision["content"]
         )
 
-    st.caption(
-        "This is a simplified text rendering of the "
-        "historical wikitext. It is not a pixel-perfect "
-        "reconstruction of Wikipedia's original page."
-    )
+        readable_text = parsed.strip_code().strip()
 
-    with st.expander("View original Wikipedia wikitext"):
+        if readable_text.strip():
 
-        st.code(
-            revision["content"][:10000],
-            language="text",
+            # Stop on sentence punctuation instead of cutting mid-sentence.
+            preview_length = min(1200, len(readable_text))
+            preview_end = preview_length
+            if preview_length < len(readable_text):
+                sentence_ends = list(
+                    re.finditer(r"[.!?](?=\s|$)", readable_text[:preview_length])
+                )
+                if sentence_ends:
+                    preview_end = sentence_ends[-1].end()
+                else:
+                    # If the first sentence is long, look a little farther.
+                    next_sentence = re.search(
+                        r"[.!?](?=\s|$)",
+                        readable_text[preview_length:preview_length + 400],
+                    )
+                    if next_sentence:
+                        preview_end = preview_length + next_sentence.end()
+                    else:
+                        # Long uninterrupted text has no reliable sentence break.
+                        word_end = readable_text.rfind(" ", 0, preview_length)
+                        if word_end > 0:
+                            preview_end = word_end
+
+            preview = readable_text[:preview_end].rstrip()
+
+            st.markdown(preview)
+
+            if len(readable_text) > preview_end:
+                with st.expander("Read more of this historical article"):
+                    st.markdown(readable_text[preview_end:25000].lstrip())
+                    if len(readable_text) > 25000:
+                        st.caption(
+                            "Showing the first 25,000 characters in total. "
+                            "Open the Wikipedia revision for the rest."
+                        )
+
+        else:
+
+            st.info(
+                "No readable text could be extracted."
+            )
+
+        st.caption(
+            "This is a simplified text rendering of saved Wikipedia markup, "
+            "not an exact recreation of Wikipedia's page layout."
         )
+
+        with st.expander("Original wikitext (first 10,000 characters)"):
+
+            st.code(
+                revision["content"][:10000],
+                language="text",
+            )
 
 
 # --------------------------------------------------
 # TAB 2: Wikipedia revision timeline
 # --------------------------------------------------
 
-with timeline_tab:
+elif page == "Timeline":
 
-    st.subheader("Wikipedia Revision Timeline")
+    try:
+        history = get_revisions(article_id)
+    except pymysql.MySQLError as error:
+        st.error(f"Timeline query failed: {error}")
+        st.stop()
 
-    st.write(
-        "These are the revisions imported into MariaDB "
-        "for the selected article."
-    )
+    st.subheader("Wikipedia revision timeline", icon=":material/timeline:")
+
+    st.write(f"{article['revision_count']} revisions · newest first. Scroll within the table for older edits or use its full-screen control for all columns.")
 
     st.dataframe(
         history,
         hide_index=True,
+        width="stretch",
     )
 
-    st.info(
-        "The application-time period indicates when "
-        "each Wikipedia revision was valid."
-    )
+    st.caption("The `valid_from` and `valid_to` columns are Wikipedia validity times (UTC).")
 
 
 # --------------------------------------------------
 # TAB 3: MariaDB system history
 # --------------------------------------------------
 
-with system_tab:
+elif page == "System History":
 
-    st.subheader("MariaDB System History")
+    st.subheader("MariaDB system history", icon=":material/storage:")
 
-    system_history = get_system_history(
-        revision["revision_id"]
-    )
+    if revision is None:
+        st.info("Select a time with a matching revision to inspect its system history.")
+    else:
+        try:
+            system_history = get_system_history(revision["revision_id"])
+        except pymysql.MySQLError as error:
+            st.error(f"System-history query failed: {error}")
+            st.stop()
 
-    st.write(
-        "This table shows when MariaDB recorded "
-        "or superseded this revision."
-    )
+        st.write("When MariaDB recorded or superseded the selected revision.")
 
-    st.dataframe(
-        system_history,
-        hide_index=True,
-    )
-
-    st.caption(
-        "System time is different from Wikipedia edit time. "
-        "Imported historical revisions receive system "
-        "timestamps when they enter MariaDB."
-    )
-
-    if len(system_history) == 1:
-
-        st.info(
-            "This record has not yet been corrected "
-            "inside MariaDB. We will demonstrate "
-            "system-time changes in a controlled experiment."
+        st.dataframe(
+            [dict(row, **{
+                key: row[key].strftime("%Y-%m-%d %H:%M:%S.%f")
+                for key in ("database_recorded_at", "database_superseded_at")
+                if isinstance(row.get(key), datetime)
+            }) for row in system_history],
+            hide_index=True,
+            width="stretch",
         )
+
+        st.caption(
+            "Database system time starts when the revision was imported, "
+            "not when the Wikipedia edit occurred. "
+            "The year 2106 is MariaDB's marker for an active version, "
+            "not a future Wikipedia edit."
+        )
+
+        if len(system_history) == 1:
+
+            st.caption(
+                "This source revision has one recorded version. "
+                "See Correction Lab for a two-version example."
+            )
 
 
 # --------------------------------------------------
 # TAB 4: SQL explanation
 # --------------------------------------------------
 
-with sql_tab:
+elif page == "SQL Explained":
 
-    st.subheader("How MariaDB Finds Historical Articles")
-
-    st.write(
-        "The application uses this parameterized SQL "
-        "query to locate a revision valid at a "
-        "particular Wikipedia date."
-    )
+    st.subheader("Revision lookup query")
+    if revision is None:
+        st.info("The query returned no matching revision for these parameters.")
+    else:
+        st.write(f"Matched revision #{revision['revision_id']}.")
 
     st.code(
         AS_OF_SQL,
         language="sql",
     )
 
-    st.write("**Query parameters:**")
+    st.write("**Current query parameters**")
 
     st.write(
         {
@@ -640,10 +701,9 @@ with sql_tab:
         }
     )
 
-    st.info(
-        "The conditions valid_from <= selected_time "
-        "and valid_to > selected_time select the "
-        "appropriate application-time interval."
+    st.caption(
+        "The start is inclusive (`valid_from <= time`); "
+        "the end is exclusive (`valid_to > time`)."
     )
 
 
@@ -651,21 +711,13 @@ with sql_tab:
 # TAB 5: Controlled bitemporal correction
 # --------------------------------------------------
 
-with lab_tab:
+elif page == "Correction Lab":
 
-    st.subheader("Bitemporal Correction Lab")
+    st.title("Correction Lab", icon=":material/compare_arrows:")
 
     st.write(
-        "This controlled experiment uses a real Wikipedia "
-        "revision, but deliberately introduces a typo in a "
-        "separate database table. MariaDB preserves what "
-        "we recorded before and after correcting it."
-    )
-
-    st.info(
-        "The typo is **simulated**. It was never an actual "
-        "Wikipedia edit. The original `wiki_revisions` "
-        "table has not been changed."
+        "Compare what MariaDB recorded **before and after a simulated "
+        "import correction** at the same Wikipedia validity time."
     )
 
     try:
@@ -709,13 +761,19 @@ with lab_tab:
                 st.dataframe(lab_versions, hide_index=True)
 
         else:
-            st.markdown("### Two different clocks")
+            st.caption(
+                f"Fixed demonstration: Wikipedia revision "
+                f"#{before_version['source_revision_id']} (MariaDB article), "
+                "independent of the article workspace. The simulated typo "
+                "is in a separate table; the original source is unchanged."
+            )
+
+            st.markdown("#### Choose a Wikipedia validity time")
 
             st.write(
-                "**Wikipedia valid time** tells us which "
-                "revision applied on Wikipedia. "
-                "**MariaDB system time** tells us which "
-                "editor name our database believed at that point."
+                "This lab has its own date and time. "
+                "Try Nov 20, 2026 at 12:00 for the correction, "
+                "or Nov 16 for a no-match case."
             )
 
             example_wikipedia_time = datetime(2026, 11, 20, 12)
@@ -740,21 +798,26 @@ with lab_tab:
             with wikipedia_date_column:
                 lab_wikipedia_date = st.date_input(
                     "Wikipedia validity date (UTC)",
-                    value=example_wikipedia_time.date(),
+                    value=st.session_state.get("saved_lab_date", example_wikipedia_time.date()),
                     key="lab_wikipedia_date",
                 )
 
             with wikipedia_time_column:
                 lab_wikipedia_clock = st.time_input(
                     "Wikipedia validity time (UTC)",
-                    value=example_wikipedia_time.time(),
+                    value=st.session_state.get("saved_lab_clock", example_wikipedia_time.time()),
                     key="lab_wikipedia_clock",
                 )
+
+            st.session_state.saved_lab_date = lab_wikipedia_date
+            st.session_state.saved_lab_clock = lab_wikipedia_clock
 
             lab_wikipedia_time = datetime.combine(
                 lab_wikipedia_date,
                 lab_wikipedia_clock,
             )
+
+            st.markdown("#### Before and after")
 
             # A timestamp inside each system-version interval,
             # derived from actual database history on this machine.
@@ -792,51 +855,48 @@ with lab_tab:
                 with left:
                     with st.container(border=True):
                         st.markdown("**Before the correction**")
-                        st.caption(
-                            "MariaDB system time: "
-                            f"{before_system_time} UTC"
-                        )
-
                         if before_rows:
-                            st.code(
-                                before_rows[0]["imported_editor"],
-                                language="text",
+                            # Remove the explanatory suffix for display only.
+                            # The table below retains the exact stored value.
+                            editor = before_rows[0]["imported_editor"]
+                            st.markdown(
+                                f"### {editor.removesuffix(' (SIMULATED IMPORT ERROR)')}"
+                            )
+                            st.markdown(
+                                ":orange[:material/error_outline: "
+                                "Simulated import error]"
                             )
                         else:
                             st.warning(
-                                "No row was valid on Wikipedia "
-                                "at this selected time."
+                                "This lab revision was not valid "
+                                "at the selected Wikipedia time."
                             )
+                        st.caption(f"System time (UTC): {before_system_time}")
 
                 with right:
                     with st.container(border=True):
                         st.markdown("**After the correction**")
-                        st.caption(
-                            "MariaDB system time: "
-                            f"{after_system_time} UTC"
-                        )
-
                         if after_rows:
-                            st.code(
-                                after_rows[0]["imported_editor"],
-                                language="text",
+                            st.markdown(f"### {after_rows[0]['imported_editor']}")
+                            st.markdown(
+                                ":green[:material/check_circle: Corrected record]"
                             )
                         else:
                             st.warning(
-                                "No row was valid on Wikipedia "
-                                "at this selected time."
+                                "This lab revision was not valid "
+                                "at the selected Wikipedia time."
                             )
+                        st.caption(f"System time (UTC): {after_system_time}")
 
                 if before_rows and after_rows:
-                    st.success(
-                        "Same Wikipedia validity period, "
-                        "different MariaDB system-time beliefs."
+                    st.markdown(
+                        "**Result:** Same Wikipedia validity period; "
+                        "different recorded editor names."
                     )
                 else:
-                    st.info(
-                        "This is a useful boundary case: "
-                        "the selected Wikipedia time is "
-                        "outside the revision's validity interval."
+                    st.markdown(
+                        "**Boundary case:** The lab revision does not match "
+                        "the selected Wikipedia validity time."
                     )
 
                 if original_rows:
@@ -847,13 +907,49 @@ with lab_tab:
                         "The source record remains unchanged."
                     )
 
-                st.markdown("### What MariaDB stored")
+                st.markdown("#### Stored system versions")
+
+                # Preserve the microseconds for display only. The original
+                # datetime values above remain unchanged for temporal queries.
+                display_versions = []
+                for lab_version in lab_versions:
+                    display_version = dict(lab_version)
+                    for column_name in ("system_from", "system_to"):
+                        timestamp = display_version.get(column_name)
+                        if isinstance(timestamp, datetime):
+                            display_version[column_name] = timestamp.strftime(
+                                "%Y-%m-%d %H:%M:%S.%f"
+                            )
+                    display_versions.append(display_version)
 
                 st.dataframe(
-                    lab_versions,
+                    display_versions,
                     hide_index=True,
                     width="stretch",
+                    column_config={
+                        "imported_editor": st.column_config.TextColumn(
+                            "imported_editor", width=300
+                        ),
+                        "system_from": st.column_config.TextColumn(
+                            "system_from", width=240
+                        ),
+                        "system_to": st.column_config.TextColumn(
+                            "system_to", width=240
+                        ),
+                    },
                 )
+                st.caption(
+                    "Scroll horizontally or use the table's full-screen "
+                    "control to see all columns."
+                )
+                with st.expander("Exact system-time intervals (UTC)"):
+                    for row in display_versions:
+                        st.write(row["imported_editor"])
+                        st.code(
+                            f"Start: {row['system_from']}\n"
+                            f"End:   {row['system_to']}",
+                            language="text",
+                        )
 
                 st.caption(
                     "The far-future `system_to` value on "
@@ -862,50 +958,49 @@ with lab_tab:
                     "not a future Wikipedia edit."
                 )
 
-                perspective = st.radio(
-                    "Inspect the SQL for a system-time viewpoint",
-                    ("Before correction", "After correction"),
-                    horizontal=True,
-                    key="lab_perspective",
-                )
+                with st.expander("Inspect the SQL for each viewpoint"):
+                    perspective = st.radio(
+                        "MariaDB system-time viewpoint",
+                        ("Before correction", "After correction"),
+                        horizontal=True,
+                        key="lab_perspective",
+                    )
 
-                inspection_time = (
-                    before_system_time
-                    if perspective == "Before correction"
-                    else after_system_time
-                )
+                    inspection_time = (
+                        before_system_time
+                        if perspective == "Before correction"
+                        else after_system_time
+                    )
 
-                system_as_text = inspection_time.strftime(
-                    "%Y-%m-%d %H:%M:%S.%f"
-                )
+                    system_as_text = inspection_time.strftime(
+                        "%Y-%m-%d %H:%M:%S.%f"
+                    )
 
-                wikipedia_as_text = lab_wikipedia_time.strftime(
-                    "%Y-%m-%d %H:%M:%S.%f"
-                )
+                    wikipedia_as_text = lab_wikipedia_time.strftime(
+                        "%Y-%m-%d %H:%M:%S.%f"
+                    )
 
-                st.code(
-                    "SELECT imported_editor, valid_from, valid_to\n"
-                    "FROM wiki_correction_lab\n"
-                    "FOR SYSTEM_TIME AS OF TIMESTAMP "
-                    f"'{system_as_text}'\n"
-                    "WHERE lab_id = 1\n"
-                    f"  AND valid_from <= '{wikipedia_as_text}'\n"
-                    f"  AND valid_to > '{wikipedia_as_text}';",
-                    language="sql",
-                )
+                    st.code(
+                        "SELECT imported_editor, valid_from, valid_to\n"
+                        "FROM wiki_correction_lab\n"
+                        "FOR SYSTEM_TIME AS OF TIMESTAMP "
+                        f"'{system_as_text}'\n"
+                        "WHERE lab_id = 1\n"
+                        f"  AND valid_from <= '{wikipedia_as_text}'\n"
+                        f"  AND valid_to > '{wikipedia_as_text}';",
+                        language="sql",
+                    )
 
-                st.caption(
-                    "You can copy this query into the MariaDB "
-                    "client to reproduce the selected result. "
-                    "The app itself executes a parameterized query."
-                )
+                    st.caption(
+                        "In a MariaDB client connected to this same database, "
+                        "set the session time zone to UTC before running this query."
+                    )
 
-                st.markdown("### Reproduce the experiment")
-
-                st.markdown(
-                    "Run `sql/04_bitemporal_correction_lab.sql` "
-                    "to seed the simulated mistake, then "
-                    "`sql/05_bitemporal_correction_results.sql` "
-                    "to correct it and verify both system-time "
-                    "versions. No Wikipedia source data is changed."
-                )
+                with st.expander("Reproduce this experiment"):
+                    st.markdown(
+                        "Run `sql/04_bitemporal_correction_lab.sql` "
+                        "to seed the simulated mistake, then "
+                        "`sql/05_bitemporal_correction_results.sql` "
+                        "to correct it. Both system-time versions are "
+                        "saved without changing Wikipedia source data."
+                    )
