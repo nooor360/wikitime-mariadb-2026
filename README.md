@@ -1,12 +1,12 @@
 A project for area 3, "System-versioned tables: history for free" for the [MariaDB student database projects, 2026-09](https://mariadb.org/bachelor_hackathon_2026-09/).
 
-# ⏳ WikiTime: A Bitemporal Wikipedia Time Machine
+# WikiTime: A Bitemporal Wikipedia Time Machine
 
 **An interactive, reproducible MariaDB 11.8 tutorial using real Wikipedia revisions.**
 
 WikiTime lets a user choose a Wikipedia article and UTC date to view a saved historical revision. It then goes further: a controlled correction shows how the *same* Wikipedia-valid revision can have two different answers depending on **when MariaDB knew about the data**.
 
-The project demonstrates `WITH SYSTEM VERSIONING`, `FOR SYSTEM_TIME ALL`, `FOR SYSTEM_TIME AS OF`, `PERIOD FOR`, and `PARTITION BY SYSTEM_TIME`. It includes pinned source data, nine SQL files, a five-tab Streamlit interface, twelve automated tests, and reports based on actual observed results.
+The project demonstrates `WITH SYSTEM VERSIONING`, `FOR SYSTEM_TIME ALL`, `FOR SYSTEM_TIME AS OF`, `PERIOD FOR`, and `PARTITION BY SYSTEM_TIME`. It includes pinned source data, nine SQL files, a five-page Streamlit workspace, twelve automated tests, and reports based on actual observed results.
 
 ## 1. Research questions and the two clocks
 
@@ -93,25 +93,49 @@ python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501
 
 Open **http://127.0.0.1:8501**. Leave this Terminal process running while exploring the app. Press **Control+C** in that Terminal to stop Streamlit later. The database container can remain running.
 
-## 3. Guided demonstration: five tabs
+## 3. Guided demonstration: five workspace pages
 
-Choose **MariaDB** in the sidebar and set the main historical date to **2026-11-20 at 12:00 UTC**.
+Use the left-hand **Workspace** navigation. Open **Article**, choose **MariaDB** in the main panel, and set the date and time to **2026-11-20 at 12:00 UTC**. The article, date and time selections are shared across the relevant pages; Timeline needs only the article. Correction Lab is independent.
 
-| Tab | What to see |
+![Historical article lookup with revision metadata](docs/screenshots/01-historical-article.png)
+
+| Workspace page | What to see |
 | --- | --- |
-| **Historical Article** | Revision **1386178565**, original editor **GreenC bot**, validity dates, text and Wikipedia source link |
-| **Revision Timeline** | Twelve imported revisions with editor names, edit comments and validity intervals |
-| **Database History** | MariaDB's system-time versions and timestamps |
-| **SQL Explorer** | Reproducible SQL examples for the selected article and date |
-| **Bitemporal Lab** | Before-and-after views of the *same* Wikipedia-valid revision, using live `FOR SYSTEM_TIME AS OF` queries |
+| **Article** | Revision **1386178565**, original editor **GreenC bot**, validity dates, text preview, continuation, original wikitext excerpt and Wikipedia source link |
+| **Timeline** | Twelve imported revisions for the selected article, with editors, edit comments and validity intervals |
+| **System History** | MariaDB's system-time versions and recording timestamps for the selected revision |
+| **SQL Explained** | The parameterized historical lookup, its current parameters and whether a revision matches |
+| **Correction Lab** | Before-and-after views of the *same* Wikipedia-valid revision, using live `FOR SYSTEM_TIME AS OF` queries |
 
-In **Bitemporal Lab** (which has its **own** date selector, independent of the main selector):
+### Try the correction experiment
 
-1. Select **2026-11-20 at 12:00 UTC**. The before-correction card should show **`GreenC bto (SIMULATED IMPORT ERROR)`**, and the after-correction card **`GreenC bot`**. Both share the *same* Wikipedia validity interval.
-2. Switch **Before correction / After correction** under the SQL query. The `FOR SYSTEM_TIME AS OF` checkpoint changes. The checkpoints are derived from **your local MariaDB history**, not hardcoded from another machine.
-3. Change the **Lab's** date to **2026-11-16 at 12:00 UTC**. Both cards should say **`No row was valid on Wikipedia at this selected time.`** The full history table below still lists both system versions; it answers a different, unfiltered question.
+Open **Correction Lab**. It always demonstrates MariaDB revision **1386178565**, independently of the article workspace.
+
+1. Select **2026-11-20 at 12:00 UTC**. The before-correction card shows **`GreenC bto`** (simulated import error); the after-correction card shows **`GreenC bot`** (corrected record). Both share the *same* Wikipedia validity interval.
+2. Open **Exact system-time intervals (UTC)** to inspect full microsecond timestamps. Open **Inspect the SQL for each viewpoint** and switch **Before correction / After correction**. The `FOR SYSTEM_TIME AS OF` checkpoint changes. The checkpoints are derived from **your local MariaDB history**, not hardcoded from another machine.
+3. Change the Lab date to **2026-11-16 at 12:00 UTC**. Both cards report that the lab revision was not valid at the selected Wikipedia time. The stored history table still lists both system versions; it answers a different, unfiltered question. Restore November 20 at noon.
+
+![Bitemporal correction comparison](docs/screenshots/05-correction-lab.png)
 
 The typo is **entirely simulated in a separate lab table**; it was **never** an actual Wikipedia edit. The authentic `wiki_revisions` record stays `GreenC bot`.
+
+### Try a missing historical revision
+
+Return to **Article**, select MariaDB and choose **2026-11-16 at 00:00 UTC**. This is before the first captured MariaDB revision (08:52:56 UTC). A no-match warning appears. Timeline and Correction Lab remain accessible, System History explains why it cannot show a selected revision, and SQL Explained shows the lookup and its no-match result. Restore November 20 at noon to continue.
+
+### More interface evidence
+
+The following screenshots were captured on December 3, 2026 on the developer's running application. Database system timestamps will differ when reproduced on a new database.
+
+| Screenshot | What it demonstrates |
+| --- | --- |
+| [Historical article](docs/screenshots/01-historical-article.png) | Historical article: MariaDB, 20 Nov 2026 at 12:00 UTC; revision 1386178565. |
+| [Revision timeline](docs/screenshots/02-revision-timeline.png) | Bremen: 12 imported revisions, newest first. |
+| [System history](docs/screenshots/03-system-history.png) | Bremen: Wikipedia validity and MariaDB recording time for revision 1387288108. |
+| [Sql explained](docs/screenshots/04-sql-explained.png) | Parameterized historical lookup with the same Bremen selection. |
+| [Correction lab](docs/screenshots/05-correction-lab.png) | Same Wikipedia validity instant, two database system-time viewpoints. |
+| [No matching revision](docs/screenshots/06-no-matching-revision.png) | MariaDB lookup before the snapshot starts; navigation remains available. |
+| [Correction lab no match](docs/screenshots/07-correction-lab-no-match.png) | Lab validity miss: neither viewpoint matches, while stored system versions remain visible. |
 
 ## 4. Architecture, schema and provenance
 
@@ -293,7 +317,7 @@ The committed tests provide **12 automated functional and integrity checks**:
 - [`tests/test_snapshot.py`](tests/test_snapshot.py): exactly six articles and 72 unique, complete, ordered revisions, with positive-duration validity periods.
 - [`tests/test_mariadb_integration.py`](tests/test_mariadb_integration.py): MariaDB versioning and schema exist; database rows match the pinned JSON; validity intervals are contiguous/nonoverlapping; start/end boundaries; two correction viewpoints; source metadata preserved; no lab match outside the revision interval.
 
-The 12 tests passed on the development database and a newly initialized Docker volume. This demonstrates functional correctness in those environments, **not** production-scale throughput or universal portability.
+The 12 tests passed on the development database and a newly initialized Docker volume on December 1, 2026. After the final workspace redesign, the same suite was rerun on December 3 against ports 3307 and 3308; both runs passed all 12 tests (0.107 s and 0.097 s respectively). These durations are functional test timings, not performance benchmarks. This demonstrates functional correctness in those environments, **not** production-scale throughput or universal portability.
 
 ## 8. Trade-offs, limitations, and what this feature replaces
 
@@ -319,8 +343,7 @@ For detailed evidence and caveats, read the [temporal limitations](results/tempo
 | New database is unhealthy | Allow it to initialize; inspect `docker compose ps` and `docker compose logs db` |
 | Python `Access denied` | Verify private `.env`, port and account. Changing container password variables **does not recreate users in an already initialized volume** |
 | Port `3307` already used | Choose an available host port in `WIKITIME_DB_PORT`; keep Compose, Python, tests and app consistent |
-| Historical query shows no row | Check the article's sampled coverage; the Bitemporal Lab has a **separate date selector** |
-| Streamlit says `use_container_width` is deprecated | Observed warning in this version; the tested UI still worked |
+| Historical query shows no row | Check the article's sampled coverage; the Correction Lab has a **separate date selector** |
 | `ModuleNotFoundError` | Activate `.venv` and rerun `python -m pip install -r requirements.txt` |
 
 **Protect your work:** do **not** use `docker compose down -v`, delete named volumes, or reset the database as a routine fix. Those operations can permanently erase system history. Plain `docker compose stop` stops containers without deliberately deleting the named data volume.
@@ -333,7 +356,11 @@ WikiTime/
 ├── compose.yaml                 # MariaDB 11.8.10, local port, healthcheck
 ├── .env.example                 # Public credential placeholders
 ├── requirements.txt             # Pinned Python dependencies
-├── app.py                       # Five Streamlit tabs
+├── app.py                       # Five Streamlit workspace pages
+├── .streamlit/
+│   └── config.toml              # Public theme settings
+├── docs/
+│   └── screenshots/             # Final interface evidence
 ├── data/
 │   ├── README.md                # Source attribution and license
 │   └── wiki_snapshot.json       # Pinned real Wikipedia revisions
