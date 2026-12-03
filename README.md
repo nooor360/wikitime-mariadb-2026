@@ -6,7 +6,7 @@ A project for area 3, "System-versioned tables: history for free" for the [Maria
 
 WikiTime lets a user choose a Wikipedia article and UTC date to view a saved historical revision. It then goes further: a controlled correction shows how the *same* Wikipedia-valid revision can have two different answers depending on **when MariaDB knew about the data**.
 
-The project demonstrates `WITH SYSTEM VERSIONING`, `FOR SYSTEM_TIME ALL`, `FOR SYSTEM_TIME AS OF`, `PERIOD FOR`, and `PARTITION BY SYSTEM_TIME`. It includes pinned source data, nine SQL files, a five-page Streamlit workspace, twelve automated tests, and reports based on actual observed results.
+The project demonstrates `WITH SYSTEM VERSIONING`, `FOR SYSTEM_TIME ALL`, `FOR SYSTEM_TIME AS OF`, `PERIOD FOR`, and `PARTITION BY SYSTEM_TIME`. It includes pinned source data, nine SQL files, a five-page Streamlit workspace, twelve database/snapshot tests, four application-level tests, and reports based on actual observed results.
 
 ## 1. Research questions and the two clocks
 
@@ -20,9 +20,38 @@ The project demonstrates `WITH SYSTEM VERSIONING`, `FOR SYSTEM_TIME ALL`, `FOR S
 
 **Critical timestamp distinction:** importing a Wikipedia edit from November into MariaDB in December does **not** make MariaDB's generated `ROW_START` a November timestamp. The original source edit time belongs in the **application-time period**. MariaDB system time represents when the *local database* recorded and later changed its knowledge. [Experiment 09 proves this trap](results/temporal_limitations_2026-12-01.md).
 
+## Key findings at a glance
+
+| Question | Measured answer (MariaDB 11.8.10) |
+| --- | --- |
+| Can import timestamps substitute for Wikipedia edit dates? | No: the same historical question returned **1 valid-time row versus 0 system-time rows**. [Evidence](results/temporal_limitations_2026-12-01.md) |
+| Does versioning retain changes automatically? | Three update rounds on 1,000 records retained **4,000 total versions**, including 3,000 superseded ones. [Evidence](results/history_growth_2026-12-01.md) |
+| What did retention cost in the initial run? | **8 MiB** additional InnoDB disk allocation; this is one workload, not a general overhead ratio. [Evidence](results/history_growth_2026-12-01.md) |
+| Can current queries avoid history partitions? | Yes, for the tested query: the optimizer selected only `p_current`; an all-history query selected both partitions. No latency gain was measured in this experiment. [Evidence](results/system_time_partitioning_2026-12-01.md) |
+
 ## 2. Quick start: reproduce from a fresh clone
 
 Prerequisites: **Git, Docker Desktop (or Docker Engine with Compose), and Python 3.13**. The project was tested with **MariaDB 11.8.10** on Apple Silicon macOS. A local Docker database is sufficient; no hosted server is required.
+
+### One-command setup
+
+After cloning the repository, open Docker Desktop (or start Docker Engine), then run from the repository root:
+
+```bash
+python3 scripts/quickstart.py
+```
+
+This creates a virtual environment and a private `.env` with randomly generated passwords if absent, installs the pinned dependencies, starts the MariaDB container, loads the snapshot, runs all automated tests and launches Streamlit locally. It preserves any existing `.env` and database volume. Open http://127.0.0.1:8501 once the app starts. Use Python 3.13 (on Windows, `py -3.13 scripts/quickstart.py`); Docker Compose must support `up --wait`.
+
+For a non-interactive verification without starting Streamlit, use:
+
+```bash
+python3 scripts/quickstart.py --check
+```
+
+This mode also runs the bootstrap twice to check repeatability. If port 3307 is occupied, use a different local port in `.env` and a separate Compose project where appropriate; do not change an existing volume's credentials. To use a different Streamlit port, pass `--app-port 8502`.
+
+The manual steps below explain the same setup for readers who want to understand each component.
 
 ### A. Clone and prepare Python
 
@@ -83,7 +112,7 @@ The bootstrap creates missing schema, loads the committed Wikipedia JSON snapsho
 python -m unittest discover -s tests -v
 ```
 
-Expected: **`Ran 12 tests`** followed by **`OK`**. The integration tests require a healthy running MariaDB container and configured `.env`.
+Expected with the expanded suite: **`Ran 16 tests`** followed by **`OK`**. The integration and application tests require a healthy running MariaDB container and configured `.env`.
 
 ### E. Launch the interactive time machine
 
@@ -312,12 +341,31 @@ Open **http://127.0.0.1:8502**. The database experiments documented in [`results
 
 ## 7. Automated test coverage
 
-The committed tests provide **12 automated functional and integrity checks**:
+The suite contains **16 automated checks**: 12 original functional/integrity tests and four application-level tests.
 
 - [`tests/test_snapshot.py`](tests/test_snapshot.py): exactly six articles and 72 unique, complete, ordered revisions, with positive-duration validity periods.
 - [`tests/test_mariadb_integration.py`](tests/test_mariadb_integration.py): MariaDB versioning and schema exist; database rows match the pinned JSON; validity intervals are contiguous/nonoverlapping; start/end boundaries; two correction viewpoints; source metadata preserved; no lab match outside the revision interval.
 
-The 12 tests passed on the development database and a newly initialized Docker volume on December 1, 2026. After the final workspace redesign, the same suite was rerun on December 3 against ports 3307 and 3308; both runs passed all 12 tests (0.107 s and 0.097 s respectively). These durations are functional test timings, not performance benchmarks. This demonstrates functional correctness in those environments, **not** production-scale throughput or universal portability.
+- [`tests/test_workspace.py`](tests/test_workspace.py): historical revision changes, shared selection across workspace pages, independent navigation when a lookup has no match, and correction-lab boundaries plus SQL viewpoint switching. These are Streamlit `AppTest` checks against the real database, not browser pixel or responsive-layout tests.
+
+The [GitHub Actions workflow](.github/workflows/verify.yml) runs the same one-command setup in check mode on a clean Ubuntu runner, bootstraps twice and executes the suite. Check the [Actions tab](https://github.com/nooor360/wikitime-mariadb-2026/actions) for actual run status; a workflow definition alone does not establish a successful run.
+
+The original 12 tests passed on the development database and a newly initialized Docker volume on December 1, 2026. After the final workspace redesign, the same suite was rerun on December 3 against ports 3307 and 3308; both runs passed all 12 tests (0.107 s and 0.097 s respectively). These durations are functional test timings, not performance benchmarks. This demonstrates functional correctness in those environments, **not** production-scale throughput or universal portability.
+
+On December 3, 2026, the expanded suite of 16 tests,
+including four Streamlit application tests, passed
+against both local MariaDB instances:
+
+| Database port | Tests passed | Runtime |
+|---|---:|---:|
+| 3307 | 16/16 | 2.266 s |
+| 3308 | 16/16 | 2.140 s |
+
+No failures, errors or skipped tests occurred.
+The application tests verify revision retrieval,
+navigation, selection persistence, missing-revision
+recovery and bitemporal correction behavior.
+
 
 ## 8. Trade-offs, limitations, and what this feature replaces
 
@@ -356,6 +404,7 @@ WikiTime/
 ├── compose.yaml                 # MariaDB 11.8.10, local port, healthcheck
 ├── .env.example                 # Public credential placeholders
 ├── requirements.txt             # Pinned Python dependencies
+├── .github/workflows/verify.yml # Clean Linux verification workflow
 ├── app.py                       # Five Streamlit workspace pages
 ├── .streamlit/
 │   └── config.toml              # Public theme settings
@@ -367,11 +416,13 @@ WikiTime/
 ├── scripts/
 │   ├── fetch_wikipedia.py       # Optional live snapshot retrieval
 │   ├── load_wikipedia.py        # Snapshot importer
-│   └── bootstrap_wikitime.py    # Safe repeatable setup and lab
+│   ├── bootstrap_wikitime.py    # Safe repeatable setup and lab
+│   └── quickstart.py            # One-command setup and checks
 ├── sql/                         # Nine numbered SQL files
 ├── tests/
 │   ├── test_snapshot.py
-│   └── test_mariadb_integration.py
+│   ├── test_mariadb_integration.py
+│   └── test_workspace.py
 └── results/
     ├── history_growth_2026-12-01.md
     ├── system_time_partitioning_2026-12-01.md

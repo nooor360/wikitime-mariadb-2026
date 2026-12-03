@@ -1,0 +1,37 @@
+name: WikiTime verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      COMPOSE_PROJECT_NAME: wikitime_ci
+      STREAMLIT_BROWSER_GATHER_USAGE_STATS: 'false'
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Check Python syntax
+        run: python -m compileall -q app.py scripts tests
+      - name: Fresh MariaDB setup, repeat bootstrap and run tests
+        run: python scripts/quickstart.py --check
+      - name: Database status
+        if: always()
+        run: docker compose ps
+      - name: Clean up disposable CI database
+        if: always()
+        run: |
+          if [ -f .env ]; then
+            docker compose down --volumes
+          fi
