@@ -182,7 +182,7 @@ def main():
     finally:
         connection.close()
 
-    print("\nBootstrap PASS: WikiTime is ready for its 12 existing tests.")
+    print("\nBootstrap PASS: WikiTime is ready for automated verification.")
 
 
 if __name__ == "__main__":

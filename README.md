@@ -2,6 +2,8 @@ A project for area 3, "System-versioned tables: history for free" for the [Maria
 
 # WikiTime: A Bitemporal Wikipedia Time Machine
 
+[![WikiTime verification](https://github.com/nooor360/wikitime-mariadb-2026/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/nooor360/wikitime-mariadb-2026/actions/workflows/verify.yml)
+
 **An interactive, reproducible MariaDB 11.8 tutorial using real Wikipedia revisions.**
 
 WikiTime lets a user choose a Wikipedia article and UTC date to view a saved historical revision. It then goes further: a controlled correction shows how the *same* Wikipedia-valid revision can have two different answers depending on **when MariaDB knew about the data**.
@@ -341,6 +343,42 @@ Open **http://127.0.0.1:8502**. The database experiments documented in [`results
 
 ## 7. Automated test coverage
 
+### Independent Linux verification
+
+On December 3, 2026, GitHub Actions successfully
+verified commit `acf7452` in a clean Ubuntu
+environment using Python 3.13 and Docker Compose.
+
+| Verification | Observed result |
+| --- | --- |
+| First bootstrap | 72 new revisions, 0 existing |
+| Second bootstrap | 0 new revisions, 72 existing |
+| Correction history | Two versions preserved |
+| Original Wikipedia metadata | Unchanged |
+| Snapshot tests | 4/4 passed |
+| MariaDB integration tests | 8/8 passed |
+| Streamlit application tests | 4/4 passed |
+| Total tests | 16/16 passed |
+| Test execution time | 2.754 seconds |
+| Complete workflow duration | 68 seconds |
+
+The second bootstrap confirms that initialization
+is repeatable without duplicating source revisions
+or overwriting recorded correction history.
+
+These timings describe functional verification,
+not database performance benchmarks.
+
+The non-fatal Streamlit ScriptRunContext warnings
+occurred during application test initialization;
+all tests completed successfully.
+
+[Inspect the original successful CI run](
+https://github.com/nooor360/wikitime-mariadb-2026/actions/runs/47171833647
+).
+
+
+
 The suite contains **16 automated checks**: 12 original functional/integrity tests and four application-level tests.
 
 - [`tests/test_snapshot.py`](tests/test_snapshot.py): exactly six articles and 72 unique, complete, ordered revisions, with positive-duration validity periods.
@@ -348,7 +386,7 @@ The suite contains **16 automated checks**: 12 original functional/integrity tes
 
 - [`tests/test_workspace.py`](tests/test_workspace.py): historical revision changes, shared selection across workspace pages, independent navigation when a lookup has no match, and correction-lab boundaries plus SQL viewpoint switching. These are Streamlit `AppTest` checks against the real database, not browser pixel or responsive-layout tests.
 
-The [GitHub Actions workflow](.github/workflows/verify.yml) runs the same one-command setup in check mode on a clean Ubuntu runner, bootstraps twice and executes the suite. Check the [Actions tab](https://github.com/nooor360/wikitime-mariadb-2026/actions) for actual run status; a workflow definition alone does not establish a successful run.
+The [GitHub Actions workflow](.github/workflows/verify.yml) runs the same one-command setup in check mode on a clean Ubuntu runner, bootstraps twice and executes the suite. The first independent CI run succeeded on December 3, 2026. See the [successful verification run](https://github.com/nooor360/wikitime-mariadb-2026/actions/runs/47171833647) for the complete execution logs.
 
 The original 12 tests passed on the development database and a newly initialized Docker volume on December 1, 2026. After the final workspace redesign, the same suite was rerun on December 3 against ports 3307 and 3308; both runs passed all 12 tests (0.107 s and 0.097 s respectively). These durations are functional test timings, not performance benchmarks. This demonstrates functional correctness in those environments, **not** production-scale throughput or universal portability.
 
@@ -377,7 +415,7 @@ Without system versioning, a developer would typically use **application-written
 4. **Retention/partitioning:** current/history partitions can aid access and administration; they do not automatically cap storage. Purging history destroys evidence and is **not** performed by this project.
 5. **Current-version sentinel:** MariaDB's far-future `ROW_END` marks an open-ended *system* version, not a future Wikipedia action.
 6. **Versioning modes:** these labs use ordinary timestamp-based system versioning; transaction-precise versioning and its incompatibility with `PARTITION BY SYSTEM_TIME` are not implemented here.
-7. **Scope of validation:** no formal security audit, production concurrency test, controlled query-latency benchmark, or independent second-computer clone test was completed. The fresh-volume test was performed on the same developer Mac.
+7. **Scope of validation:** independent fresh-environment verification succeeded on GitHub Actions (Ubuntu Linux). No formal security audit, production concurrency test, or controlled query-latency benchmark has been completed.
 8. **Live Wikipedia may change:** future API fetches can differ if edits are suppressed or removed. The committed snapshot is the reproducible baseline; content requires contributor attribution.
 
 For detailed evidence and caveats, read the [temporal limitations](results/temporal_limitations_2026-12-01.md), [storage growth](results/history_growth_2026-12-01.md), and [partitioning](results/system_time_partitioning_2026-12-01.md) reports.
