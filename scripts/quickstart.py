@@ -1,4 +1,4 @@
-"""One-command setup for a fresh WikiTime clone (Python 3.13 + Docker Compose)."""
+"""One-command setup for a fresh WikiTime clone (Python 3.12/3.13 + Docker Compose)."""
 
 import argparse
 import os
@@ -41,8 +41,8 @@ def main():
     args = parser.parse_args()
     if not 1 <= args.app_port <= 65535:
         parser.error("--app-port must be between 1 and 65535")
-    if sys.version_info[:2] != (3, 13):
-        parser.error("Use Python 3.13, the documented project version.")
+    if sys.version_info[:2] not in ((3, 12), (3, 13)):
+        parser.error("Use Python 3.12 or 3.13.")
 
     run("docker", "compose", "version")
     run("docker", "info", "--format", "{{.ServerVersion}}")
@@ -51,7 +51,10 @@ def main():
     python = env_dir / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
     if not python.is_file():
         venv.EnvBuilder(with_pip=True).create(env_dir)
-    run(str(python), "-c", "import sys; assert sys.version_info[:2] == (3, 13), 'Existing .venv must use Python 3.13'")
+    expected = sys.version_info[:2]
+    run(str(python), "-c",
+        f"import sys; assert sys.version_info[:2] == {expected!r}, "
+        "'Existing .venv must match the Python version used for quickstart'")
     run(str(python), "-m", "pip", "install", "-r", "requirements.txt")
     run("docker", "compose", "config", "--quiet")
     run("docker", "compose", "up", "-d", "--wait")
