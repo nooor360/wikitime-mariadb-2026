@@ -64,6 +64,14 @@ The primary summary is the median of three trial medians; the pooled p95 is calc
 
 Current scan speedups by trial (unpartitioned / partitioned): 7.66x, 7.73x, 10.96x. The ratio of the summary update medians is 6.43x for unpartitioned versioning and 4.91x for partitioned versioning relative to ordinary InnoDB. Partitioning did not consistently improve update latency (slower in trials 1 and 2, faster in trial 3). The partitioned full-history scan summary was approximately 3.0% slower, and the initial-state AS OF scan summary approximately 3.4% slower. Current point reads remained sub-millisecond at the median in every configuration and trial. These results do not establish a general point-read improvement from partitioning.
 
+## Figures from the raw measurements
+
+![Current scan and committed update medians](../docs/figures/current-and-update.svg)
+
+![Historical scans and storage estimates](../docs/figures/history-and-storage.svg)
+
+Regenerate both charts from the full-run JSON with `python scripts/plot_temporal_benchmark.py`. Dots show individual trial summaries, not confidence intervals; panels have independent scales.
+
 ## Optimizer evidence
 
 | Query | Partition selection in all three trials | Access | Estimated rows (trial 1 / 2 / 3) |

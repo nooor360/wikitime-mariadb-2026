@@ -67,6 +67,12 @@ measurements, not universal performance guarantees.
 · [Benchmark implementation](scripts/benchmark_temporal.py)
 
 
+![Current aggregate and committed update latency, with three trial medians](docs/figures/current-and-update.svg)
+
+![Historical read latency and storage metadata estimates](docs/figures/history-and-storage.svg)
+
+The bars summarize the three trial builds; the dots show individual trial values, not confidence intervals. Figures are generated directly from the preserved full-run JSON with `python scripts/plot_temporal_benchmark.py` (no additional dependencies or database access). Different panels have separate scales.
+
 ## 2. Quick start: reproduce from a fresh clone
 
 Prerequisites: **Git, Docker Desktop (or Docker Engine with Compose), and Python 3.13**. The project was tested with **MariaDB 11.8.10** on Apple Silicon macOS. A local Docker database is sufficient; no hosted server is required.
@@ -475,6 +481,7 @@ For detailed evidence and caveats, read the [temporal limitations](results/tempo
 ```text
 WikiTime/
 ├── README.md
+├── CONTRIBUTING.md              # Development and evidence guidelines
 ├── compose.yaml                 # MariaDB 11.8.10, local port, healthcheck
 ├── .env.example                 # Public credential placeholders
 ├── requirements.txt             # Pinned Python dependencies
@@ -483,7 +490,9 @@ WikiTime/
 ├── .streamlit/
 │   └── config.toml              # Public theme settings
 ├── docs/
-│   └── screenshots/             # Final interface evidence
+│   ├── screenshots/             # Interface evidence
+│   ├── figures/                 # Reproducible benchmark charts
+│   └── temporal_benchmark_protocol.md
 ├── data/
 │   ├── README.md                # Source attribution and license
 │   └── wiki_snapshot.json       # Pinned real Wikipedia revisions
@@ -491,7 +500,9 @@ WikiTime/
 │   ├── fetch_wikipedia.py       # Optional live snapshot retrieval
 │   ├── load_wikipedia.py        # Snapshot importer
 │   ├── bootstrap_wikitime.py    # Safe repeatable setup and lab
-│   └── quickstart.py            # One-command setup and checks
+│   ├── quickstart.py            # One-command setup and checks
+│   ├── benchmark_temporal.py     # Repeated temporal performance trials
+│   └── plot_temporal_benchmark.py # Charts from preserved measurements
 ├── sql/                         # Nine numbered SQL files
 ├── tests/
 │   ├── test_snapshot.py
@@ -501,7 +512,9 @@ WikiTime/
     ├── history_growth_2026-12-01.md
     ├── system_time_partitioning_2026-12-01.md
     ├── fresh_install_2026-12-01.md
-    └── temporal_limitations_2026-12-01.md
+    ├── temporal_limitations_2026-12-01.md
+    ├── temporal_performance_2026-12-03.md
+    └── temporal_benchmark_*.json # Raw recorded measurements
 ```
 
 ## 11. Sources and documentation
@@ -513,6 +526,22 @@ WikiTime/
 - [MariaDB: InnoDB tablespace metadata](https://mariadb.com/docs/server/reference/system-tables/information-schema/information-schema-tables/information-schema-innodb-tables/information-schema-innodb_sys_tablespaces-table)
 - [MediaWiki Action API](https://www.mediawiki.org/wiki/API:Main_page)
 - [Wikipedia source histories and contributor attribution](data/README.md)
+
+## 12. Future work
+
+These are research directions, not completed features or measured claims.
+
+| Direction | Question and success criterion |
+| --- | --- |
+| Native application-period correction | Use `UPDATE ... FOR PORTION OF` on synthetic data; verify split boundaries, unchanged outer intervals and preserved earlier system-time state. |
+| Historical import models | Compare automatic replay, explicit historical insertion and bitemporal modelling on equivalent source data; measure load time, storage and retrieval and explain the meaning of each clock. |
+| Interval integrity | Test overlapping and missing periods; document detection and validation strategies with reproducible cases. |
+| Scaling and partitioning | Vary history depth at controlled current-row and payload sizes; compare latency, storage estimates and update costs to identify any workload-specific crossover. |
+| Wider source coverage | Add an optional larger attributed snapshot without replacing the small pinned reproducibility fixture. |
+| Storage and recovery | Investigate compression, rollback, deletion, retention and backup restoration in disposable experiments; never purge the demonstration history. |
+| Portability and usability | Verify additional Python versions in CI; expand the SQL tutorial and expose multi-version history clearly in the workspace. |
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for reproduction, verification and data-safety guidelines.
 
 ## Authors
 
