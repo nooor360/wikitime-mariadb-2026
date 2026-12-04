@@ -4,7 +4,7 @@ WikiTime is an educational MariaDB temporal-table tutorial. Changes should be re
 
 ## Setup and verification
 
-Clone the repository, start Docker and use Python 3.13 (the currently verified version). From the repository root:
+Clone the repository, start Docker and use Python 3.12 or 3.13 (both verified in CI). From the repository root:
 
 ```bash
 python3 scripts/quickstart.py --check

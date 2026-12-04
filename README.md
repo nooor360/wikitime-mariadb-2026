@@ -75,7 +75,7 @@ The bars summarize the three trial builds; the dots show individual trial values
 
 ## 2. Quick start: reproduce from a fresh clone
 
-Prerequisites: **Git, Docker Desktop (or Docker Engine with Compose), and Python 3.13**. The project was tested with **MariaDB 11.8.10** on Apple Silicon macOS. A local Docker database is sufficient; no hosted server is required.
+Prerequisites: **Git, Docker Desktop (or Docker Engine with Compose), and Python 3.12 or 3.13**. The project was tested with **MariaDB 11.8.10** on Apple Silicon macOS. A local Docker database is sufficient; no hosted server is required.
 
 ### One-command setup
 
@@ -85,7 +85,7 @@ After cloning the repository, open Docker Desktop (or start Docker Engine), then
 python3 scripts/quickstart.py
 ```
 
-This creates a virtual environment and a private `.env` with randomly generated passwords if absent, installs the pinned dependencies, starts the MariaDB container, loads the snapshot, runs all automated tests and launches Streamlit locally. It preserves any existing `.env` and database volume. Open http://127.0.0.1:8501 once the app starts. Use Python 3.13 (on Windows, `py -3.13 scripts/quickstart.py`); Docker Compose must support `up --wait`.
+This creates a virtual environment and a private `.env` with randomly generated passwords if absent, installs the pinned dependencies, starts the MariaDB container, loads the snapshot, runs all automated tests and launches Streamlit locally. It preserves any existing `.env` and database volume. Open http://127.0.0.1:8501 once the app starts. Use Python 3.12 or 3.13 (on Windows, `py -3.12 scripts/quickstart.py` or `py -3.13 scripts/quickstart.py`); Docker Compose must support `up --wait`.
 
 For a non-interactive verification without starting Streamlit, use:
 
@@ -477,6 +477,29 @@ The suite contains **19 automated checks**: 14 database/snapshot tests and five 
 - [`tests/test_workspace.py`](tests/test_workspace.py): historical revision changes, shared selection across workspace pages, independent navigation when a lookup has no match, and correction-lab boundaries plus SQL viewpoint switching. These are Streamlit `AppTest` checks against the real database, not browser pixel or responsive-layout tests.
 
 The [GitHub Actions workflow](.github/workflows/verify.yml) runs the same one-command setup in check mode on a clean Ubuntu runner, bootstraps twice and executes the suite. The first independent CI run succeeded on December 3, 2026. See the [successful verification run](https://github.com/nooor360/wikitime-mariadb-2026/actions/runs/47171833647) for the complete execution logs.
+
+### Python compatibility verification
+
+GitHub Actions now uses a Python 3.12 and 3.13 test matrix
+on Ubuntu 24.04. Both environments independently completed
+dependency installation, fresh MariaDB setup, repeated
+bootstrap and all 19 automated tests.
+
+| Python version | Tests passed | Test duration |
+| --- | ---: | ---: |
+| 3.12 | 19/19 | 3.439 s |
+| 3.13 | 19/19 | 3.314 s |
+
+The compatibility verification completed successfully in
+62 seconds overall on commit `ff8b44d`, with 38 successful
+test executions across the two environments.
+
+[View the complete compatibility CI run](https://github.com/nooor360/wikitime-mariadb-2026/actions/runs/47444874631).
+
+The local virtual environment must match the Python version
+used to invoke quickstart. Historical benchmark reports retain
+their original measured environment information.
+
 
 The original 12 tests passed on the development database and a newly initialized Docker volume on December 1, 2026. After the final workspace redesign, the same suite was rerun on December 3 against ports 3307 and 3308; both runs passed all 12 tests (0.107 s and 0.097 s respectively). These durations are functional test timings, not performance benchmarks. This demonstrates functional correctness in those environments, **not** production-scale throughput or universal portability.
 
