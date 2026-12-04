@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760">
+<rect width="1000" height="760" fill="#fff"/>
+<g font-family="Arial,sans-serif" fill="#233448">
+<text x="28" y="36" font-size="25" font-weight="bold">Historical modelling comparison</text>
+<text x="28" y="60" font-size="15">72 real revisions; three trial builds per model</text>
+<text x="28" y="88" font-size="18" font-weight="bold">Import duration</text>
+<text x="28" y="121" font-size="14">Automatic replay</text>
+<rect x="188" y="104" width="454.85" height="23" rx="3" fill="#b45309"/>
+<circle cx="538.66" cy="111" r="4" fill="#203040" stroke="white" stroke-width="1"/>
+<circle cx="768.00" cy="115" r="4" fill="#203040" stroke="white" stroke-width="1"/>
+<circle cx="642.85" cy="119" r="4" fill="#203040" stroke="white" stroke-width="1"/>
+<text x="795" y="121" font-size="14">240.609 ms</text>
+<text x="28" y="153" font-size="14">Direct insertion</text>
+<rect x="188" y="136" width="257.05" height="23" rx="3" fill="#64748b"/>
+<circle cx="445.05" cy="143" r="4" fill="#203040" stroke="white" stroke-width="1"/>
+<circle cx="445.93" cy="147" r="4" fill="#203040" stroke="white" stroke-width="1"/>
+<circle cx="442.42" cy="151" r="4" fill="#203040" stroke="white" stroke-width="1"/>
+<text x="795" y="153" font-size="14">135.977 ms</text>
+<text x="28" y="185" font-size="14">Bitemporal</text>
+<rect x="188" y="168" width="259.93" height="23" rx="3" fill="#087e83"/>
+<circle cx="443.21" cy="175" r="4" fill="#203040" stroke="white" stroke-width="1"/>
+<circle cx="447.93" cy="179" r="4" fill="#203040" stroke="white" stroke-width="1"/>
+<circle cx="486.67" cy="183" r="4" fill="#203040" stroke="white" stroke-width="1"/>
+<text x="795" y="185" font-size="14">137.499 ms</text>
+<line x1="188" x2="768" y1="204" y2="204" stroke="#cbd5e1"/>
+<text x="188" y="220" font-size="11">0</text>
+<text x="768" y="220" text-anchor="end" font-size="11">306.811 ms</text>
+<text x="28" y="246" font-size="18" font-weight="bold">Median historical lookup</text>
+<text x="28" y="279" font-size="14">Automatic replay</text>
+<rect x="188" y="262" width="545.50" height="23" rx="3" fill="#b45309"/>
+<circle cx="733.50" cy="269" r="4" fill="#203040" stroke="white" stroke-width="1"/>
+<circle cx="736.65" cy="273" r="4" fill="#203040" stroke="white" stroke-width="1"/>
+<circle cx="728.29" cy="277" r="4" fill="#203040" stroke="white" stroke-width="1"/>
+<text x="795" y="279" font-size="14">0.476 ms</text>
+<text x="28" y="311" font-size="14">Direct insertion</text>
+<rect x="188" y="294" width="549.77" height="23" rx="3" fill="#64748b"/>
+<circle cx="737.77" cy="301" r="4" fill="#203040" stroke="white" stroke-width="1"/>
+<circle cx="762.94" cy="305" r="4" fill="#203040" stroke="white" stroke-width="1"/>
+<circle cx="707.40" cy="309" r="4" fill="#203040" stroke="white" stroke-width="1"/>
+<text x="795" y="311" font-size="14">0.480 ms</text>
+<text x="28" y="343" font-size="14">Bitemporal</text>
+<rect x="188" y="326" width="561.81" height="23" rx="3" fill="#087e83"/>
+<circle cx="768.00" cy="333" r="4" fill="#203040" stroke="white" stroke-width="1"/>
+<circle cx="749.81" cy="337" r="4" fill="#203040" stroke="white" stroke-width="1"/>
+<circle cx="742.86" cy="341" r="4" fill="#203040" stroke="white" stroke-width="1"/>
+<text x="795" y="343" font-size="14">0.490 ms</text>
+<line x1="188" x2="768" y1="362" y2="362" stroke="#cbd5e1"/>
+<text x="188" y="378" font-size="11">0</text>
+<text x="768" y="378" text-anchor="end" font-size="11">0.506 ms</text>
+<text x="28" y="404" font-size="18" font-weight="bold">p95 historical lookup</text>
+<text x="28" y="437" font-size="14">Automatic replay</text>
+<rect x="188" y="420" width="473.50" height="23" rx="3" fill="#b45309"/>
+<circle cx="689.10" cy="427" r="4" fill="#203040" stroke="white" stroke-width="1"/>
+<circle cx="661.50" cy="431" r="4" fill="#203040" stroke="white" stroke-width="1"/>
+<circle cx="647.84" cy="435" r="4" fill="#203040" stroke="white" stroke-width="1"/>
+<text x="795" y="437" font-size="14">1.129 ms</text>
+<text x="28" y="469" font-size="14">Direct insertion</text>
+<rect x="188" y="452" width="570.72" height="23" rx="3" fill="#64748b"/>
+<circle cx="768.00" cy="459" r="4" fill="#203040" stroke="white" stroke-width="1"/>
+<circle cx="758.72" cy="463" r="4" fill="#203040" stroke="white" stroke-width="1"/>
+<circle cx="663.81" cy="467" r="4" fill="#203040" stroke="white" stroke-width="1"/>
+<text x="795" y="469" font-size="14">1.361 ms</text>
+<text x="28" y="501" font-size="14">Bitemporal</text>
+<rect x="188" y="484" width="549.24" height="23" rx="3" fill="#087e83"/>
+<circle cx="756.89" cy="491" r="4" fill="#203040" stroke="white" stroke-width="1"/>
+<circle cx="737.24" cy="495" r="4" fill="#203040" stroke="white" stroke-width="1"/>
+<circle cx="690.99" cy="499" r="4" fill="#203040" stroke="white" stroke-width="1"/>
+<text x="795" y="501" font-size="14">1.310 ms</text>
+<line x1="188" x2="768" y1="520" y2="520" stroke="#cbd5e1"/>
+<text x="188" y="536" font-size="11">0</text>
+<text x="768" y="536" text-anchor="end" font-size="11">1.384 ms</text>
+<text x="28" y="562" font-size="18" font-weight="bold">Allocated data and index estimate</text>
+<text x="28" y="595" font-size="14">Automatic replay</text>
+<rect x="188" y="578" width="562.76" height="23" rx="3" fill="#b45309"/>
+<circle cx="768.00" cy="585" r="4" fill="#203040" stroke="white" stroke-width="1"/>
+<circle cx="585.30" cy="589" r="4" fill="#203040" stroke="white" stroke-width="1"/>
+<circle cx="750.76" cy="593" r="4" fill="#203040" stroke="white" stroke-width="1"/>
+<text x="795" y="595" font-size="14">10448.000 KiB</text>
+<text x="28" y="627" font-size="14">Direct insertion</text>
+<rect x="188" y="610" width="304.22" height="23" rx="3" fill="#64748b"/>
+<circle cx="492.22" cy="617" r="4" fill="#203040" stroke="white" stroke-width="1"/>
+<circle cx="492.22" cy="621" r="4" fill="#203040" stroke="white" stroke-width="1"/>
+<circle cx="492.22" cy="625" r="4" fill="#203040" stroke="white" stroke-width="1"/>
+<text x="795" y="627" font-size="14">5648.000 KiB</text>
+<text x="28" y="659" font-size="14">Bitemporal</text>
+<rect x="188" y="642" width="304.22" height="23" rx="3" fill="#087e83"/>
+<circle cx="492.22" cy="649" r="4" fill="#203040" stroke="white" stroke-width="1"/>
+<circle cx="492.22" cy="653" r="4" fill="#203040" stroke="white" stroke-width="1"/>
+<circle cx="492.22" cy="657" r="4" fill="#203040" stroke="white" stroke-width="1"/>
+<text x="795" y="659" font-size="14">5648.000 KiB</text>
+<line x1="188" x2="768" y1="678" y2="678" stroke="#cbd5e1"/>
+<text x="188" y="694" font-size="11">0</text>
+<text x="768" y="694" text-anchor="end" font-size="11">10768.000 KiB</text>
+<text x="28" y="742" font-size="13">Bars: median of trial summaries. Dots: individual trial summaries. Storage is an engine estimate.</text></g></svg>

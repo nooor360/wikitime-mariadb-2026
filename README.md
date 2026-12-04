@@ -395,6 +395,42 @@ WIKITIME_DB_PORT=3308 python -m streamlit run app.py --server.address 127.0.0.1 
 
 Open **http://127.0.0.1:8502**. The database experiments documented in [`results/fresh_install_2026-12-01.md`](results/fresh_install_2026-12-01.md) intentionally **preserved both data volumes**.
 
+### Three historical timestamp modelling approaches
+
+WikiTime implements and experimentally compares three strategies
+for importing Wikipedia revision history:
+
+| Strategy | Median import | Historical lookup median |
+| --- | ---: | ---: |
+| Automatic replay | 240.609 ms | 0.476 ms |
+| Direct historical insertion | 135.977 ms | 0.480 ms |
+| Bitemporal modelling | 137.499 ms | 0.490 ms |
+
+The full experiment used the same 72 genuine Wikipedia revisions
+for every model, with three independent builds per strategy,
+6,480 measured historical lookups and 1,296 warm-up lookups.
+
+All source-content and historical-query assertions passed.
+
+Bitemporal modelling preserves Wikipedia validity separately from
+database recording time. In this workload, its median import
+duration was approximately 42.9% lower than automatic replay
+and 1.12% higher than direct historical insertion.
+
+Replay commits each revision separately, while the other
+strategies commit per article. The measurements compare complete
+loading strategies rather than isolated SQL statement speed.
+
+![Historical modelling benchmark](docs/figures/historical-models.svg)
+
+- [Full research report](results/historical_models_2026-12-04.md)
+- [Raw measurements](results/historical_models_full.json)
+- [Benchmark implementation](scripts/benchmark_historical_models.py)
+- [Reproducible report generator](scripts/report_historical_models.py)
+
+These results describe a small, single-machine workload and do
+not establish a universal performance ranking.
+
 ## 7. Automated test coverage
 
 ### Independent Linux verification
