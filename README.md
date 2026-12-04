@@ -31,6 +31,42 @@ The project demonstrates `WITH SYSTEM VERSIONING`, `FOR SYSTEM_TIME ALL`, `FOR S
 | What did retention cost in the initial run? | **8 MiB** additional InnoDB disk allocation; this is one workload, not a general overhead ratio. [Evidence](results/history_growth_2026-12-01.md) |
 | Can current queries avoid history partitions? | Yes, for the tested query: the optimizer selected only `p_current`; an all-history query selected both partitions. No latency gain was measured in this experiment. [Evidence](results/system_time_partitioning_2026-12-01.md) |
 
+### Performance at scale
+
+A controlled benchmark on MariaDB 11.8.10 compared
+ordinary, system-versioned and partitioned InnoDB tables.
+
+Each versioned table retained 110,000 versions, including
+100,000 historical versions, across three fresh trial builds.
+
+| Operation | Ordinary | Versioned | Partitioned |
+| --- | ---: | ---: | ---: |
+| Current aggregate scan | 1.542 ms | 12.078 ms | 1.563 ms |
+| Committed update of 10,000 rows | 7.547 ms | 48.545 ms | 37.076 ms |
+
+Values are medians of the three trial medians.
+
+System-time partitioning reduced current aggregate scan
+latency by approximately 87.1% (7.73x speedup) relative
+to the unpartitioned versioned table in this workload.
+
+EXPLAIN PARTITIONS confirmed that current scans selected
+only `p_current`. Historical scans accessed both partitions.
+
+Partitioning did not consistently accelerate historical
+queries or updates, and it did not remove the storage cost
+of retaining history.
+
+The experiment includes 720 measured reads, 90 committed
+update measurements, exact correctness assertions and
+preserved raw results. These are workload-specific
+measurements, not universal performance guarantees.
+
+[Full experimental report](results/temporal_performance_2026-12-03.md)
+· [Reproduction protocol](docs/temporal_benchmark_protocol.md)
+· [Benchmark implementation](scripts/benchmark_temporal.py)
+
+
 ## 2. Quick start: reproduce from a fresh clone
 
 Prerequisites: **Git, Docker Desktop (or Docker Engine with Compose), and Python 3.13**. The project was tested with **MariaDB 11.8.10** on Apple Silicon macOS. A local Docker database is sufficient; no hosted server is required.
@@ -103,7 +139,7 @@ New revisions: 72
 Already present: 0
 Snapshot: 6 articles, 72 revisions.
 Correction lab: two versions; source untouched. PASS
-Bootstrap PASS: WikiTime is ready for its 12 existing tests.
+Bootstrap PASS: WikiTime is ready for automated verification.
 ```
 
 The bootstrap creates missing schema, loads the committed Wikipedia JSON snapshot, performs the separate simulated correction and verifies its system history. It **does not delete tables or existing history** and refuses to overwrite a revision if its saved contents differ. Run it a second time to check repeatability: expected `New revisions: 0`, `Already present: 72`, and the same two correction versions.
@@ -281,7 +317,7 @@ The following observations were recorded **December 1, 2026**. System timestamps
 | [History partitioning](results/system_time_partitioning_2026-12-01.md) | One current + two historical versions; `EXPLAIN PARTITIONS` selects **`p_current`** for current-only and **`p_history,p_current`** for `FOR SYSTEM_TIME ALL`; **PASS** | Separation and optimizer partition selection, **not** a timed speedup |
 | [Timestamp trap / boundaries](results/temporal_limitations_2026-12-01.md) | Wikipedia-valid lookup on Nov 20: **1**; using Nov 20 as database `AS OF`: **0**; half-open boundaries **0,1,1,0**; correction history **PASS** | Wikipedia edit time differs from MariaDB import time; boundaries are inclusive-start/exclusive-end |
 
-The storage study uses **separate synthetic tables** with 1,000-character payloads to isolate versioning; it does not change the 72 Wikipedia records. The InnoDB tablespace measurement includes allocated pages, metadata, possible free space, and indexes. Initial `information_schema.TABLES` byte estimates were stale and were not treated as physical usage. **No controlled latency benchmark was conducted.**
+The storage study uses **separate synthetic tables** with 1,000-character payloads to isolate versioning; it does not change the 72 Wikipedia records. The InnoDB tablespace measurement includes allocated pages, metadata, possible free space, and indexes. Initial `information_schema.TABLES` byte estimates were stale and were not treated as physical usage. **No controlled latency benchmark was conducted in the December 1 storage study.** The separate [December 3 benchmark](results/temporal_performance_2026-12-03.md) provides measured latency comparisons.
 
 ### Run a SQL experiment
 
@@ -415,7 +451,7 @@ Without system versioning, a developer would typically use **application-written
 4. **Retention/partitioning:** current/history partitions can aid access and administration; they do not automatically cap storage. Purging history destroys evidence and is **not** performed by this project.
 5. **Current-version sentinel:** MariaDB's far-future `ROW_END` marks an open-ended *system* version, not a future Wikipedia action.
 6. **Versioning modes:** these labs use ordinary timestamp-based system versioning; transaction-precise versioning and its incompatibility with `PARTITION BY SYSTEM_TIME` are not implemented here.
-7. **Scope of validation:** independent fresh-environment verification succeeded on GitHub Actions (Ubuntu Linux). No formal security audit, production concurrency test, or controlled query-latency benchmark has been completed.
+7. **Scope of validation:** independent fresh-environment verification succeeded on GitHub Actions (Ubuntu Linux). A controlled single-machine query-latency benchmark was completed on December 3, 2026. No formal security audit or production concurrency test has been completed.
 8. **Live Wikipedia may change:** future API fetches can differ if edits are suppressed or removed. The committed snapshot is the reproducible baseline; content requires contributor attribution.
 
 For detailed evidence and caveats, read the [temporal limitations](results/temporal_limitations_2026-12-01.md), [storage growth](results/history_growth_2026-12-01.md), and [partitioning](results/system_time_partitioning_2026-12-01.md) reports.
