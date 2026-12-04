@@ -98,6 +98,16 @@ class WorkspaceTests(unittest.TestCase):
         self.assertEqual(sum("was not valid" in w.value for w in self.app.warning), 2)
         self.assertEqual(len(self.app.dataframe[0].value), 2)
 
+    def test_native_portion_history_and_date_selection(self):
+        self.navigate("System History")
+        self.assertEqual(len(self.app.dataframe[-1].value), 4)
+        self.assertIn("Before interval correction", self.text())
+        self.assertIn("After interval correction", self.text())
+        self.assertIn("Corrected", self.text())
+        self.app.date_input(key="portion_valid_date").set_value(date(2020, 7, 1)).run()
+        self.assert_healthy()
+        self.assertEqual(self.text().count("No matching interval"), 2)
+
 
 if __name__ == "__main__":
     unittest.main()

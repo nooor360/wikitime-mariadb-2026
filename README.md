@@ -8,7 +8,7 @@ A project for area 3, "System-versioned tables: history for free" for the [Maria
 
 WikiTime lets a user choose a Wikipedia article and UTC date to view a saved historical revision. It then goes further: a controlled correction shows how the *same* Wikipedia-valid revision can have two different answers depending on **when MariaDB knew about the data**.
 
-The project demonstrates `WITH SYSTEM VERSIONING`, `FOR SYSTEM_TIME ALL`, `FOR SYSTEM_TIME AS OF`, `PERIOD FOR`, and `PARTITION BY SYSTEM_TIME`. It includes pinned source data, nine SQL files, a five-page Streamlit workspace, twelve database/snapshot tests, four application-level tests, and reports based on actual observed results.
+The project demonstrates `WITH SYSTEM VERSIONING`, `FOR SYSTEM_TIME ALL`, `FOR SYSTEM_TIME AS OF`, `PERIOD FOR`, `UPDATE FOR PORTION OF`, and `PARTITION BY SYSTEM_TIME`. It includes pinned source data, eleven SQL files, a five-page Streamlit workspace, fourteen database/snapshot tests, five application-level tests, and reports based on actual observed results.
 
 ## 1. Research questions and the two clocks
 
@@ -145,6 +145,7 @@ New revisions: 72
 Already present: 0
 Snapshot: 6 articles, 72 revisions.
 Correction lab: two versions; source untouched. PASS
+Portion lab: three current intervals, four versions. PASS
 Bootstrap PASS: WikiTime is ready for automated verification.
 ```
 
@@ -156,7 +157,7 @@ The bootstrap creates missing schema, loads the committed Wikipedia JSON snapsho
 python -m unittest discover -s tests -v
 ```
 
-Expected with the expanded suite: **`Ran 16 tests`** followed by **`OK`**. The integration and application tests require a healthy running MariaDB container and configured `.env`.
+Expected with the expanded suite: **`Ran 19 tests`** followed by **`OK`**. The integration and application tests require a healthy running MariaDB container and configured `.env`.
 
 ### E. Launch the interactive time machine
 
@@ -176,7 +177,7 @@ Use the left-hand **Workspace** navigation. Open **Article**, choose **MariaDB**
 | --- | --- |
 | **Article** | Revision **1386178565**, original editor **GreenC bot**, validity dates, text preview, continuation, original wikitext excerpt and Wikipedia source link |
 | **Timeline** | Twelve imported revisions for the selected article, with editors, edit comments and validity intervals |
-| **System History** | MariaDB's system-time versions and recording timestamps for the selected revision |
+| **System History** | MariaDB's system-time versions for the selected revision, plus an independent synthetic four-version interval lab |
 | **SQL Explained** | The parameterized historical lookup, its current parameters and whether a revision matches |
 | **Correction Lab** | Before-and-after views of the *same* Wikipedia-valid revision, using live `FOR SYSTEM_TIME AS OF` queries |
 
@@ -191,6 +192,17 @@ Open **Correction Lab**. It always demonstrates MariaDB revision **1386178565**,
 ![Bitemporal correction comparison](docs/screenshots/05-correction-lab.png)
 
 The typo is **entirely simulated in a separate lab table**; it was **never** an actual Wikipedia edit. The authentic `wiki_revisions` record stays `GreenC bot`.
+
+### Try native application-time interval correction
+
+Open **System History** and scroll to **Native interval correction**.
+The synthetic lab displays three current validity intervals and four stored
+system versions. Select April 1, 2020: the earlier system viewpoint returns
+Original and the later viewpoint returns Corrected. Select July 1, 2020:
+both return no match. The database, not Python, splits the interval using
+`UPDATE ... FOR PORTION OF`. See the [experiment and SQL tutorial](docs/native_portion_lab.md).
+Existing restricted installations require a one-time administrator migration;
+fresh installations create the lab during bootstrap.
 
 ### Try a missing historical revision
 
@@ -421,7 +433,7 @@ https://github.com/nooor360/wikitime-mariadb-2026/actions/runs/47171833647
 
 
 
-The suite contains **16 automated checks**: 12 original functional/integrity tests and four application-level tests.
+The suite contains **19 automated checks**: 14 database/snapshot tests and five application-level tests, including three checks for the native interval lab.
 
 - [`tests/test_snapshot.py`](tests/test_snapshot.py): exactly six articles and 72 unique, complete, ordered revisions, with positive-duration validity periods.
 - [`tests/test_mariadb_integration.py`](tests/test_mariadb_integration.py): MariaDB versioning and schema exist; database rows match the pinned JSON; validity intervals are contiguous/nonoverlapping; start/end boundaries; two correction viewpoints; source metadata preserved; no lab match outside the revision interval.

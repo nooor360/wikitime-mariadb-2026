@@ -1,0 +1,181 @@
+{
+  "server": "11.8.10-MariaDB-ubu2404",
+  "port": 3307,
+  "synthetic": true,
+  "database": "wikitimeportionresearch",
+  "system_before": "2026-12-04 13:47:59.690953",
+  "system_after": "2026-12-04 13:47:59.747837",
+  "before": [
+    {
+      "case_id": 1,
+      "label": "Original",
+      "valid_from": "2020-01-01",
+      "valid_to": "2020-07-01",
+      "system_from": "2026-12-04 13:47:59.690953",
+      "system_to": "2106-02-07 06:28:15.999999"
+    }
+  ],
+  "current": [
+    {
+      "case_id": 1,
+      "label": "Original",
+      "valid_from": "2020-01-01",
+      "valid_to": "2020-03-01",
+      "system_from": "2026-12-04 13:47:59.747837",
+      "system_to": "2106-02-07 06:28:15.999999"
+    },
+    {
+      "case_id": 1,
+      "label": "Corrected",
+      "valid_from": "2020-03-01",
+      "valid_to": "2020-05-01",
+      "system_from": "2026-12-04 13:47:59.747837",
+      "system_to": "2106-02-07 06:28:15.999999"
+    },
+    {
+      "case_id": 1,
+      "label": "Original",
+      "valid_from": "2020-05-01",
+      "valid_to": "2020-07-01",
+      "system_from": "2026-12-04 13:47:59.747837",
+      "system_to": "2106-02-07 06:28:15.999999"
+    }
+  ],
+  "all_history": [
+    {
+      "case_id": 1,
+      "label": "Original",
+      "valid_from": "2020-01-01",
+      "valid_to": "2020-07-01",
+      "system_from": "2026-12-04 13:47:59.690953",
+      "system_to": "2026-12-04 13:47:59.747837"
+    },
+    {
+      "case_id": 1,
+      "label": "Original",
+      "valid_from": "2020-01-01",
+      "valid_to": "2020-03-01",
+      "system_from": "2026-12-04 13:47:59.747837",
+      "system_to": "2106-02-07 06:28:15.999999"
+    },
+    {
+      "case_id": 1,
+      "label": "Corrected",
+      "valid_from": "2020-03-01",
+      "valid_to": "2020-05-01",
+      "system_from": "2026-12-04 13:47:59.747837",
+      "system_to": "2106-02-07 06:28:15.999999"
+    },
+    {
+      "case_id": 1,
+      "label": "Original",
+      "valid_from": "2020-05-01",
+      "valid_to": "2020-07-01",
+      "system_from": "2026-12-04 13:47:59.747837",
+      "system_to": "2106-02-07 06:28:15.999999"
+    }
+  ],
+  "as_of_before": [
+    {
+      "case_id": 1,
+      "label": "Original",
+      "valid_from": "2020-01-01",
+      "valid_to": "2020-07-01",
+      "system_from": "2026-12-04 13:47:59.690953",
+      "system_to": "2026-12-04 13:47:59.747837"
+    }
+  ],
+  "as_of_after": [
+    {
+      "case_id": 1,
+      "label": "Original",
+      "valid_from": "2020-01-01",
+      "valid_to": "2020-03-01",
+      "system_from": "2026-12-04 13:47:59.747837",
+      "system_to": "2106-02-07 06:28:15.999999"
+    },
+    {
+      "case_id": 1,
+      "label": "Corrected",
+      "valid_from": "2020-03-01",
+      "valid_to": "2020-05-01",
+      "system_from": "2026-12-04 13:47:59.747837",
+      "system_to": "2106-02-07 06:28:15.999999"
+    },
+    {
+      "case_id": 1,
+      "label": "Original",
+      "valid_from": "2020-05-01",
+      "valid_to": "2020-07-01",
+      "system_from": "2026-12-04 13:47:59.747837",
+      "system_to": "2106-02-07 06:28:15.999999"
+    }
+  ],
+  "boundary_checks": [
+    {
+      "valid_date": "2019-12-31",
+      "before": [],
+      "after": []
+    },
+    {
+      "valid_date": "2020-01-01",
+      "before": [
+        "Original"
+      ],
+      "after": [
+        "Original"
+      ]
+    },
+    {
+      "valid_date": "2020-02-29",
+      "before": [
+        "Original"
+      ],
+      "after": [
+        "Original"
+      ]
+    },
+    {
+      "valid_date": "2020-03-01",
+      "before": [
+        "Original"
+      ],
+      "after": [
+        "Corrected"
+      ]
+    },
+    {
+      "valid_date": "2020-04-30",
+      "before": [
+        "Original"
+      ],
+      "after": [
+        "Corrected"
+      ]
+    },
+    {
+      "valid_date": "2020-05-01",
+      "before": [
+        "Original"
+      ],
+      "after": [
+        "Original"
+      ]
+    },
+    {
+      "valid_date": "2020-06-30",
+      "before": [
+        "Original"
+      ],
+      "after": [
+        "Original"
+      ]
+    },
+    {
+      "valid_date": "2020-07-01",
+      "before": [],
+      "after": []
+    }
+  ],
+  "status": "PASS"
+}

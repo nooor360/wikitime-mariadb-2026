@@ -9,7 +9,7 @@ import os
 import re
 from html import escape
 
-from datetime import datetime, time, timedelta
+from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
 import mwparserfromhell
@@ -671,8 +671,62 @@ elif page == "System History":
 
             st.caption(
                 "This source revision has one recorded version. "
-                "See Correction Lab for a two-version example."
+                "The synthetic lab below demonstrates multiple recorded versions."
             )
+
+    st.divider()
+    st.subheader("Native interval correction — synthetic data")
+    st.caption(
+        "This experiment is independent of the selected Wikipedia revision. "
+        "It does not modify the source data."
+    )
+    portion_sql = """SELECT label, valid_from, valid_to,
+       ROW_START AS system_from, ROW_END AS system_to
+FROM wiki_portion_lab FOR SYSTEM_TIME ALL
+WHERE case_id = 1 ORDER BY system_from, valid_from"""
+    try:
+        versions = execute_query(portion_sql)
+        current = execute_query(
+            "SELECT label, valid_from, valid_to, ROW_START AS system_from "
+            "FROM wiki_portion_lab WHERE case_id = 1 ORDER BY valid_from"
+        )
+        if not versions or not current:
+            st.info("Run the bootstrap to prepare the synthetic interval lab.")
+        else:
+            earlier = min(row["system_from"] for row in versions)
+            later = max(row["system_from"] for row in current)
+            left, right = st.columns(2)
+            left.metric("Current validity intervals", len(current))
+            right.metric("All recorded versions", len(versions))
+            st.dataframe([
+                {key: value.isoformat() if hasattr(value, "isoformat") else value
+                 for key, value in row.items()} for row in versions
+            ], hide_index=True, width="stretch")
+            day = st.date_input(
+                "Synthetic application date", value=date(2020, 4, 1),
+                min_value=date(2019, 12, 31), max_value=date(2020, 7, 1),
+                key="portion_valid_date",
+            )
+            lookup = """SELECT label FROM wiki_portion_lab
+FOR SYSTEM_TIME AS OF TIMESTAMP %s
+WHERE case_id = 1 AND valid_from <= %s AND valid_to > %s"""
+            left, right = st.columns(2)
+            for panel, title, checkpoint in (
+                (left, "Before interval correction", earlier),
+                (right, "After interval correction", later),
+            ):
+                rows = execute_query(lookup, (checkpoint, day, day))
+                panel.markdown(f"**{title}**")
+                panel.write(rows[0]["label"] if len(rows) == 1 else
+                            "No matching interval" if not rows else "Overlapping intervals")
+                panel.caption(f"System viewpoint (UTC): {checkpoint}")
+            st.code("""UPDATE wiki_portion_lab FOR PORTION OF validity
+FROM '2020-03-01' TO '2020-05-01'
+SET label = 'Corrected' WHERE case_id = 1;""", language="sql")
+            with st.expander("SQL for both system-time viewpoints"):
+                st.code(lookup, language="sql")
+    except pymysql.MySQLError as error:
+        st.error(f"Native interval lab query failed: {error}")
 
 
 # --------------------------------------------------

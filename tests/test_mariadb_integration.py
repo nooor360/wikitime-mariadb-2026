@@ -198,6 +198,51 @@ class MariaDBIntegrationTests(unittest.TestCase):
                 )
                 self.assertEqual(len(rows), 0)
 
+    def test_native_portion_current_intervals(self):
+        rows = self.query(
+            "SELECT label, valid_from, valid_to FROM wiki_portion_lab "
+            "WHERE case_id = 1 ORDER BY valid_from"
+        )
+        self.assertEqual([(r["label"], str(r["valid_from"]), str(r["valid_to"]))
+                          for r in rows], [
+            ("Original", "2020-01-01", "2020-03-01"),
+            ("Corrected", "2020-03-01", "2020-05-01"),
+            ("Original", "2020-05-01", "2020-07-01"),
+        ])
+
+    def test_native_portion_system_history_and_boundaries(self):
+        rows = self.query(
+            "SELECT label, valid_from, valid_to, ROW_START AS s, ROW_END AS e "
+            "FROM wiki_portion_lab FOR SYSTEM_TIME ALL "
+            "WHERE case_id = 1 ORDER BY s, valid_from"
+        )
+        self.assertEqual(len(rows), 4)
+        before, after = rows[0]["s"], rows[-1]["s"]
+        self.assertLess(before, after)
+        self.assertEqual(rows[0]["e"], after)
+        self.assertEqual((rows[0]["label"], str(rows[0]["valid_from"]),
+                          str(rows[0]["valid_to"])),
+                         ("Original", "2020-01-01", "2020-07-01"))
+        for day, old, new in (
+            ("2019-12-31", None, None), ("2020-01-01", "Original", "Original"),
+            ("2020-02-29", "Original", "Original"),
+            ("2020-03-01", "Original", "Corrected"),
+            ("2020-04-30", "Original", "Corrected"),
+            ("2020-05-01", "Original", "Original"),
+            ("2020-06-30", "Original", "Original"),
+            ("2020-07-01", None, None),
+        ):
+            for checkpoint, expected in ((before, old), (after, new)):
+                with self.subTest(day=day, checkpoint=checkpoint):
+                    matches = self.query(
+                        "SELECT label FROM wiki_portion_lab "
+                        "FOR SYSTEM_TIME AS OF TIMESTAMP %s "
+                        "WHERE case_id = 1 AND valid_from <= %s AND valid_to > %s",
+                        (checkpoint, day, day),
+                    )
+                    self.assertEqual([r["label"] for r in matches],
+                                     [] if expected is None else [expected])
+
 
 if __name__ == "__main__":
     unittest.main()

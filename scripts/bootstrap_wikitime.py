@@ -152,6 +152,33 @@ def ensure_correction_lab(connection):
     print("Correction lab: two versions; source untouched. PASS")
 
 
+def ensure_portion_lab(connection):
+    """Keep the completed synthetic interval experiment unchanged."""
+    if not table_exists(connection, "wiki_portion_lab"):
+        run_sql_file(connection, "10_native_portion_lab.sql")
+    with connection.cursor() as cursor:
+        cursor.execute(
+            "SELECT label, valid_from, valid_to FROM wiki_portion_lab "
+            "WHERE case_id = 1 ORDER BY valid_from"
+        )
+        rows = [(label, str(start), str(end))
+                for label, start, end in cursor.fetchall()]
+        expected = [
+            ("Original", "2020-01-01", "2020-03-01"),
+            ("Corrected", "2020-03-01", "2020-05-01"),
+            ("Original", "2020-05-01", "2020-07-01"),
+        ]
+        if rows != expected:
+            raise RuntimeError("Unexpected portion lab; refusing to overwrite it")
+        cursor.execute(
+            "SELECT COUNT(*) FROM wiki_portion_lab FOR SYSTEM_TIME ALL "
+            "WHERE case_id = 1"
+        )
+        if cursor.fetchone()[0] != 4:
+            raise RuntimeError("Portion lab should contain four system versions")
+    print("Portion lab: three current intervals, four versions. PASS")
+
+
 def main():
     password = os.getenv("WIKITIME_DB_PASSWORD")
     if not password or password == "replace_with_your_loader_password":
@@ -179,6 +206,7 @@ def main():
             cursor.execute("SET time_zone = '+00:00'")
         verify_snapshot(connection)
         ensure_correction_lab(connection)
+        ensure_portion_lab(connection)
     finally:
         connection.close()
 
