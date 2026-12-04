@@ -543,8 +543,35 @@ These are research directions, not completed features or measured claims.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for reproduction, verification and data-safety guidelines.
 
-## Authors
+## 13. Software licence
 
-**Nour Nail, Jessica Nasser, Alda Mohammed, Aya Kedadria.**
+WikiTime's original software and project-owned documentation
+are released under the [MIT License](LICENSE).
+
+Wikipedia article content is not relicensed under MIT.
+It remains subject to its applicable original licensing
+terms, as documented in [data/README.md](data/README.md).
+
+## 14. Project team
+
+WikiTime is an interdisciplinary database project covering
+temporal data modelling, software engineering, experimental
+research and application usability.
+
+| Team member | Technical focus | Areas of responsibility |
+| --- | --- | --- |
+| Nour Nail | Software Architecture & Temporal Database Engineering | Bitemporal modelling, MariaDB functionality, application development and experimental benchmarking |
+| Jessica Nasser | Data Engineering & Historical Research | Wikipedia revision data, historical timestamp models, data integrity and source validation |
+| Alda Mohammed | Database Performance & Quality Assurance | Query performance analysis, storage evaluation, automated testing and experimental verification |
+| Aya Kedadria | Application Usability & Technical Documentation | User experience evaluation, reproducibility, technical documentation and installation verification |
+
+The table describes the team's technical focus areas and
+assigned development and review responsibilities.
+- Alda: independent testing and performance evaluation.
+- Aya: documentation verification and usability evaluation.
+
+Assigned review responsibilities are distinguished from
+completed contributions and will be updated following
+verification.
 
 WikiTime is an educational MariaDB Area 3 demonstration, not a live or complete Wikipedia archival service.
