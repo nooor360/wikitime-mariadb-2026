@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="795" viewBox="0 0 1080 795" role="img">
+<rect width="1080" height="795" fill="#ffffff"/>
+<g font-family="Arial, sans-serif" fill="#203247">
+<text x="32" y="42" font-size="25" font-weight="700" text-anchor="start">Yearly partitioning: measured trade-offs</text>
+<text x="32" y="68" font-size="15" font-weight="400" text-anchor="start">Three trial builds per model | bars: medians; dots: individual trial summaries</text>
+<text x="32" y="110" font-size="19" font-weight="700" text-anchor="start">Import duration (ms)</text>
+<text x="32" y="147" font-size="15" font-weight="400" text-anchor="start">Replay yearly</text>
+<rect x="246.00" y="129.00" width="589.41" height="24.00" fill="#b45309" rx="2"/>
+<text x="910" y="147" font-size="15" font-weight="400" text-anchor="start">6,872.976</text>
+<circle cx="856.00" cy="141" r="4.5" fill="#203247" stroke="white"/>
+<circle cx="835.41" cy="141" r="4.5" fill="#203247" stroke="white"/>
+<circle cx="806.77" cy="141" r="4.5" fill="#203247" stroke="white"/>
+<text x="32" y="183" font-size="15" font-weight="400" text-anchor="start">Direct yearly</text>
+<rect x="246.00" y="165.00" width="16.07" height="24.00" fill="#087e83" rx="2"/>
+<text x="910" y="183" font-size="15" font-weight="400" text-anchor="start">187.431</text>
+<circle cx="262.66" cy="177" r="4.5" fill="#203247" stroke="white"/>
+<circle cx="262.07" cy="177" r="4.5" fill="#203247" stroke="white"/>
+<circle cx="261.84" cy="177" r="4.5" fill="#203247" stroke="white"/>
+<text x="32" y="219" font-size="15" font-weight="400" text-anchor="start">Direct unpartitioned</text>
+<rect x="246.00" y="201.00" width="14.07" height="24.00" fill="#64748b" rx="2"/>
+<text x="910" y="219" font-size="15" font-weight="400" text-anchor="start">164.080</text>
+<circle cx="260.33" cy="213" r="4.5" fill="#203247" stroke="white"/>
+<circle cx="259.36" cy="213" r="4.5" fill="#203247" stroke="white"/>
+<circle cx="260.07" cy="213" r="4.5" fill="#203247" stroke="white"/>
+<text x="246" y="253" font-size="12" font-weight="400" text-anchor="start">0</text>
+<text x="856" y="253" font-size="12" font-weight="400" text-anchor="end">7,113.086</text>
+<text x="32" y="275" font-size="19" font-weight="700" text-anchor="start">Current query median (ms)</text>
+<text x="32" y="312" font-size="15" font-weight="400" text-anchor="start">Replay yearly</text>
+<rect x="246.00" y="294.00" width="63.14" height="24.00" fill="#b45309" rx="2"/>
+<text x="910" y="312" font-size="15" font-weight="400" text-anchor="start">0.248</text>
+<circle cx="311.34" cy="306" r="4.5" fill="#203247" stroke="white"/>
+<circle cx="309.14" cy="306" r="4.5" fill="#203247" stroke="white"/>
+<circle cx="308.61" cy="306" r="4.5" fill="#203247" stroke="white"/>
+<text x="32" y="348" font-size="15" font-weight="400" text-anchor="start">Direct yearly</text>
+<rect x="246.00" y="330.00" width="68.92" height="24.00" fill="#087e83" rx="2"/>
+<text x="910" y="348" font-size="15" font-weight="400" text-anchor="start">0.271</text>
+<circle cx="314.77" cy="342" r="4.5" fill="#203247" stroke="white"/>
+<circle cx="314.92" cy="342" r="4.5" fill="#203247" stroke="white"/>
+<circle cx="319.61" cy="342" r="4.5" fill="#203247" stroke="white"/>
+<text x="32" y="384" font-size="15" font-weight="400" text-anchor="start">Direct unpartitioned</text>
+<rect x="246.00" y="366.00" width="607.84" height="24.00" fill="#64748b" rx="2"/>
+<text x="910" y="384" font-size="15" font-weight="400" text-anchor="start">2.387</text>
+<circle cx="803.79" cy="378" r="4.5" fill="#203247" stroke="white"/>
+<circle cx="853.84" cy="378" r="4.5" fill="#203247" stroke="white"/>
+<circle cx="856.00" cy="378" r="4.5" fill="#203247" stroke="white"/>
+<text x="246" y="418" font-size="12" font-weight="400" text-anchor="start">0</text>
+<text x="856" y="418" font-size="12" font-weight="400" text-anchor="end">2.395</text>
+<text x="32" y="440" font-size="19" font-weight="700" text-anchor="start">Historical lookup median (ms)</text>
+<text x="32" y="477" font-size="15" font-weight="400" text-anchor="start">Replay yearly</text>
+<rect x="246.00" y="459.00" width="522.01" height="24.00" fill="#b45309" rx="2"/>
+<text x="910" y="477" font-size="15" font-weight="400" text-anchor="start">0.356</text>
+<circle cx="768.01" cy="471" r="4.5" fill="#203247" stroke="white"/>
+<circle cx="779.38" cy="471" r="4.5" fill="#203247" stroke="white"/>
+<circle cx="763.54" cy="471" r="4.5" fill="#203247" stroke="white"/>
+<text x="32" y="513" font-size="15" font-weight="400" text-anchor="start">Direct yearly</text>
+<rect x="246.00" y="495.00" width="607.71" height="24.00" fill="#087e83" rx="2"/>
+<text x="910" y="513" font-size="15" font-weight="400" text-anchor="start">0.414</text>
+<circle cx="853.71" cy="507" r="4.5" fill="#203247" stroke="white"/>
+<circle cx="856.00" cy="507" r="4.5" fill="#203247" stroke="white"/>
+<circle cx="840.47" cy="507" r="4.5" fill="#203247" stroke="white"/>
+<text x="32" y="549" font-size="15" font-weight="400" text-anchor="start">Direct unpartitioned</text>
+<rect x="246.00" y="531.00" width="513.78" height="24.00" fill="#64748b" rx="2"/>
+<text x="910" y="549" font-size="15" font-weight="400" text-anchor="start">0.350</text>
+<circle cx="759.78" cy="543" r="4.5" fill="#203247" stroke="white"/>
+<circle cx="768.56" cy="543" r="4.5" fill="#203247" stroke="white"/>
+<circle cx="746.95" cy="543" r="4.5" fill="#203247" stroke="white"/>
+<text x="246" y="583" font-size="12" font-weight="400" text-anchor="start">0</text>
+<text x="856" y="583" font-size="12" font-weight="400" text-anchor="end">0.416</text>
+<text x="32" y="605" font-size="19" font-weight="700" text-anchor="start">Allocated data/index estimate (MiB)</text>
+<text x="32" y="642" font-size="15" font-weight="400" text-anchor="start">Replay yearly</text>
+<rect x="246.00" y="624.00" width="466.91" height="24.00" fill="#b45309" rx="2"/>
+<text x="910" y="642" font-size="15" font-weight="400" text-anchor="start">1.938</text>
+<circle cx="712.91" cy="636" r="4.5" fill="#203247" stroke="white"/>
+<circle cx="712.91" cy="636" r="4.5" fill="#203247" stroke="white"/>
+<circle cx="712.91" cy="636" r="4.5" fill="#203247" stroke="white"/>
+<text x="32" y="678" font-size="15" font-weight="400" text-anchor="start">Direct yearly</text>
+<rect x="246.00" y="660.00" width="610.00" height="24.00" fill="#087e83" rx="2"/>
+<text x="910" y="678" font-size="15" font-weight="400" text-anchor="start">2.531</text>
+<circle cx="856.00" cy="672" r="4.5" fill="#203247" stroke="white"/>
+<circle cx="856.00" cy="672" r="4.5" fill="#203247" stroke="white"/>
+<circle cx="856.00" cy="672" r="4.5" fill="#203247" stroke="white"/>
+<text x="32" y="714" font-size="15" font-weight="400" text-anchor="start">Direct unpartitioned</text>
+<rect x="246.00" y="696.00" width="365.25" height="24.00" fill="#64748b" rx="2"/>
+<text x="910" y="714" font-size="15" font-weight="400" text-anchor="start">1.516</text>
+<circle cx="611.25" cy="708" r="4.5" fill="#203247" stroke="white"/>
+<circle cx="611.25" cy="708" r="4.5" fill="#203247" stroke="white"/>
+<circle cx="611.25" cy="708" r="4.5" fill="#203247" stroke="white"/>
+<text x="246" y="748" font-size="12" font-weight="400" text-anchor="start">0</text>
+<text x="856" y="748" font-size="12" font-weight="400" text-anchor="end">2.531</text>
+<text x="32" y="779" font-size="14" font-weight="400" text-anchor="start">Replay commits per revision; direct insertion commits per article. Storage is an engine estimate.</text>
+</g></svg>

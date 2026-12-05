@@ -73,6 +73,31 @@ measurements, not universal performance guarantees.
 
 The bars summarize the three trial builds; the dots show individual trial values, not confidence intervals. Figures are generated directly from the preserved full-run JSON with `python scripts/plot_temporal_benchmark.py` (no additional dependencies or database access). Different panels have separate scales.
 
+### Real historical metadata and yearly system-time partitioning
+
+An optional pinned dataset contains 19,507 accessible Wikipedia revision
+metadata records across six articles (2001–2026), separate from the
+72 full-content quickstart revisions. Nine experimental builds and
+2,790 timed queries compare automatic replay, direct yearly insertion
+and direct unpartitioned insertion. All builds retained six current and
+19,501 historical records.
+
+Direct backdating populated 26 history-end years; replay populated one.
+For the direct model, yearly partitioning yielded a 8.82x current-read
+speedup, but increased allocated storage estimates by 67.0% and
+historical lookup median latency by 18.3%. Import timings also
+reflect different commit batching. These are single-machine measurements,
+not universal performance guarantees.
+
+![Exact yearly history distribution](docs/figures/yearly-partition-distribution.svg)
+
+![Yearly partition performance](docs/figures/yearly-partition-performance.svg)
+
+- [Full research report](results/yearly_partitions_2026-12-05.md)
+- [Extended dataset provenance](data/extended_metadata.md)
+- [Raw full evidence](results/yearly_partitions_full.json)
+- [Reproducible benchmark](scripts/benchmark_yearly_partitions.py)
+
 ## 2. Quick start: reproduce from a fresh clone
 
 Prerequisites: **Git, Docker Desktop (or Docker Engine with Compose), and Python 3.12 or 3.13**. The project was tested with **MariaDB 11.8.10** on Apple Silicon macOS. A local Docker database is sufficient; no hosted server is required.
@@ -692,11 +717,5 @@ research and application usability.
 
 The table summarizes the project's technical focus areas
 and team responsibilities.
-- Alda: independent testing and performance evaluation.
-- Aya: documentation verification and usability evaluation.
-
-Assigned review responsibilities are distinguished from
-completed contributions and will be updated following
-verification.
 
 WikiTime is an educational MariaDB Area 3 demonstration, not a live or complete Wikipedia archival service.

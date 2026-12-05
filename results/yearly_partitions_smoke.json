@@ -1,0 +1,2623 @@
+{
+  "utc": "2026-12-05 15:38:49.993671+00:00",
+  "database": "wikitimeportionresearch",
+  "port": 3307,
+  "server_version": "11.8.10-MariaDB-ubu2404",
+  "secure_timestamp": "NO",
+  "buffer_pool_bytes": 134217728,
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "python": "3.13.7",
+  "dataset": {
+    "sha256": "2f2fee465146e882e0553745139a971ca23cf4f13d5a3b3d52964f75a653ea16",
+    "cutoff_exclusive": "2026-11-30T00:00:00Z",
+    "source_count": 19507,
+    "articles": {
+      "MariaDB": {
+        "pageid": 24960699,
+        "count": 1019,
+        "first": "2009-11-04 15:49:24",
+        "last": "2026-11-29 00:38:07",
+        "parent_chain_discontinuities": 0
+      },
+      "Herman Hollerith": {
+        "pageid": 13969,
+        "count": 1566,
+        "first": "2001-10-18 08:41:23",
+        "last": "2026-10-31 13:07:54",
+        "parent_chain_discontinuities": 0
+      },
+      "Relational database": {
+        "pageid": 25873,
+        "count": 1754,
+        "first": "2001-10-27 22:15:19",
+        "last": "2026-09-18 06:12:01",
+        "parent_chain_discontinuities": 1
+      },
+      "SQL": {
+        "pageid": 29004,
+        "count": 4842,
+        "first": "2001-06-28 06:40:13",
+        "last": "2026-11-27 17:44:50",
+        "parent_chain_discontinuities": 7
+      },
+      "IBM": {
+        "pageid": 40379651,
+        "count": 8234,
+        "first": "2001-10-16 01:09:14",
+        "last": "2026-11-24 20:51:54",
+        "parent_chain_discontinuities": 7
+      },
+      "Bremen": {
+        "pageid": 9420388,
+        "count": 2092,
+        "first": "2001-05-17 16:32:25",
+        "last": "2026-11-26 23:22:46",
+        "parent_chain_discontinuities": 3
+      }
+    },
+    "used_count": 30,
+    "limit_per_article": 5,
+    "used_source_years": {
+      "2001": 17,
+      "2002": 8,
+      "2009": 5
+    }
+  },
+  "repeats": 3,
+  "trials": [
+    {
+      "trial": 1,
+      "order": [
+        "replay_yearly",
+        "direct_yearly",
+        "direct_plain"
+      ],
+      "models": {
+        "replay_yearly": {
+          "ddl": "CREATE TABLE `wt_year_794ac6a34b4d4c71_replay_yearly` (article_id BIGINT NOT NULL, revision_id BIGINT NOT NULL, parent_id BIGINT NOT NULL, source_time DATETIME(6) NOT NULL, content_bytes BIGINT NOT NULL, PRIMARY KEY(article_id)) ENGINE=InnoDB WITH SYSTEM VERSIONING PARTITION BY SYSTEM_TIME INTERVAL 1 YEAR STARTS '2001-01-01 00:00:00' AUTO PARTITIONS 28",
+          "import_ms": 15.211375,
+          "current": 6,
+          "all": 30,
+          "history": 24,
+          "history_end_years": {
+            "2026": 24
+          },
+          "partitions": [
+            {
+              "name": "p0",
+              "description": "2002-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p1",
+              "description": "2003-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p2",
+              "description": "2004-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p3",
+              "description": "2005-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p4",
+              "description": "2006-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p5",
+              "description": "2007-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p6",
+              "description": "2008-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p7",
+              "description": "2009-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p8",
+              "description": "2010-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p9",
+              "description": "2011-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p10",
+              "description": "2012-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p11",
+              "description": "2013-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p12",
+              "description": "2014-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p13",
+              "description": "2015-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p14",
+              "description": "2016-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p15",
+              "description": "2017-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p16",
+              "description": "2018-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p17",
+              "description": "2019-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p18",
+              "description": "2020-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p19",
+              "description": "2021-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p20",
+              "description": "2022-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p21",
+              "description": "2023-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p22",
+              "description": "2024-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p23",
+              "description": "2025-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p24",
+              "description": "2026-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p25",
+              "description": "2027-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 24,
+              "history_end_years": {
+                "2026": 24
+              },
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p26",
+              "description": "2028-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "pn",
+              "description": "CURRENT",
+              "exact_current": 6,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            }
+          ],
+          "current_query": {
+            "median_ms": 0.2475,
+            "p95_ms": 0.25275,
+            "samples_ms": [
+              0.2475,
+              0.241792,
+              0.25275
+            ]
+          },
+          "current_explain": [
+            {
+              "id": 1,
+              "select_type": "SIMPLE",
+              "table": "wt_year_794ac6a34b4d4c71_replay_yearly",
+              "type": "index",
+              "possible_keys": null,
+              "key": "PRIMARY",
+              "key_len": "15",
+              "ref": null,
+              "rows": "6",
+              "Extra": ""
+            }
+          ],
+          "historical_lookup": {
+            "median_ms": 0.2314165,
+            "p95_ms": 0.290667,
+            "samples_ms": [
+              0.231,
+              0.20825,
+              0.228958,
+              0.212458,
+              0.217042,
+              0.216458,
+              0.220583,
+              0.205042,
+              0.199625,
+              0.234584,
+              0.290667,
+              0.266209,
+              0.27625,
+              0.249625,
+              0.235625,
+              0.284208,
+              0.252959,
+              0.237042,
+              0.22075,
+              0.231541,
+              0.25825,
+              0.238958,
+              0.223,
+              0.209125,
+              0.214,
+              0.223375,
+              0.208917,
+              0.205709,
+              0.235459,
+              0.214416,
+              0.212666,
+              0.215333,
+              0.202875,
+              0.229542,
+              0.22775,
+              0.256417,
+              0.231125,
+              0.217375,
+              0.205625,
+              0.802709,
+              0.817833,
+              0.570875,
+              0.262875,
+              0.222958,
+              0.281084,
+              0.240583,
+              0.254292,
+              0.230875,
+              0.244,
+              0.236,
+              0.243541,
+              0.235958,
+              0.244792,
+              0.234708,
+              0.217333,
+              0.296167,
+              0.223791,
+              0.227541,
+              0.231292,
+              0.237292,
+              0.239958,
+              0.218917,
+              0.230417,
+              0.255125,
+              0.2615,
+              0.242834,
+              0.250125,
+              0.244375,
+              0.231125,
+              0.229708,
+              0.254042,
+              0.244541,
+              0.238708,
+              0.241375,
+              0.256542,
+              0.225625,
+              0.236333,
+              0.226667,
+              0.273125,
+              0.22575,
+              0.249292,
+              0.20825,
+              0.223458,
+              0.210042,
+              0.229042,
+              0.238917,
+              0.245583,
+              0.227375,
+              0.2155,
+              0.228583
+            ]
+          },
+          "historical_explains": [
+            {
+              "revision_id": 323905979,
+              "as_of": "2026-12-05 15:38:49.787831",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_replay_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "6",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 323906031,
+              "as_of": "2026-12-05 15:38:49.788566",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_replay_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "5",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 323906129,
+              "as_of": "2026-12-05 15:38:49.789170",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_replay_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "4",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 323906210,
+              "as_of": "2026-12-05 15:38:49.789953",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_replay_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "3",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 331781982,
+              "as_of": "2026-12-05 15:38:49.790456",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_replay_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "3",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 406608182,
+              "as_of": "2026-12-05 15:38:49.790965",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_replay_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "6",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 67644,
+              "as_of": "2026-12-05 15:38:49.791446",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_replay_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "5",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 69181,
+              "as_of": "2026-12-05 15:38:49.791932",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_replay_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "4",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 330535,
+              "as_of": "2026-12-05 15:38:49.792419",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_replay_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "3",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 342394,
+              "as_of": "2026-12-05 15:38:49.792861",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_replay_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "3",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 278124,
+              "as_of": "2026-12-05 15:38:49.793322",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_replay_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "6",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 398622384,
+              "as_of": "2026-12-05 15:38:49.793781",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_replay_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "5",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 278125,
+              "as_of": "2026-12-05 15:38:49.794265",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_replay_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "4",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 278126,
+              "as_of": "2026-12-05 15:38:49.794783",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_replay_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "3",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 278127,
+              "as_of": "2026-12-05 15:38:49.795399",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_replay_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "3",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 334268451,
+              "as_of": "2026-12-05 15:38:49.795962",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_replay_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "6",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 334268717,
+              "as_of": "2026-12-05 15:38:49.796471",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_replay_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "5",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 334268718,
+              "as_of": "2026-12-05 15:38:49.796903",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_replay_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "4",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 334268719,
+              "as_of": "2026-12-05 15:38:49.797431",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_replay_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "3",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 334268720,
+              "as_of": "2026-12-05 15:38:49.797918",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_replay_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "3",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 356148219,
+              "as_of": "2026-12-05 15:38:49.798429",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_replay_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "6",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 356148220,
+              "as_of": "2026-12-05 15:38:49.798960",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_replay_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "5",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 258673,
+              "as_of": "2026-12-05 15:38:49.799448",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_replay_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "4",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 22086,
+              "as_of": "2026-12-05 15:38:49.799859",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_replay_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "3",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 26362,
+              "as_of": "2026-12-05 15:38:49.800319",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_replay_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "3",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 1358234928,
+              "as_of": "2026-12-05 15:38:49.800751",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_replay_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "6",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 1358234929,
+              "as_of": "2026-12-05 15:38:49.801213",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_replay_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "5",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 1358234930,
+              "as_of": "2026-12-05 15:38:49.801653",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_replay_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "4",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 1358234931,
+              "as_of": "2026-12-05 15:38:49.802134",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_replay_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "3",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 1358234932,
+              "as_of": "2026-12-05 15:38:49.802556",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_replay_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "3",
+                  "Extra": "Using where"
+                }
+              ]
+            }
+          ],
+          "allocation_estimate_bytes": 458752
+        },
+        "direct_yearly": {
+          "ddl": "CREATE TABLE `wt_year_794ac6a34b4d4c71_direct_yearly` (article_id BIGINT NOT NULL, revision_id BIGINT NOT NULL, parent_id BIGINT NOT NULL, source_time DATETIME(6) NOT NULL, content_bytes BIGINT NOT NULL, PRIMARY KEY(article_id)) ENGINE=InnoDB WITH SYSTEM VERSIONING PARTITION BY SYSTEM_TIME INTERVAL 1 YEAR STARTS '2001-01-01 00:00:00' AUTO PARTITIONS 28",
+          "import_ms": 3.687416,
+          "current": 6,
+          "all": 30,
+          "history": 24,
+          "history_end_years": {
+            "2001": 12,
+            "2002": 8,
+            "2009": 4
+          },
+          "partitions": [
+            {
+              "name": "p0",
+              "description": "2002-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 12,
+              "history_end_years": {
+                "2001": 12
+              },
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p1",
+              "description": "2003-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 8,
+              "history_end_years": {
+                "2002": 8
+              },
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p2",
+              "description": "2004-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p3",
+              "description": "2005-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p4",
+              "description": "2006-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p5",
+              "description": "2007-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p6",
+              "description": "2008-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p7",
+              "description": "2009-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p8",
+              "description": "2010-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 4,
+              "history_end_years": {
+                "2009": 4
+              },
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p9",
+              "description": "2011-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p10",
+              "description": "2012-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p11",
+              "description": "2013-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p12",
+              "description": "2014-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p13",
+              "description": "2015-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p14",
+              "description": "2016-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p15",
+              "description": "2017-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p16",
+              "description": "2018-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p17",
+              "description": "2019-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p18",
+              "description": "2020-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p19",
+              "description": "2021-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p20",
+              "description": "2022-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p21",
+              "description": "2023-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p22",
+              "description": "2024-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p23",
+              "description": "2025-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p24",
+              "description": "2026-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p25",
+              "description": "2027-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "p26",
+              "description": "2028-01-01 00:00:00",
+              "exact_current": 0,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            },
+            {
+              "name": "pn",
+              "description": "CURRENT",
+              "exact_current": 6,
+              "exact_history": 0,
+              "history_end_years": {},
+              "data_bytes_estimate": 16384,
+              "index_bytes_estimate": 0
+            }
+          ],
+          "current_query": {
+            "median_ms": 0.213541,
+            "p95_ms": 0.219333,
+            "samples_ms": [
+              0.213541,
+              0.219333,
+              0.212584
+            ]
+          },
+          "current_explain": [
+            {
+              "id": 1,
+              "select_type": "SIMPLE",
+              "table": "wt_year_794ac6a34b4d4c71_direct_yearly",
+              "type": "index",
+              "possible_keys": null,
+              "key": "PRIMARY",
+              "key_len": "15",
+              "ref": null,
+              "rows": "6",
+              "Extra": ""
+            }
+          ],
+          "historical_lookup": {
+            "median_ms": 0.2319585,
+            "p95_ms": 0.25925,
+            "samples_ms": [
+              0.197792,
+              0.230792,
+              0.195416,
+              0.1885,
+              0.206,
+              0.225708,
+              0.190292,
+              0.196459,
+              0.198042,
+              0.184292,
+              0.17425,
+              0.197917,
+              0.179209,
+              0.186958,
+              0.183084,
+              0.192,
+              0.185792,
+              0.220167,
+              0.235167,
+              0.224417,
+              0.259833,
+              0.231,
+              0.24,
+              0.250792,
+              0.246375,
+              0.225834,
+              0.223875,
+              0.233292,
+              0.232583,
+              0.259125,
+              0.231958,
+              0.225459,
+              0.25925,
+              0.243167,
+              0.22225,
+              0.252041,
+              0.23825,
+              0.232708,
+              0.237458,
+              0.234291,
+              0.26025,
+              0.232875,
+              0.232042,
+              0.223916,
+              0.246625,
+              0.226292,
+              0.244375,
+              0.224417,
+              0.291375,
+              0.228,
+              0.228792,
+              0.230167,
+              0.223791,
+              0.219708,
+              0.237875,
+              0.227791,
+              0.2285,
+              0.227917,
+              0.251083,
+              0.266833,
+              0.255333,
+              0.2345,
+              0.240791,
+              0.230375,
+              0.245333,
+              0.245708,
+              0.253708,
+              0.244792,
+              0.222875,
+              0.229583,
+              0.232416,
+              0.242958,
+              0.219333,
+              0.246458,
+              0.232166,
+              0.258125,
+              0.225833,
+              0.232833,
+              0.229375,
+              0.225458,
+              0.251125,
+              0.246459,
+              0.232042,
+              0.234834,
+              0.226625,
+              0.23325,
+              0.219625,
+              0.23625,
+              0.252958,
+              0.231959
+            ]
+          },
+          "historical_explains": [
+            {
+              "revision_id": 323905979,
+              "as_of": "2009-11-04 15:49:24",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "23",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 323906031,
+              "as_of": "2009-11-04 15:49:44",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "22",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 323906129,
+              "as_of": "2009-11-04 15:50:22",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "21",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 323906210,
+              "as_of": "2009-11-04 15:50:51",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "20",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 331781982,
+              "as_of": "2009-12-15 09:47:16",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "20",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 406608182,
+              "as_of": "2001-10-18 08:41:23",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "31",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 67644,
+              "as_of": "2002-02-25 15:51:15",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "29",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 69181,
+              "as_of": "2002-04-26 13:42:51",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "28",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 330535,
+              "as_of": "2002-04-30 06:50:55",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "27",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 342394,
+              "as_of": "2002-10-02 11:38:30",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "27",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 278124,
+              "as_of": "2001-10-27 22:15:19",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "30",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 398622384,
+              "as_of": "2001-10-27 23:17:15",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "29",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 278125,
+              "as_of": "2001-11-12 02:04:33",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "29",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 278126,
+              "as_of": "2002-01-10 22:14:43",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "27",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 278127,
+              "as_of": "2002-01-10 22:16:01",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "27",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 334268451,
+              "as_of": "2001-06-28 06:40:13",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "31",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 334268717,
+              "as_of": "2001-11-29 22:14:54",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "30",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 334268718,
+              "as_of": "2001-11-29 22:21:56",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "29",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 334268719,
+              "as_of": "2001-11-29 22:22:01",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "28",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 334268720,
+              "as_of": "2001-11-29 22:26:38",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "28",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 356148219,
+              "as_of": "2001-10-16 01:09:14",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "30",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 356148220,
+              "as_of": "2001-12-17 21:16:06",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "29",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 258673,
+              "as_of": "2001-12-23 16:09:45",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "29",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 22086,
+              "as_of": "2002-02-25 15:43:11",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "27",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 26362,
+              "as_of": "2002-03-03 08:53:38",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "27",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 1358234928,
+              "as_of": "2001-05-17 16:32:25",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "31",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 1358234929,
+              "as_of": "2001-05-17 16:41:48",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "30",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 1358234930,
+              "as_of": "2001-05-17 19:58:51",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "29",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 1358234931,
+              "as_of": "2001-05-17 19:59:14",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "28",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 1358234932,
+              "as_of": "2001-05-17 20:03:13",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_yearly",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "28",
+                  "Extra": "Using where"
+                }
+              ]
+            }
+          ],
+          "allocation_estimate_bytes": 458752
+        },
+        "direct_plain": {
+          "ddl": "CREATE TABLE `wt_year_794ac6a34b4d4c71_direct_plain` (article_id BIGINT NOT NULL, revision_id BIGINT NOT NULL, parent_id BIGINT NOT NULL, source_time DATETIME(6) NOT NULL, content_bytes BIGINT NOT NULL, PRIMARY KEY(article_id)) ENGINE=InnoDB WITH SYSTEM VERSIONING",
+          "import_ms": 3.142292,
+          "current": 6,
+          "all": 30,
+          "history": 24,
+          "history_end_years": {
+            "2001": 12,
+            "2002": 8,
+            "2009": 4
+          },
+          "partitions": [],
+          "current_query": {
+            "median_ms": 0.226917,
+            "p95_ms": 0.233458,
+            "samples_ms": [
+              0.219333,
+              0.233458,
+              0.226917
+            ]
+          },
+          "current_explain": [
+            {
+              "id": 1,
+              "select_type": "SIMPLE",
+              "table": "wt_year_794ac6a34b4d4c71_direct_plain",
+              "type": "index",
+              "possible_keys": null,
+              "key": "PRIMARY",
+              "key_len": "15",
+              "ref": null,
+              "rows": "30",
+              "Extra": "Using where"
+            }
+          ],
+          "historical_lookup": {
+            "median_ms": 0.238875,
+            "p95_ms": 0.46475,
+            "samples_ms": [
+              0.170209,
+              0.197791,
+              0.176042,
+              0.168917,
+              0.171916,
+              0.19,
+              0.175875,
+              0.181958,
+              0.17075,
+              0.170334,
+              0.16725,
+              0.169417,
+              0.165709,
+              0.171917,
+              0.159375,
+              0.176583,
+              0.168958,
+              0.168666,
+              0.195,
+              0.171625,
+              0.167625,
+              0.192125,
+              0.176375,
+              0.170292,
+              0.169833,
+              0.176541,
+              0.171584,
+              0.182667,
+              0.212708,
+              0.16725,
+              0.190833,
+              0.2,
+              0.167333,
+              0.178125,
+              0.222792,
+              0.183125,
+              0.196833,
+              0.2215,
+              0.197125,
+              0.258417,
+              0.194959,
+              0.203583,
+              0.253666,
+              0.278417,
+              0.259958,
+              0.373208,
+              0.290084,
+              0.298959,
+              0.258292,
+              0.288709,
+              0.276167,
+              0.454917,
+              0.382125,
+              0.39525,
+              0.46475,
+              0.41625,
+              0.37675,
+              0.410833,
+              0.356416,
+              0.4615,
+              0.444291,
+              0.361,
+              0.288333,
+              0.355541,
+              0.433917,
+              0.403167,
+              0.648,
+              0.4505,
+              0.411375,
+              0.301792,
+              0.282084,
+              0.28525,
+              0.318542,
+              0.342167,
+              0.338208,
+              0.275083,
+              0.304167,
+              0.286959,
+              0.279,
+              0.308667,
+              0.329875,
+              0.601541,
+              0.730417,
+              0.5985,
+              0.239833,
+              0.237917,
+              0.241209,
+              0.213167,
+              0.219792,
+              0.203792
+            ]
+          },
+          "historical_explains": [
+            {
+              "revision_id": 323905979,
+              "as_of": "2009-11-04 15:49:24",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_plain",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "5",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 323906031,
+              "as_of": "2009-11-04 15:49:44",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_plain",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "4",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 323906129,
+              "as_of": "2009-11-04 15:50:22",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_plain",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "3",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 323906210,
+              "as_of": "2009-11-04 15:50:51",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_plain",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "2",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 331781982,
+              "as_of": "2009-12-15 09:47:16",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_plain",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "1",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 406608182,
+              "as_of": "2001-10-18 08:41:23",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_plain",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "5",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 67644,
+              "as_of": "2002-02-25 15:51:15",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_plain",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "4",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 69181,
+              "as_of": "2002-04-26 13:42:51",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_plain",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "3",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 330535,
+              "as_of": "2002-04-30 06:50:55",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_plain",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "2",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 342394,
+              "as_of": "2002-10-02 11:38:30",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_plain",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "1",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 278124,
+              "as_of": "2001-10-27 22:15:19",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_plain",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "5",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 398622384,
+              "as_of": "2001-10-27 23:17:15",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_plain",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "4",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 278125,
+              "as_of": "2001-11-12 02:04:33",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_plain",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "3",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 278126,
+              "as_of": "2002-01-10 22:14:43",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_plain",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "2",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 278127,
+              "as_of": "2002-01-10 22:16:01",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_plain",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "1",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 334268451,
+              "as_of": "2001-06-28 06:40:13",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_plain",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "5",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 334268717,
+              "as_of": "2001-11-29 22:14:54",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_plain",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "4",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 334268718,
+              "as_of": "2001-11-29 22:21:56",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_plain",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "3",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 334268719,
+              "as_of": "2001-11-29 22:22:01",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_plain",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "2",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 334268720,
+              "as_of": "2001-11-29 22:26:38",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_plain",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "1",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 356148219,
+              "as_of": "2001-10-16 01:09:14",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_plain",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "5",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 356148220,
+              "as_of": "2001-12-17 21:16:06",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_plain",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "4",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 258673,
+              "as_of": "2001-12-23 16:09:45",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_plain",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "3",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 22086,
+              "as_of": "2002-02-25 15:43:11",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_plain",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "2",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 26362,
+              "as_of": "2002-03-03 08:53:38",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_plain",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "1",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 1358234928,
+              "as_of": "2001-05-17 16:32:25",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_plain",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "5",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 1358234929,
+              "as_of": "2001-05-17 16:41:48",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_plain",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "4",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 1358234930,
+              "as_of": "2001-05-17 19:58:51",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_plain",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "3",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 1358234931,
+              "as_of": "2001-05-17 19:59:14",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_plain",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "2",
+                  "Extra": "Using where"
+                }
+              ]
+            },
+            {
+              "revision_id": 1358234932,
+              "as_of": "2001-05-17 20:03:13",
+              "plan": [
+                {
+                  "id": 1,
+                  "select_type": "SIMPLE",
+                  "table": "wt_year_794ac6a34b4d4c71_direct_plain",
+                  "type": "range",
+                  "possible_keys": "PRIMARY",
+                  "key": "PRIMARY",
+                  "key_len": "15",
+                  "ref": null,
+                  "rows": "1",
+                  "Extra": "Using where"
+                }
+              ]
+            }
+          ],
+          "allocation_estimate_bytes": 16384
+        }
+      }
+    }
+  ],
+  "notes": [
+    "Metadata only, not revision text.",
+    "History years describe ROW_END, not edit year.",
+    "Replay commits per revision; direct insertion commits per article.",
+    "Replay historical lookups use measured import-time mapping; direct uses original dates.",
+    "Storage is engine metadata estimate, not exact disk size."
+  ]
+}
