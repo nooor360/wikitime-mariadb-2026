@@ -45,6 +45,82 @@ jobs:
             exit 1
           fi
           echo "All archived research reports reproduced successfully."
+      - name: Provision isolated CI research schema
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_ACTIONS" = true
+          test "$COMPOSE_PROJECT_NAME" = wikitime_ci
+          docker compose exec -T db sh -c 'MYSQL_PWD="$MARIADB_ROOT_PASSWORD" exec mariadb -uroot' <<'SQL'
+          CREATE DATABASE IF NOT EXISTS wikitimeportionresearch;
+          GRANT SELECT, INSERT, UPDATE, CREATE, DROP
+          ON wikitimeportionresearch.* TO 'wikitime_loader'@'%';
+          SELECT VERSION(), @@GLOBAL.secure_timestamp;
+          SQL
+
+      - name: Execute live temporal research smoke tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_ACTIONS" = true
+          test "$COMPOSE_PROJECT_NAME" = wikitime_ci
+
+          python="$GITHUB_WORKSPACE/.venv/bin/python"
+          work=$(mktemp -d "$RUNNER_TEMP/wikitime-live.XXXXXX")
+
+          git archive HEAD | tar -x -C "$work"
+          install -m 600 .env "$work/.env"
+
+          cd "$work"
+          export WIKITIME_DB_PORT=3307
+
+          echo "Historical timestamp models"
+          "$python" scripts/benchmark_historical_models.py \
+            --trials 1 --repeats 5 \
+            --output results/ci_historical_models.json
+
+          echo "Yearly partitions and actual runtime plans"
+          "$python" scripts/benchmark_yearly_partitions.py \
+            --input data/wiki_extended_metadata.json.gz \
+            --limit-per-article 5 --trials 1 --repeats 3 \
+            --runtime-plans \
+            --output results/ci_yearly_partitions.json
+
+          echo "Revision content compression"
+          "$python" scripts/benchmark_compression.py \
+            --trials 1 --repeats 1 \
+            --output results/ci_compression.json
+
+          echo "Concurrent temporal integrity"
+          "$python" scripts/concurrent_integrity.py \
+            --trials 1 \
+            --output results/ci_concurrent_integrity.json
+
+          echo "Temporal performance"
+          "$python" scripts/benchmark_temporal.py \
+            --rows 1000 --rounds 2 --trials 1 \
+            --repeats 3 --warmups 1
+
+          echo "All live research smoke tests passed."
+
+      - name: Verify database integrity after research
+        shell: bash
+        run: |
+          set -euo pipefail
+          remaining=$(docker compose exec -T db sh -c 'MYSQL_PWD="$MARIADB_ROOT_PASSWORD" exec mariadb -uroot -N -B' <<'SQL'
+          SELECT COUNT(*) FROM information_schema.TABLES
+          WHERE TABLE_SCHEMA = 'wikitimeportionresearch';
+          SQL
+          )
+          test "$remaining" = 0
+
+          .venv/bin/python -m unittest discover -s tests -v
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
+
+          echo "Research scratch tables removed."
+          echo "Application integrity preserved."
+
       - name: Database status
         if: always()
         run: docker compose ps
