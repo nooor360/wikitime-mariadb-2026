@@ -431,6 +431,23 @@ loading strategies rather than isolated SQL statement speed.
 These results describe a small, single-machine workload and do
 not establish a universal performance ranking.
 
+### Temporal integrity: overlap detection and prevention
+
+An isolated experiment demonstrated that MariaDB 11.8.10 accepts
+overlapping manually inserted system-time history. An AS OF query
+returned two revisions for the same logical article.
+
+The experiment also verified SQL-based overlap detection, import-batch
+validation and native application-time WITHOUT OVERLAPS constraints.
+The constraint rejected overlapping INSERT and UPDATE operations with
+error 1062 while accepting adjacent periods and distinct article IDs.
+These safeguards were tested on separate synthetic tables, not installed
+on the original Wikipedia tables.
+
+- [Research findings](results/temporal_overlap_2026-12-05.md)
+- [Raw experimental evidence](results/temporal_overlap_probe.json)
+- [Reproducible experiment](scripts/overlap_probe.py)
+
 ## 7. Automated test coverage
 
 ### Independent Linux verification
@@ -636,8 +653,8 @@ research and application usability.
 | Alda Mohammed | Database Performance & Quality Assurance | Query performance analysis, storage evaluation, automated testing and experimental verification |
 | Aya Kedadria | Application Usability & Technical Documentation | User experience evaluation, reproducibility, technical documentation and installation verification |
 
-The table describes the team's technical focus areas and
-assigned development and review responsibilities.
+The table summarizes the project's technical focus areas
+and team responsibilities.
 - Alda: independent testing and performance evaluation.
 - Aya: documentation verification and usability evaluation.
 

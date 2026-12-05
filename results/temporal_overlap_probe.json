@@ -1,0 +1,87 @@
+{
+  "server_version": "11.8.10-MariaDB-ubu2404",
+  "database": "wikitimeportionresearch",
+  "port": 3307,
+  "secure_timestamp": "NO",
+  "python": "3.13.7",
+  "synthetic": true,
+  "system_time": {
+    "overlap_accepted": true,
+    "rejection": null,
+    "history": [
+      [
+        1,
+        101,
+        "2020-01-01 00:00:00",
+        "2020-04-01 00:00:00"
+      ],
+      [
+        1,
+        102,
+        "2020-03-01 00:00:00",
+        "2020-06-01 00:00:00"
+      ]
+    ],
+    "as_of": {
+      "2020-02-01": [
+        101
+      ],
+      "2020-03-01": [
+        101,
+        102
+      ],
+      "2020-04-01": [
+        102
+      ],
+      "2020-06-01": []
+    },
+    "overlap_pairs": [
+      [
+        1,
+        101,
+        102
+      ]
+    ]
+  },
+  "batch_preflight": {
+    "clean_accepted": true,
+    "rejected": {
+      "overlap": "Overlapping intervals for key 1",
+      "nested": "Overlapping intervals for key 1",
+      "zero_length": "Nonpositive interval for key 1",
+      "reversed": "Nonpositive interval for key 1"
+    }
+  },
+  "application_time": {
+    "accepted_rows": [
+      [
+        1,
+        "2020-01-01",
+        "2020-03-01"
+      ],
+      [
+        1,
+        "2020-03-01",
+        "2020-06-01"
+      ],
+      [
+        2,
+        "2020-02-01",
+        "2020-04-01"
+      ]
+    ],
+    "rejected": {
+      "overlapping_insert": {
+        "code": 1062,
+        "message": "Duplicate entry '1-2020-04-01-2020-02-01' for key 'no_overlap'"
+      },
+      "overlapping_update": {
+        "code": 1062,
+        "message": "Duplicate entry '1-2020-06-01-2020-02-01' for key 'no_overlap'"
+      }
+    },
+    "ddl": "CREATE TABLE `wt_overlap_3f72dd04d62843ef_app` (\n  `article_id` int(11) NOT NULL,\n  `valid_from` date NOT NULL,\n  `valid_to` date NOT NULL,\n  PERIOD FOR `validity` (`valid_from`, `valid_to`),\n  UNIQUE KEY `no_overlap` (`article_id`,`validity` WITHOUT OVERLAPS)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci"
+  },
+  "utc": "2026-12-04 23:32:09.284865+00:00",
+  "scope": "Synthetic system-time history and separate application-time constraint. Batch validator is not a concurrent writer guard."
+}
