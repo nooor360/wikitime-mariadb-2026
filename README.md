@@ -8,7 +8,7 @@ A project for area 3, "System-versioned tables: history for free" for the [Maria
 
 WikiTime lets a user choose a Wikipedia article and UTC date to view a saved historical revision. It then goes further: a controlled correction shows how the *same* Wikipedia-valid revision can have two different answers depending on **when MariaDB knew about the data**.
 
-The project demonstrates `WITH SYSTEM VERSIONING`, `FOR SYSTEM_TIME ALL`, `FOR SYSTEM_TIME AS OF`, `FOR SYSTEM_TIME FROM ... TO`, `FOR SYSTEM_TIME BETWEEN ... AND`, `PERIOD FOR`, `UPDATE FOR PORTION OF`, and `PARTITION BY SYSTEM_TIME`. It includes pinned source data, thirteen SQL files, a five-page Streamlit workspace, fourteen database/snapshot tests, five application-level tests, and reports based on actual observed results.
+The project demonstrates `WITH SYSTEM VERSIONING`, `FOR SYSTEM_TIME ALL`, `FOR SYSTEM_TIME AS OF`, `FOR SYSTEM_TIME FROM ... TO`, `FOR SYSTEM_TIME BETWEEN ... AND`, `PERIOD FOR`, `UPDATE FOR PORTION OF`, and `PARTITION BY SYSTEM_TIME`. It includes pinned source data, thirteen SQL files, a six-page Streamlit workspace, fifteen database/snapshot tests, seven application-level tests, and reports based on actual observed results.
 
 ## 1. Research questions and the two clocks
 
@@ -204,7 +204,7 @@ The bootstrap creates missing schema, loads the committed Wikipedia JSON snapsho
 python -m unittest discover -s tests -v
 ```
 
-Expected with the expanded suite: **`Ran 19 tests`** followed by **`OK`**. The integration and application tests require a healthy running MariaDB container and configured `.env`.
+Expected with the expanded suite: **`Ran 22 tests`** followed by **`OK`**. The integration and application tests require a healthy running MariaDB container and configured `.env`.
 
 ### E. Launch the interactive time machine
 
@@ -214,19 +214,45 @@ python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501
 
 Open **http://127.0.0.1:8501**. Leave this Terminal process running while exploring the app. Press **Control+C** in that Terminal to stop Streamlit later. The database container can remain running.
 
-## 3. Guided demonstration: five workspace pages
+## 3. Guided demonstration: six workspace pages
 
-Use the left-hand **Workspace** navigation. Open **Article**, choose **MariaDB** in the main panel, and set the date and time to **2026-11-20 at 12:00 UTC**. The article, date and time selections are shared across the relevant pages; Timeline needs only the article. Correction Lab is independent.
+Use the left-hand **Workspace** navigation. Open **Article**, choose **MariaDB** in the main panel, and set the date and time to **2026-11-20 at 12:00 UTC**. The article, date and time selections are shared across the relevant pages; Timeline and Compare revisions need only the article; comparison has its own revision selectors. Correction Lab is independent.
 
 ![Historical article lookup with revision metadata](docs/screenshots/01-historical-article.png)
 
 | Workspace page | What to see |
 | --- | --- |
-| **Article** | Revision **1386178565**, original editor **GreenC bot**, validity dates, text preview, continuation, original wikitext excerpt and Wikipedia source link |
+| **Article** | Revision **1386178565**, original editor **GreenC bot**, validity dates, text preview, full saved content, downloads and Wikipedia source link |
 | **Timeline** | Twelve imported revisions for the selected article, with editors, edit comments and validity intervals |
+| **Compare revisions** | Two saved revision dates, metadata, readable-text or wikitext differences and complete downloads |
 | **System History** | MariaDB's system-time versions for the selected revision, plus an independent synthetic four-version interval lab |
 | **SQL Explained** | The parameterized historical lookup, its current parameters and whether a revision matches |
 | **Correction Lab** | Before-and-after views of the *same* Wikipedia-valid revision, using live `FOR SYSTEM_TIME AS OF` queries |
+
+### Compare historical article revisions
+
+Open **Compare revisions**, select MariaDB, then choose the saved revision
+**1386178565** (November 17 UTC) and **1388606098** (November 29 UTC).
+Switch between readable text and original wikitext to inspect line-level
+changes. Each revision has its own validity interval, original source link
+and complete wikitext download. The full diff can be downloaded when the
+preview is truncated. Selecting the same revision produces no line changes;
+a reversed selection prompts you to correct the order.
+
+The application retrieves each revision through the same parameterized
+validity-time query used by Article. The comparison uses Python's line-based
+`difflib` after retrieval; it is not a MariaDB-native diff function. Readable
+text is a simplified rendering, not the original Wikipedia page layout.
+
+![Historical revision selection](docs/screenshots/10-compare-revisions.png)
+
+![Readable historical differences](docs/screenshots/11-compare-readable-diff.png)
+
+[View the original wikitext comparison](docs/screenshots/12-compare-wikitext-diff.png).
+
+The comparison provides wrapped, scrollable differences,
+added and removed line counts, simplified edit summaries
+and complete downloads. Original source content remains unchanged.
 
 ### Try the correction experiment
 
@@ -601,12 +627,12 @@ https://github.com/nooor360/wikitime-mariadb-2026/actions/runs/47171833647
 
 ### Current test suite
 
-The suite contains **19 automated checks**: 14 database/snapshot tests and five application-level tests, including three checks for the native interval lab.
+The suite contains **22 automated checks**: 15 database/snapshot tests and seven application-level tests, including the native interval lab, system-time range boundaries and revision comparison.
 
 - [`tests/test_snapshot.py`](tests/test_snapshot.py): exactly six articles and 72 unique, complete, ordered revisions, with positive-duration validity periods.
-- [`tests/test_mariadb_integration.py`](tests/test_mariadb_integration.py): MariaDB versioning and schema exist; database rows match the pinned JSON; validity intervals are contiguous/nonoverlapping; start/end boundaries; two correction viewpoints; source metadata preserved; no lab match outside the revision interval; native interval splitting, four system versions and validity boundaries.
+- [`tests/test_mariadb_integration.py`](tests/test_mariadb_integration.py): MariaDB versioning and schema exist; database rows match the pinned JSON; validity intervals are contiguous/nonoverlapping; start/end boundaries; two correction viewpoints; source metadata preserved; no lab match outside the revision interval; native interval splitting, four system versions, validity boundaries and inclusive/exclusive system-time ranges.
 
-- [`tests/test_workspace.py`](tests/test_workspace.py): historical revision changes, shared selection across workspace pages, independent navigation when a lookup has no match, correction-lab boundaries plus SQL viewpoint switching, and native interval history/date selection. These are Streamlit `AppTest` checks against the real database, not browser pixel or responsive-layout tests.
+- [`tests/test_workspace.py`](tests/test_workspace.py): historical revision changes, shared selection across workspace pages, independent navigation when a lookup has no match, correction-lab boundaries plus SQL viewpoint switching, native interval history/date selection, revision differences, identical/reversed selections and article switching. These are Streamlit `AppTest` checks against the real database, not browser pixel or responsive-layout tests.
 
 The [GitHub Actions workflow](.github/workflows/verify.yml) runs the same one-command setup in check mode on a clean Ubuntu runner, bootstraps twice and executes the suite. The first independent CI run succeeded on December 3, 2026. See the [successful verification run](https://github.com/nooor360/wikitime-mariadb-2026/actions/runs/47171833647) for the complete execution logs.
 
@@ -720,7 +746,7 @@ These directions extend the completed experiments rather than repeat them.
 | Concurrent integrity | Test overlapping validity writes under concurrent transactions and evaluate enforcement or locking strategies. |
 | Recovery scope | Evaluate larger backups, recovery time and failure scenarios without modifying the demonstration database. |
 | Wider content coverage | Expand full-text coverage with explicit attribution and storage limits; distinguish metadata from complete revision content. |
-| Usability | Add revision-to-revision comparison and improve tutorial navigation based on user feedback. |
+| Usability | Extend comparison to richer word-level or structural differences and improve tutorial navigation based on user feedback. |
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for reproduction, verification and data-safety guidelines.
 

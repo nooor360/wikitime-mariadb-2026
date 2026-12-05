@@ -8,6 +8,7 @@ application-time periods and system-versioned tables.
 import os
 import re
 from html import escape
+from difflib import unified_diff
 
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
@@ -33,6 +34,33 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded",
 )
+
+
+# --------------------------------------------------
+# Wikipedia text presentation
+# --------------------------------------------------
+
+
+def readable_wikitext(content):
+    """Extract text without embedded media or category declarations."""
+    parsed = mwparserfromhell.parse(content)
+    for link in reversed(parsed.filter_wikilinks()):
+        namespace, colon, _ = str(link.title).strip().partition(":")
+        if colon and namespace.casefold() in {"file", "image", "category"}:
+            parsed.remove(link)
+    return parsed.strip_code().strip()
+
+
+def readable_edit_summary(comment):
+    """Display a wiki edit summary without link or section syntax."""
+    if not comment:
+        return "None"
+    summary = mwparserfromhell.parse(comment).strip_code().strip()
+    section = re.match(r"^/\*\s*(.*?)\s*\*/\s*(.*)$", summary, re.S)
+    if section:
+        name, detail = (part.strip() for part in section.groups())
+        summary = f"{name} — {detail}" if detail else name
+    return summary or "None"
 
 
 # --------------------------------------------------
@@ -352,6 +380,7 @@ st.markdown(
 PAGES = {
     "Article": ":material/article:",
     "Timeline": ":material/timeline:",
+    "Compare revisions": ":material/difference:",
     "System History": ":material/storage:",
     "SQL Explained": ":material/code:",
     "Correction Lab": ":material/compare_arrows:",
@@ -433,6 +462,7 @@ if page != "Correction Lab":
     page_titles = {
         "Article": "Explore history",
         "Timeline": "Revision timeline",
+        "Compare revisions": "Compare revisions",
         "System History": "System history",
         "SQL Explained": "SQL explained",
     }
@@ -440,6 +470,7 @@ if page != "Correction Lab":
     st.write({
         "Article": "Choose an article and a point in its Wikipedia history.",
         "Timeline": "Browse the imported edits and their Wikipedia validity intervals.",
+        "Compare revisions": "Compare two saved Wikipedia revisions using their original UTC edit times.",
         "System History": "Inspect when MariaDB recorded the selected Wikipedia revision.",
         "SQL Explained": "See the query that selects a revision by Wikipedia validity time.",
     }[page])
@@ -457,8 +488,8 @@ if page != "Correction Lab":
         earliest_date = article["first_revision"].date()
         latest_date = (article["coverage_end"] - timedelta(microseconds=1)).date()
 
-        # Timeline is article-wide and does not require a point-in-time selection.
-        if page != "Timeline":
+        # Timeline and comparison have their own article-wide controls.
+        if page not in ("Timeline", "Compare revisions"):
             saved_date = st.session_state.get("saved_date", latest_date)
             if not earliest_date <= saved_date <= latest_date:
                 saved_date = latest_date
@@ -490,7 +521,7 @@ if page != "Correction Lab":
             f"{article['coverage_end']} UTC (end exclusive)."
         )
 
-    if page != "Timeline":
+    if page not in ("Timeline", "Compare revisions"):
         try:
             revision = get_revision_at_time(article_id, selected_datetime)
         except pymysql.MySQLError as error:
@@ -542,12 +573,7 @@ if page == "Article":
 
         st.markdown(f"**{selected_title} · preview**")
 
-        # Convert Wikipedia markup into readable plain text.
-        parsed = mwparserfromhell.parse(
-            revision["content"]
-        )
-
-        readable_text = parsed.strip_code().strip()
+        readable_text = readable_wikitext(revision["content"])
 
         if readable_text.strip():
 
@@ -594,9 +620,31 @@ if page == "Article":
             )
 
         st.caption(
-            "This is a simplified text rendering of saved Wikipedia markup, "
-            "not an exact recreation of Wikipedia's page layout."
+            "Simplified text extracted from saved Wikipedia markup. Embedded media, "
+            "category declarations and templates are omitted; table formatting "
+            "and other markup may remain. The original wikitext is available below."
         )
+
+        with st.expander("Complete article text and downloads"):
+            st.text(readable_text or "No readable text could be extracted.")
+            st.download_button(
+                "Download complete saved wikitext",
+                revision["content"],
+                file_name=f"wikipedia-{revision['revision_id']}.wiki.txt",
+                mime="text/plain",
+                key="article_download_wikitext",
+            )
+            st.download_button(
+                "Download complete readable text",
+                readable_text,
+                file_name=f"wikipedia-{revision['revision_id']}.txt",
+                mime="text/plain",
+                key="article_download_readable",
+            )
+            st.caption(
+                "Saved Wikipedia content retains its applicable licence. "
+                "Use the original revision link for source history and attribution."
+            )
 
         with st.expander("Original wikitext (first 10,000 characters)"):
 
@@ -629,6 +677,126 @@ elif page == "Timeline":
     )
 
     st.caption("The `valid_from` and `valid_to` columns are Wikipedia validity times (UTC).")
+
+
+# --------------------------------------------------
+# Historical revision comparison
+# --------------------------------------------------
+
+elif page == "Compare revisions":
+
+    try:
+        history = get_revisions(article_id)
+    except pymysql.MySQLError as error:
+        st.error(f"Revision list query failed: {error}")
+        st.stop()
+
+    if not history:
+        st.info("No saved revisions are available for this article.")
+    else:
+        ordered = sorted(history, key=lambda row: row["valid_from"])
+        by_id = {row["revision_id"]: row for row in ordered}
+        revision_ids = list(by_id)
+
+        def revision_option(revision_id):
+            row = by_id[revision_id]
+            return f"{row['valid_from']} UTC · #{revision_id}"
+
+        earlier_col, later_col = st.columns(2)
+        with earlier_col:
+            earlier_id = st.selectbox(
+                "Earlier revision (UTC)", revision_ids, index=0,
+                format_func=revision_option, key=f"compare_earlier_{article_id}",
+            )
+        with later_col:
+            later_id = st.selectbox(
+                "Later revision (UTC)", revision_ids, index=len(revision_ids) - 1,
+                format_func=revision_option, key=f"compare_later_{article_id}",
+            )
+
+        if by_id[earlier_id]["valid_from"] > by_id[later_id]["valid_from"]:
+            st.warning("Choose an earlier revision that does not follow the later revision.")
+        else:
+            try:
+                earlier = get_revision_at_time(article_id, by_id[earlier_id]["valid_from"])
+                later = get_revision_at_time(article_id, by_id[later_id]["valid_from"])
+            except pymysql.MySQLError as error:
+                st.error(f"Comparison query failed: {error}")
+                st.stop()
+
+            if (earlier is None or later is None
+                    or earlier["revision_id"] != earlier_id
+                    or later["revision_id"] != later_id):
+                st.warning("A selected revision no longer matches its saved validity time.")
+            else:
+                st.subheader("Revision metadata")
+                left, right = st.columns(2)
+                for column, heading, row in (
+                    (left, "Earlier", earlier), (right, "Later", later),
+                ):
+                    with column:
+                        st.markdown(f"**{heading} · Revision #{row['revision_id']}**")
+                        st.text(f"Editor: {row['editor_name'] or 'Unknown'}")
+                        st.text(f"Valid from: {row['valid_from']} UTC")
+                        st.text(f"Valid to: {row['valid_to']} UTC (exclusive)")
+                        summary = readable_edit_summary(row["edit_comment"])
+                        st.text(f"Edit summary: {summary}")
+                        st.link_button(
+                            f"Open {heading.lower()} Wikipedia revision",
+                            f"https://en.wikipedia.org/w/index.php?oldid={row['revision_id']}",
+                        )
+                        st.download_button(
+                            f"Download {heading.lower()} wikitext",
+                            row["content"],
+                            file_name=f"wikipedia-{row['revision_id']}.wiki.txt",
+                            mime="text/plain", key=f"compare_download_{heading}",
+                        )
+
+                st.subheader("Article changes")
+                mode = st.radio(
+                    "Comparison format", ["Readable text", "Original wikitext"],
+                    horizontal=True, key="compare_format",
+                )
+                old_text, new_text = earlier["content"], later["content"]
+                if mode == "Readable text":
+                    old_text = readable_wikitext(old_text)
+                    new_text = readable_wikitext(new_text)
+
+                changes = list(unified_diff(
+                    old_text.splitlines(), new_text.splitlines(),
+                    fromfile=f"revision-{earlier_id}", tofile=f"revision-{later_id}",
+                    lineterm="", n=3,
+                ))
+                if not changes:
+                    st.info("No line-level differences in the selected comparison format.")
+                else:
+                    diff_text = "\n".join(changes) + "\n"
+                    added = sum(line.startswith("+") for line in changes[2:])
+                    removed = sum(line.startswith("-") for line in changes[2:])
+                    added_col, removed_col = st.columns(2)
+                    added_col.metric("Added lines", added, border=True)
+                    removed_col.metric("Removed lines", removed, border=True)
+                    st.caption("Lines beginning with + were added; lines beginning with − were removed.")
+                    preview = "\n".join(changes[:250])[:30000]
+                    st.code(preview, language="diff", wrap_lines=True, height=480)
+                    if len(changes) > 250 or len(diff_text) > 30001:
+                        st.caption("Preview limited to 250 lines / 30,000 characters. Download the full diff below.")
+                    st.download_button(
+                        "Download complete comparison", diff_text,
+                        file_name=f"wikipedia-{earlier_id}-{later_id}.diff",
+                        mime="text/plain", key="compare_download_diff",
+                    )
+                st.caption(
+                    "The comparison uses two pinned source revisions selected by application time. "
+                    "It is not a comparison of MariaDB import timestamps. Readable text omits "
+                    "embedded media, category declarations and templates; it does not reproduce "
+                    "the Wikipedia page layout. Line-based differences ignore line-ending-only changes. "
+                    "Wikipedia content retains its applicable licence; the revision links identify its sources."
+                )
+                with st.expander("Inspect the temporal lookup SQL"):
+                    st.code(AS_OF_SQL, language="sql")
+                    st.text(f"Earlier UTC: {by_id[earlier_id]['valid_from']}")
+                    st.text(f"Later UTC: {by_id[later_id]['valid_from']}")
 
 
 # --------------------------------------------------

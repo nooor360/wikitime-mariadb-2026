@@ -109,5 +109,56 @@ class WorkspaceTests(unittest.TestCase):
         self.assertEqual(self.text().count("No matching interval"), 2)
 
 
+    def compare_selectors(self):
+        earlier = next(w for w in self.app.selectbox if w.key.startswith("compare_earlier_"))
+        later = next(w for w in self.app.selectbox if w.key.startswith("compare_later_"))
+        return earlier, later
+
+    def test_compare_two_saved_revisions(self):
+        self.app.selectbox(key="workspace_article_input").set_value("MariaDB").run()
+        self.navigate("Compare revisions")
+        earlier, later = self.compare_selectors()
+        earlier.set_value(1386178565)
+        later.set_value(1388606098)
+        self.app.radio(key="compare_format").set_value("Original wikitext")
+        self.app.run()
+        self.assert_healthy()
+        self.assertIn("Earlier · Revision #1386178565", self.text())
+        self.assertIn("Later · Revision #1388606098", self.text())
+        metrics = {m.label: m.value for m in self.app.metric}
+        self.assertEqual(metrics["Added lines"], "29")
+        self.assertEqual(metrics["Removed lines"], "22")
+        self.assertTrue(any("--- revision-1386178565" in c.value
+                            and "+++ revision-1388606098" in c.value
+                            for c in self.app.code))
+        self.app.radio(key="compare_format").set_value("Readable text").run()
+        self.assert_healthy()
+        self.assertFalse(any("thumb|Logo" in c.value for c in self.app.code))
+        self.assertFalse(any("[[User:" in t.value for t in self.app.text))
+        self.navigate("Article")
+        self.select_time(date(2026, 11, 17), time(12))
+        self.assertFalse(any("thumb|Kaj" in t.value for t in self.app.text))
+
+    def test_compare_same_revision_and_reverse_order(self):
+        self.app.selectbox(key="workspace_article_input").set_value("MariaDB").run()
+        self.navigate("Compare revisions")
+        earlier, later = self.compare_selectors()
+        earlier.set_value(1386178565)
+        later.set_value(1386178565)
+        self.app.run()
+        self.assert_healthy()
+        self.assertTrue(any("No line-level differences" in i.value for i in self.app.info))
+        earlier, later = self.compare_selectors()
+        earlier.set_value(1388606098)
+        self.app.run()
+        self.assert_healthy()
+        self.assertTrue(any("Choose an earlier revision" in w.value for w in self.app.warning))
+        self.app.selectbox(key="workspace_article_input").set_value("Bremen").run()
+        self.assert_healthy()
+        self.assertNotEqual(self.compare_selectors()[0].value, 1388606098)
+        self.navigate("Article")
+        self.assertEqual(self.app.selectbox(key="workspace_article_input").value, "Bremen")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -244,5 +244,29 @@ class MariaDBIntegrationTests(unittest.TestCase):
                                      [] if expected is None else [expected])
 
 
+    def test_native_system_time_range_boundaries(self):
+        rows = self.query(
+            "SELECT ROW_START AS s FROM wiki_portion_lab FOR SYSTEM_TIME ALL "
+            "WHERE case_id = 1 ORDER BY s"
+        )
+        self.assertEqual(len(rows), 4)
+        before, after = rows[0]["s"], rows[-1]["s"]
+        self.assertLess(before, after)
+        for window, expected, april in (
+            ("FROM %s TO %s", 1, ["Original"]),
+            ("BETWEEN %s AND %s", 4, ["Original", "Corrected"]),
+        ):
+            with self.subTest(window=window):
+                sql = ("SELECT label FROM wiki_portion_lab FOR SYSTEM_TIME "
+                       + window + " WHERE case_id = 1")
+                self.assertEqual(len(self.query(sql, (before, after))), expected)
+                filtered = self.query(
+                    sql + " AND valid_from <= '2020-04-01' "
+                    "AND valid_to > '2020-04-01' ORDER BY ROW_START",
+                    (before, after),
+                )
+                self.assertEqual([r["label"] for r in filtered], april)
+
+
 if __name__ == "__main__":
     unittest.main()
