@@ -30,6 +30,21 @@ jobs:
         run: python -m compileall -q app.py scripts tests
       - name: Fresh MariaDB setup, repeat bootstrap and run tests
         run: python scripts/quickstart.py --check
+      - name: Validate and regenerate archived research evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          for script in scripts/report_*.py; do
+            echo "Verifying $script"
+            .venv/bin/python "$script"
+          done
+          git diff --exit-code --stat
+          if [ -n "$(git status --porcelain)" ]; then
+            git status --short
+            echo "Research regeneration changed repository files."
+            exit 1
+          fi
+          echo "All archived research reports reproduced successfully."
       - name: Database status
         if: always()
         run: docker compose ps
