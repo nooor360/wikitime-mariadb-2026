@@ -26,6 +26,6 @@ This creates local credentials only when missing, installs pinned dependencies, 
 - Provide copyable commands, MariaDB version, parameters, expected output and actual observed results.
 - Use repeated measurements where meaningful; retain raw samples, describe units and aggregation, and report variability and limitations. Do not treat optimizer estimates as measured row visits.
 - Add or update tests for changed behaviour, including temporal boundaries and source-data invariants. Test relevant Streamlit navigation paths if the UI changes.
-- Keep SQL examples and the README synchronized with implementation; regenerate benchmark figures from raw data using `python scripts/plot_temporal_benchmark.py`.
+- Keep SQL examples and the README synchronized with implementation; regenerate the original benchmark figures with `python scripts/plot_temporal_benchmark.py` and the archived research reports with the `scripts/report_*.py` generators. See the [research guide](docs/research_guide.md#three-levels-of-verification).
 - In a pull request, summarize the purpose, verification commands/results, data effects and any known limitations. Ensure the CI workflow passes before merging.
 - Keep Wikipedia attribution and its applicable licenses intact (see [data attribution](data/README.md)). Only contribute material you have the right to share.

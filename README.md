@@ -10,6 +10,17 @@ WikiTime lets a user choose a Wikipedia article and UTC date to view a saved his
 
 The project demonstrates `WITH SYSTEM VERSIONING`, `FOR SYSTEM_TIME ALL`, `FOR SYSTEM_TIME AS OF`, `FOR SYSTEM_TIME FROM ... TO`, `FOR SYSTEM_TIME BETWEEN ... AND`, `PERIOD FOR`, `UPDATE FOR PORTION OF`, and `PARTITION BY SYSTEM_TIME`. It includes pinned source data, thirteen SQL files, a six-page Streamlit workspace, fifteen database/snapshot tests, seven application-level tests, and reports based on actual observed results.
 
+## Start here
+
+| Goal | Where to start |
+| --- | --- |
+| Install and run WikiTime | [Quick start](#2-quick-start-reproduce-from-a-fresh-clone) |
+| Explore the two clocks in the app | [Guided demonstration](#3-guided-demonstration-six-workspace-pages) |
+| Run temporal SQL directly | [Copyable SQL](#5-copyable-sql-the-two-clocks) |
+| Understand the research results and design decisions | [Research guide and synthesis](docs/research_guide.md) |
+| Reproduce experiments | [SQL experiment index](#6-actual-experiments-and-findings) and [research evidence map](docs/research_guide.md#evidence-and-reproduction) |
+| Verify the application and research | [Automated verification](#7-automated-test-coverage) |
+
 ## 1. Research questions and the two clocks
 
 | Question | Clock | How it is answered |
@@ -51,7 +62,7 @@ latency by approximately 87.1% (7.73x speedup) relative
 to the unpartitioned versioned table in this workload.
 
 EXPLAIN PARTITIONS confirmed that current scans selected
-only `p_current`. Historical scans accessed both partitions.
+only `p_current`. Full-history aggregate scans accessed both partitions.
 
 Partitioning did not consistently accelerate historical
 queries or updates, and it did not remove the storage cost
@@ -334,19 +345,22 @@ Return to **Article**, select MariaDB and choose **2026-11-16 at 00:00 UTC**. Th
 
 ### More interface evidence
 
-Screenshots 01–07 were captured on December 3, 2026; screenshots 08–09 were captured on December 4. Database system timestamps will differ when reproduced on a new database.
+Screenshots 01–07 were captured on December 3, 2026; screenshots 08–09 on December 4; screenshots 10–12 on December 5. Earlier screenshots show the interface as it existed at the time. Database system timestamps will differ when reproduced on a new database.
 
 | Screenshot | What it demonstrates |
 | --- | --- |
 | [Historical article](docs/screenshots/01-historical-article.png) | Historical article: MariaDB, 20 Nov 2026 at 12:00 UTC; revision 1386178565. |
 | [Revision timeline](docs/screenshots/02-revision-timeline.png) | Bremen: 12 imported revisions, newest first. |
 | [System history](docs/screenshots/03-system-history.png) | Bremen: Wikipedia validity and MariaDB recording time for revision 1387288108. |
-| [Sql explained](docs/screenshots/04-sql-explained.png) | Parameterized historical lookup with the same Bremen selection. |
+| [SQL explained](docs/screenshots/04-sql-explained.png) | Parameterized historical lookup with the same Bremen selection. |
 | [Correction lab](docs/screenshots/05-correction-lab.png) | Same Wikipedia validity instant, two database system-time viewpoints. |
 | [No matching revision](docs/screenshots/06-no-matching-revision.png) | MariaDB lookup before the snapshot starts; navigation remains available. |
 | [Correction lab no match](docs/screenshots/07-correction-lab-no-match.png) | Lab validity miss: neither viewpoint matches, while stored system versions remain visible. |
 | [Native interval history](docs/screenshots/08-native-portion-history.png) | Three current intervals, four stored versions and before/after system viewpoints. |
 | [Exclusive validity end](docs/screenshots/09-native-portion-exclusive-end.png) | Both system viewpoints return no interval at the exclusive end. |
+| [Compare revisions](docs/screenshots/10-compare-revisions.png) | Two source revisions and their metadata. |
+| [Readable differences](docs/screenshots/11-compare-readable-diff.png) | Wrapped line differences and change counts. |
+| [Wikitext differences](docs/screenshots/12-compare-wikitext-diff.png) | Original markup differences and complete comparison download. |
 
 ## 4. Architecture, schema and provenance
 
@@ -456,7 +470,7 @@ The historical system-time query returns the **old typo**, while the current que
 
 ## 6. Actual experiments and findings
 
-The following observations were recorded **December 1, 2026**. System timestamps and UUIDs are database-specific; none of these numbers is presented as a general performance guarantee.
+The first five observations below were recorded **December 1, 2026**. Later experiments are described in the following subsections and the [research guide](docs/research_guide.md). System timestamps and UUIDs are database-specific; none of these numbers is presented as a general performance guarantee.
 
 | Experiment and report | Observed result | Finding |
 | --- | --- | --- |
@@ -670,11 +684,7 @@ The non-fatal Streamlit ScriptRunContext warnings
 occurred during application test initialization;
 all tests completed successfully.
 
-[Inspect the original successful CI run](
-https://github.com/nooor360/wikitime-mariadb-2026/actions/runs/47171833647
-).
-
-
+[Inspect the original successful CI run](https://github.com/nooor360/wikitime-mariadb-2026/actions/runs/47171833647).
 
 ### Current test suite
 
@@ -687,9 +697,21 @@ The suite contains **22 automated checks**: 15 database/snapshot tests and seven
 
 The [GitHub Actions workflow](.github/workflows/verify.yml) runs the same one-command setup in check mode on a clean Ubuntu runner, bootstraps twice and executes the suite. The first independent CI run succeeded on December 3, 2026. See the [successful verification run](https://github.com/nooor360/wikitime-mariadb-2026/actions/runs/47171833647) for the complete execution logs.
 
-### Python compatibility verification
+### Independent research verification (December 5)
 
-GitHub Actions now uses a Python 3.12 and 3.13 test matrix
+[Workflow run 23](https://github.com/nooor360/wikitime-mariadb-2026/actions/runs/47553279654), commit `ad96778`, passed on Ubuntu 24.04 with both Python 3.12 and 3.13. In each job the workflow:
+
+1. Creates a fresh database, bootstraps twice and runs all 22 tests.
+2. Regenerates the eight archived research reports and their figures and checks that no repository files change.
+3. Provisions an isolated research schema and executes five live smoke workloads: historical timestamp models, yearly partitions with actual execution plans, compression, concurrent integrity and temporal performance.
+4. Checks that the isolated research schema has no remaining tables, reruns the 22 tests and verifies the checkout is unchanged.
+5. Removes the disposable CI database volume.
+
+This verifies that the research programs run independently on Linux and that their archived reports reproduce deterministically. The full-size timing results remain the recorded local experiments; smoke workloads are not a replication of their full-scale performance distributions. The [research guide](docs/research_guide.md#three-levels-of-verification) explains the distinction.
+
+### Earlier Python compatibility verification (19-test baseline)
+
+The earlier compatibility run used a Python 3.12 and 3.13 test matrix
 on Ubuntu 24.04. Both environments independently completed
 dependency installation, fresh MariaDB setup, repeated
 bootstrap and all 19 automated tests.
@@ -739,8 +761,9 @@ Without system versioning, a developer would typically use **application-written
 4. **Retention/partitioning:** current/history partitions can aid access and administration; they do not automatically cap storage. Purging history destroys evidence. Normal setup and the application never purge history; the isolated retention experiment deliberately purges synthetic research rows and tests restoration.
 5. **Current-version sentinel:** MariaDB's far-future `ROW_END` marks an open-ended *system* version, not a future Wikipedia action.
 6. **Versioning modes:** these labs use ordinary timestamp-based system versioning; transaction-precise versioning and its incompatibility with `PARTITION BY SYSTEM_TIME` are not implemented here.
-7. **Scope of validation:** independent fresh-environment verification succeeded on GitHub Actions (Ubuntu Linux). The performance experiments use one local machine; the CI matrix verifies setup and the application test suite, not independent performance replication. No formal security audit or production concurrency test has been completed.
+7. **Scope of validation:** independent Linux CI verifies setup, application tests, deterministic report regeneration and five live research smoke workloads. Full-scale performance measurements use one local machine; CI does not replicate those full-scale timing distributions. No formal security audit or production concurrency test has been completed.
 8. **Live Wikipedia may change:** future API fetches can differ if edits are suppressed or removed. The committed snapshot is the reproducible baseline; content requires contributor attribution.
+9. **Write integrity:** the main application reads a fixed snapshot and its tests verify non-overlapping intervals. The main table does not enforce `WITHOUT OVERLAPS`; the overlap and concurrency safeguards are separate research experiments. An editable multi-writer version would need a deliberately enforced integrity policy.
 
 For detailed evidence and caveats, read the [temporal limitations](results/temporal_limitations_2026-12-01.md), [storage growth](results/history_growth_2026-12-01.md), and [partitioning](results/system_time_partitioning_2026-12-01.md) reports.
 
@@ -767,7 +790,7 @@ WikiTime/
 ├── .github/workflows/verify.yml  # Python 3.12/3.13 CI matrix
 ├── app.py, .streamlit/config.toml
 ├── data/                       # Two pinned datasets and attribution
-├── docs/                       # Lab guides, figures and screenshots
+├── docs/                       # Research synthesis, lab guides, figures and screenshots
 ├── scripts/                    # Setup, retrieval, benchmarks and reporting
 ├── sql/                        # Thirteen numbered SQL experiments and examples
 ├── tests/                      # Snapshot, MariaDB and Streamlit checks
@@ -792,10 +815,10 @@ These directions extend the completed experiments rather than repeat them.
 
 | Direction | Question and success criterion |
 | --- | --- |
-| Independent replication | Repeat selected research workloads on a separate machine and report the environment and trial variability. |
-| Workload scaling | Vary current-row count and payload size independently of history depth; include mixed reads/writes and controlled cache conditions. |
-| Concurrent integrity | Test overlapping validity writes under concurrent transactions and evaluate enforcement or locking strategies. |
-| Recovery scope | Evaluate larger backups, recovery time and failure scenarios without modifying the demonstration database. |
+| Full-scale independent replication | Repeat the full benchmarks on another machine and compare trial distributions; Linux CI already executes smoke workloads. |
+| Workload scaling | Extend the completed population and history-depth sweeps into a factorial design varying payload size, history and population; include mixed reads/writes and controlled cache conditions. |
+| Concurrent integrity | Extend the completed two-session overlap experiments to additional isolation levels, multi-writer schedules, deadlocks and throughput; evaluate a safe enforcement policy for an editable application. |
+| Recovery scope | Extend the synthetic retention and restore checks to larger backups, recovery time and failure scenarios in disposable environments. |
 | Wider content coverage | Expand full-text coverage with explicit attribution and storage limits; distinguish metadata from complete revision content. |
 | Usability | Extend comparison to richer word-level or structural differences and improve tutorial navigation based on user feedback. |
 

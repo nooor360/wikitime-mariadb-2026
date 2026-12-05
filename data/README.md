@@ -5,7 +5,9 @@
 This directory contains `wiki_snapshot.json`, a historical
 Wikipedia revision dataset used by the WikiTime project.
 
-The dataset was downloaded from the English Wikipedia
+The separate optional metadata-only dataset is described in [extended_metadata.md](extended_metadata.md). It is not loaded by the normal application setup.
+
+The full-content dataset was downloaded from the English Wikipedia
 MediaWiki Action API:
 
 https://en.wikipedia.org/w/api.php
@@ -56,7 +58,9 @@ applicable licenses.
 
 ## Reproducibility
 
-To regenerate the dataset, run:
+Normal reproduction uses the committed file. The optional downloader below can overwrite the pinned snapshot; run it only in a separate research checkout if a new API sample is needed.
+
+To retrieve a new sample, run:
 
     python3 scripts/fetch_wikipedia.py
 
