@@ -116,6 +116,24 @@ performance guarantee.
 [Raw plans](results/runtime_plans_full.json) ·
 [Report generator](scripts/report_runtime_plans.py)
 
+### Current population scaling
+
+A complementary synthetic experiment held the update depth at four
+rounds while varying current population from 1,000 to 100,000 rows
+(up to 500,000 versions per versioned table). Across 15 trials and
+3,600 measured reads, CURRENT/HISTORY partitioning reduced current
+aggregate scan latency at every tested scale. At the largest scale,
+the median fell from 115.760 to 21.419 ms (5.40x); ordinary InnoDB
+was 21.250 ms. Historical reads, updates and allocation show
+workload-dependent trade-offs; no universal crossover is established.
+
+![Current population scan and update scaling](docs/figures/partition-population-current.svg)
+
+[Population scaling report](results/partition_population_scaling_2026-12-05.md) ·
+[Historical and storage figure](docs/figures/partition-population-history.svg) ·
+[Benchmark](scripts/benchmark_temporal.py) ·
+[Report generator](scripts/report_population_scaling.py)
+
 ### Concurrent application-time integrity
 
 Two independent InnoDB sessions under `READ COMMITTED` reproduced a

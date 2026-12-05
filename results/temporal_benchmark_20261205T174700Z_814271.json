@@ -1,0 +1,1911 @@
+{
+  "utc": "20261205T174700Z",
+  "server_version": "11.8.10-MariaDB-ubu2404",
+  "innodb_buffer_pool_bytes": 134217728,
+  "client_platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "python": "3.13.7",
+  "database_port": 3308,
+  "parameters": {
+    "rows": 5000,
+    "rounds": 4,
+    "trials": 3,
+    "repeats": 20,
+    "warmups": 3
+  },
+  "payload_bytes": 256,
+  "random_seed": 20261203,
+  "source_counts_before": [
+    6,
+    72
+  ],
+  "source_counts_after": [
+    6,
+    72
+  ],
+  "trials": [
+    {
+      "trial": 1,
+      "tables": {
+        "ordinary": "wt_bench_81c0456a2d3d4762_ordinary",
+        "versioned": "wt_bench_30ff3c191e484054_versioned",
+        "partitioned": "wt_bench_008e8e5f5a2048d0_partitioned"
+      },
+      "ddl": {
+        "ordinary": "CREATE TABLE `wt_bench_81c0456a2d3d4762_ordinary` (\n  `id` int(11) NOT NULL,\n  `score` int(11) NOT NULL,\n  `payload` varchar(256) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci",
+        "versioned": "CREATE TABLE `wt_bench_30ff3c191e484054_versioned` (\n  `id` int(11) NOT NULL,\n  `score` int(11) NOT NULL,\n  `payload` varchar(256) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci WITH SYSTEM VERSIONING",
+        "partitioned": "CREATE TABLE `wt_bench_008e8e5f5a2048d0_partitioned` (\n  `id` int(11) NOT NULL,\n  `score` int(11) NOT NULL,\n  `payload` varchar(256) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci WITH SYSTEM VERSIONING\n PARTITION BY SYSTEM_TIME \n(PARTITION `p_history` HISTORY ENGINE = InnoDB,\n PARTITION `p_current` CURRENT ENGINE = InnoDB)"
+      },
+      "exact_counts": {
+        "ordinary": {
+          "current": 5000
+        },
+        "versioned": {
+          "current": 5000,
+          "all_versions": 25000,
+          "historical": 20000
+        },
+        "partitioned": {
+          "current": 5000,
+          "all_versions": 25000,
+          "historical": 20000
+        }
+      },
+      "storage_estimates": {
+        "ordinary": [
+          [
+            null,
+            4940,
+            1589248,
+            0
+          ]
+        ],
+        "versioned": [
+          [
+            null,
+            25041,
+            13123584,
+            0
+          ]
+        ],
+        "partitioned": [
+          [
+            "p_history",
+            20916,
+            9977856,
+            0
+          ],
+          [
+            "p_current",
+            4950,
+            2637824,
+            0
+          ]
+        ]
+      },
+      "initial_insert_ms": {
+        "versioned": 52.377042,
+        "partitioned": 50.675375,
+        "ordinary": 45.45
+      },
+      "committed_update_ms": {
+        "ordinary": {
+          "median_ms": 3.767104,
+          "min_ms": 3.698625,
+          "max_ms": 4.147959,
+          "p95_ms": 4.147959,
+          "samples_ms": [
+            3.757583,
+            3.776625,
+            3.698625,
+            4.147959
+          ]
+        },
+        "versioned": {
+          "median_ms": 15.8522085,
+          "min_ms": 13.434625,
+          "max_ms": 23.077958,
+          "p95_ms": 23.077958,
+          "samples_ms": [
+            14.091375,
+            17.613042,
+            13.434625,
+            23.077958
+          ]
+        },
+        "partitioned": {
+          "median_ms": 15.0453545,
+          "min_ms": 10.741,
+          "max_ms": 24.433125,
+          "p95_ms": 24.433125,
+          "samples_ms": [
+            24.433125,
+            10.741,
+            17.506,
+            12.584709
+          ]
+        }
+      },
+      "initial_system_viewpoints_utc": {
+        "versioned": "2026-12-05 17:46:57.537060",
+        "partitioned": "2026-12-05 17:46:57.590111"
+      },
+      "query_ms": {
+        "ordinary/current_scan": {
+          "median_ms": 0.9034584999999999,
+          "min_ms": 0.736334,
+          "max_ms": 1.280666,
+          "p95_ms": 1.06225,
+          "samples_ms": [
+            0.92775,
+            0.832417,
+            0.904792,
+            0.887083,
+            1.280666,
+            1.06225,
+            0.907917,
+            1.013208,
+            0.903417,
+            0.892958,
+            0.89,
+            0.826625,
+            0.856042,
+            0.9035,
+            0.899583,
+            0.736334,
+            0.876,
+            1.040333,
+            0.912291,
+            1.048083
+          ]
+        },
+        "ordinary/current_point": {
+          "median_ms": 0.317083,
+          "min_ms": 0.26525,
+          "max_ms": 0.480084,
+          "p95_ms": 0.466375,
+          "samples_ms": [
+            0.44875,
+            0.350459,
+            0.480084,
+            0.4155,
+            0.466375,
+            0.279584,
+            0.312125,
+            0.407667,
+            0.322041,
+            0.399916,
+            0.354417,
+            0.307041,
+            0.26525,
+            0.292292,
+            0.30525,
+            0.368625,
+            0.287667,
+            0.293166,
+            0.28,
+            0.268333
+          ]
+        },
+        "versioned/current_scan": {
+          "median_ms": 3.084187,
+          "min_ms": 2.768208,
+          "max_ms": 3.87725,
+          "p95_ms": 3.56825,
+          "samples_ms": [
+            3.094375,
+            3.081666,
+            3.343459,
+            3.56825,
+            3.87725,
+            3.332875,
+            3.011083,
+            2.885458,
+            3.046667,
+            2.85625,
+            3.291333,
+            2.924917,
+            3.088666,
+            3.130375,
+            3.0185,
+            2.768208,
+            3.104792,
+            2.977917,
+            3.02,
+            3.086708
+          ]
+        },
+        "versioned/current_point": {
+          "median_ms": 0.3198335,
+          "min_ms": 0.255291,
+          "max_ms": 0.581458,
+          "p95_ms": 0.572042,
+          "samples_ms": [
+            0.368375,
+            0.336375,
+            0.261583,
+            0.572042,
+            0.581458,
+            0.361042,
+            0.328417,
+            0.503209,
+            0.286125,
+            0.264541,
+            0.31125,
+            0.343458,
+            0.305209,
+            0.293875,
+            0.294333,
+            0.255291,
+            0.411375,
+            0.379,
+            0.291416,
+            0.294
+          ]
+        },
+        "versioned/history_scan": {
+          "median_ms": 3.365813,
+          "min_ms": 3.118125,
+          "max_ms": 4.215875,
+          "p95_ms": 3.749708,
+          "samples_ms": [
+            3.404583,
+            3.286417,
+            3.118125,
+            3.223,
+            4.215875,
+            3.749708,
+            3.551333,
+            3.369709,
+            3.38375,
+            3.205292,
+            3.406833,
+            3.633416,
+            3.315833,
+            3.245917,
+            3.370792,
+            3.360833,
+            3.264166,
+            3.361917,
+            3.326875,
+            3.617583
+          ]
+        },
+        "versioned/history_point": {
+          "median_ms": 0.3598125,
+          "min_ms": 0.281416,
+          "max_ms": 0.549042,
+          "p95_ms": 0.497708,
+          "samples_ms": [
+            0.363708,
+            0.44525,
+            0.355917,
+            0.549042,
+            0.480375,
+            0.32825,
+            0.396625,
+            0.327458,
+            0.44975,
+            0.488583,
+            0.497708,
+            0.441,
+            0.3485,
+            0.322375,
+            0.314125,
+            0.366834,
+            0.334042,
+            0.294042,
+            0.281416,
+            0.354458
+          ]
+        },
+        "versioned/initial_asof_scan": {
+          "median_ms": 4.014146,
+          "min_ms": 3.848125,
+          "max_ms": 4.843333,
+          "p95_ms": 4.765542,
+          "samples_ms": [
+            3.983667,
+            3.9225,
+            4.011209,
+            4.843333,
+            4.765542,
+            3.973,
+            3.987167,
+            4.233167,
+            3.894417,
+            4.12625,
+            3.85925,
+            4.161,
+            3.848125,
+            4.119416,
+            4.224833,
+            3.935708,
+            4.046916,
+            4.1615,
+            3.868667,
+            4.017083
+          ]
+        },
+        "partitioned/current_scan": {
+          "median_ms": 0.8896040000000001,
+          "min_ms": 0.774708,
+          "max_ms": 1.211667,
+          "p95_ms": 1.136792,
+          "samples_ms": [
+            0.804292,
+            0.866959,
+            0.831958,
+            0.942625,
+            1.211667,
+            0.863709,
+            1.019167,
+            0.964125,
+            0.774708,
+            0.898666,
+            0.98925,
+            0.900666,
+            0.917208,
+            0.79925,
+            0.878625,
+            0.780875,
+            1.136792,
+            0.788,
+            0.920208,
+            0.880542
+          ]
+        },
+        "partitioned/current_point": {
+          "median_ms": 0.351771,
+          "min_ms": 0.246541,
+          "max_ms": 0.573291,
+          "p95_ms": 0.487667,
+          "samples_ms": [
+            0.326459,
+            0.280084,
+            0.421792,
+            0.398334,
+            0.573291,
+            0.290792,
+            0.403041,
+            0.364333,
+            0.250833,
+            0.335459,
+            0.487667,
+            0.246541,
+            0.380166,
+            0.372417,
+            0.287417,
+            0.341667,
+            0.270542,
+            0.255708,
+            0.361875,
+            0.382375
+          ]
+        },
+        "partitioned/history_scan": {
+          "median_ms": 3.2908755000000003,
+          "min_ms": 3.024666,
+          "max_ms": 4.608417,
+          "p95_ms": 3.534292,
+          "samples_ms": [
+            3.194042,
+            3.316834,
+            3.371708,
+            3.534292,
+            4.608417,
+            3.519541,
+            3.334833,
+            3.249708,
+            3.264917,
+            3.384334,
+            3.247541,
+            3.094334,
+            3.3275,
+            3.322375,
+            3.024666,
+            3.253792,
+            3.321666,
+            3.096166,
+            3.238083,
+            3.071959
+          ]
+        },
+        "partitioned/history_point": {
+          "median_ms": 0.404979,
+          "min_ms": 0.286833,
+          "max_ms": 0.526291,
+          "p95_ms": 0.488291,
+          "samples_ms": [
+            0.488291,
+            0.348292,
+            0.391958,
+            0.526291,
+            0.453375,
+            0.447458,
+            0.441583,
+            0.462292,
+            0.291583,
+            0.434375,
+            0.374042,
+            0.418,
+            0.442042,
+            0.287875,
+            0.286833,
+            0.304834,
+            0.334084,
+            0.468458,
+            0.300375,
+            0.345166
+          ]
+        },
+        "partitioned/initial_asof_scan": {
+          "median_ms": 4.0544165,
+          "min_ms": 3.732042,
+          "max_ms": 4.429541,
+          "p95_ms": 4.141958,
+          "samples_ms": [
+            3.930583,
+            3.848541,
+            4.13775,
+            4.429541,
+            4.116,
+            4.06275,
+            4.060833,
+            4.090834,
+            4.102125,
+            3.732042,
+            4.141958,
+            3.92125,
+            4.0895,
+            3.964708,
+            3.822,
+            3.89375,
+            4.048,
+            3.885291,
+            4.070167,
+            3.889417
+          ]
+        }
+      },
+      "explain_partitions": {
+        "ordinary/current_scan": [
+          {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "wt_bench_81c0456a2d3d4762_ordinary",
+            "partitions": null,
+            "type": "ALL",
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": "4940",
+            "Extra": ""
+          }
+        ],
+        "ordinary/current_point": [
+          {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "wt_bench_81c0456a2d3d4762_ordinary",
+            "partitions": null,
+            "type": "const",
+            "possible_keys": "PRIMARY",
+            "key": "PRIMARY",
+            "key_len": "4",
+            "ref": "const",
+            "rows": "1",
+            "Extra": ""
+          }
+        ],
+        "versioned/current_scan": [
+          {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "wt_bench_30ff3c191e484054_versioned",
+            "partitions": null,
+            "type": "ALL",
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": "25041",
+            "Extra": "Using where"
+          }
+        ],
+        "versioned/current_point": [
+          {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "wt_bench_30ff3c191e484054_versioned",
+            "partitions": null,
+            "type": "const",
+            "possible_keys": "PRIMARY",
+            "key": "PRIMARY",
+            "key_len": "11",
+            "ref": "const,const",
+            "rows": "1",
+            "Extra": ""
+          }
+        ],
+        "versioned/history_scan": [
+          {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "wt_bench_30ff3c191e484054_versioned",
+            "partitions": null,
+            "type": "ALL",
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": "25041",
+            "Extra": ""
+          }
+        ],
+        "versioned/history_point": [
+          {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "wt_bench_30ff3c191e484054_versioned",
+            "partitions": null,
+            "type": "ref",
+            "possible_keys": "PRIMARY",
+            "key": "PRIMARY",
+            "key_len": "4",
+            "ref": "const",
+            "rows": "5",
+            "Extra": "Using where; Using filesort"
+          }
+        ],
+        "versioned/initial_asof_scan": [
+          {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "wt_bench_30ff3c191e484054_versioned",
+            "partitions": null,
+            "type": "ALL",
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": "25041",
+            "Extra": "Using where"
+          }
+        ],
+        "partitioned/current_scan": [
+          {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "wt_bench_008e8e5f5a2048d0_partitioned",
+            "partitions": "p_current",
+            "type": "ALL",
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": "4950",
+            "Extra": ""
+          }
+        ],
+        "partitioned/current_point": [
+          {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "wt_bench_008e8e5f5a2048d0_partitioned",
+            "partitions": "p_current",
+            "type": "ref",
+            "possible_keys": "PRIMARY",
+            "key": "PRIMARY",
+            "key_len": "4",
+            "ref": "const",
+            "rows": "1",
+            "Extra": ""
+          }
+        ],
+        "partitioned/history_scan": [
+          {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "wt_bench_008e8e5f5a2048d0_partitioned",
+            "partitions": "p_history,p_current",
+            "type": "ALL",
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": "25866",
+            "Extra": ""
+          }
+        ],
+        "partitioned/history_point": [
+          {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "wt_bench_008e8e5f5a2048d0_partitioned",
+            "partitions": "p_history,p_current",
+            "type": "ref",
+            "possible_keys": "PRIMARY",
+            "key": "PRIMARY",
+            "key_len": "4",
+            "ref": "const",
+            "rows": "5",
+            "Extra": "Using where; Using filesort"
+          }
+        ],
+        "partitioned/initial_asof_scan": [
+          {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "wt_bench_008e8e5f5a2048d0_partitioned",
+            "partitions": "p_history,p_current",
+            "type": "ALL",
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": "25866",
+            "Extra": "Using where"
+          }
+        ]
+      },
+      "checks": "PASS"
+    },
+    {
+      "trial": 2,
+      "tables": {
+        "ordinary": "wt_bench_a526d515b02d4d07_ordinary",
+        "versioned": "wt_bench_251542c1d46e4ed8_versioned",
+        "partitioned": "wt_bench_78fc46a9fde14f27_partitioned"
+      },
+      "ddl": {
+        "ordinary": "CREATE TABLE `wt_bench_a526d515b02d4d07_ordinary` (\n  `id` int(11) NOT NULL,\n  `score` int(11) NOT NULL,\n  `payload` varchar(256) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci",
+        "versioned": "CREATE TABLE `wt_bench_251542c1d46e4ed8_versioned` (\n  `id` int(11) NOT NULL,\n  `score` int(11) NOT NULL,\n  `payload` varchar(256) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci WITH SYSTEM VERSIONING",
+        "partitioned": "CREATE TABLE `wt_bench_78fc46a9fde14f27_partitioned` (\n  `id` int(11) NOT NULL,\n  `score` int(11) NOT NULL,\n  `payload` varchar(256) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci WITH SYSTEM VERSIONING\n PARTITION BY SYSTEM_TIME \n(PARTITION `p_history` HISTORY ENGINE = InnoDB,\n PARTITION `p_current` CURRENT ENGINE = InnoDB)"
+      },
+      "exact_counts": {
+        "ordinary": {
+          "current": 5000
+        },
+        "versioned": {
+          "current": 5000,
+          "all_versions": 25000,
+          "historical": 20000
+        },
+        "partitioned": {
+          "current": 5000,
+          "all_versions": 25000,
+          "historical": 20000
+        }
+      },
+      "storage_estimates": {
+        "ordinary": [
+          [
+            null,
+            4940,
+            1589248,
+            0
+          ]
+        ],
+        "versioned": [
+          [
+            null,
+            24422,
+            13123584,
+            0
+          ]
+        ],
+        "partitioned": [
+          [
+            "p_history",
+            17676,
+            9977856,
+            0
+          ],
+          [
+            "p_current",
+            4950,
+            2637824,
+            0
+          ]
+        ]
+      },
+      "initial_insert_ms": {
+        "ordinary": 63.352667,
+        "versioned": 59.785208,
+        "partitioned": 62.856792
+      },
+      "committed_update_ms": {
+        "ordinary": {
+          "median_ms": 4.068125,
+          "min_ms": 3.878458,
+          "max_ms": 4.093875,
+          "p95_ms": 4.093875,
+          "samples_ms": [
+            4.047666,
+            4.093875,
+            4.088584,
+            3.878458
+          ]
+        },
+        "versioned": {
+          "median_ms": 14.8421045,
+          "min_ms": 13.092375,
+          "max_ms": 18.582167,
+          "p95_ms": 18.582167,
+          "samples_ms": [
+            13.092375,
+            15.279375,
+            14.404834,
+            18.582167
+          ]
+        },
+        "partitioned": {
+          "median_ms": 13.2613755,
+          "min_ms": 11.400292,
+          "max_ms": 27.900375,
+          "p95_ms": 27.900375,
+          "samples_ms": [
+            27.900375,
+            11.400292,
+            14.201667,
+            12.321084
+          ]
+        }
+      },
+      "initial_system_viewpoints_utc": {
+        "versioned": "2026-12-05 17:46:58.474215",
+        "partitioned": "2026-12-05 17:46:58.539478"
+      },
+      "query_ms": {
+        "ordinary/current_scan": {
+          "median_ms": 0.7545625,
+          "min_ms": 0.701125,
+          "max_ms": 0.973292,
+          "p95_ms": 0.896792,
+          "samples_ms": [
+            0.76525,
+            0.752375,
+            0.729791,
+            0.714875,
+            0.75675,
+            0.74275,
+            0.714541,
+            0.728542,
+            0.715792,
+            0.701125,
+            0.740958,
+            0.71275,
+            0.828917,
+            0.786834,
+            0.890833,
+            0.784333,
+            0.973292,
+            0.896792,
+            0.87725,
+            0.793708
+          ]
+        },
+        "ordinary/current_point": {
+          "median_ms": 0.2641245,
+          "min_ms": 0.24075,
+          "max_ms": 0.406583,
+          "p95_ms": 0.400708,
+          "samples_ms": [
+            0.244208,
+            0.276958,
+            0.282292,
+            0.244291,
+            0.263666,
+            0.251166,
+            0.254333,
+            0.243417,
+            0.262334,
+            0.24075,
+            0.264583,
+            0.255542,
+            0.254208,
+            0.319875,
+            0.28675,
+            0.272292,
+            0.299709,
+            0.406583,
+            0.301334,
+            0.400708
+          ]
+        },
+        "versioned/current_scan": {
+          "median_ms": 2.5030419999999998,
+          "min_ms": 2.384084,
+          "max_ms": 3.170625,
+          "p95_ms": 3.06525,
+          "samples_ms": [
+            2.507875,
+            2.40725,
+            2.406708,
+            2.47025,
+            2.395917,
+            2.465791,
+            2.530542,
+            2.384084,
+            2.498209,
+            2.439875,
+            2.430583,
+            2.413209,
+            2.624,
+            2.986666,
+            3.170625,
+            2.885916,
+            3.06525,
+            2.913583,
+            3.013917,
+            2.995042
+          ]
+        },
+        "versioned/current_point": {
+          "median_ms": 0.26920849999999996,
+          "min_ms": 0.240083,
+          "max_ms": 0.681291,
+          "p95_ms": 0.350792,
+          "samples_ms": [
+            0.261458,
+            0.261083,
+            0.244375,
+            0.251625,
+            0.24725,
+            0.265792,
+            0.273625,
+            0.245167,
+            0.253625,
+            0.263334,
+            0.240083,
+            0.272625,
+            0.287,
+            0.341833,
+            0.350792,
+            0.681291,
+            0.2735,
+            0.302458,
+            0.284209,
+            0.301708
+          ]
+        },
+        "versioned/history_scan": {
+          "median_ms": 2.808229,
+          "min_ms": 2.639416,
+          "max_ms": 3.304666,
+          "p95_ms": 3.278125,
+          "samples_ms": [
+            2.6625,
+            2.826042,
+            2.805125,
+            2.661958,
+            2.811333,
+            2.728792,
+            2.659208,
+            2.743125,
+            2.639416,
+            2.685333,
+            2.70575,
+            2.641458,
+            2.822917,
+            2.935041,
+            3.304666,
+            3.218083,
+            3.112,
+            3.278125,
+            3.1785,
+            3.10725
+          ]
+        },
+        "versioned/history_point": {
+          "median_ms": 0.286958,
+          "min_ms": 0.257,
+          "max_ms": 0.420666,
+          "p95_ms": 0.389417,
+          "samples_ms": [
+            0.314917,
+            0.2785,
+            0.26425,
+            0.277625,
+            0.277917,
+            0.292416,
+            0.284375,
+            0.261542,
+            0.289541,
+            0.257,
+            0.261917,
+            0.26825,
+            0.300666,
+            0.312833,
+            0.420666,
+            0.280125,
+            0.389417,
+            0.319959,
+            0.309125,
+            0.355125
+          ]
+        },
+        "versioned/initial_asof_scan": {
+          "median_ms": 3.343479,
+          "min_ms": 3.21225,
+          "max_ms": 4.318292,
+          "p95_ms": 4.077542,
+          "samples_ms": [
+            3.266625,
+            3.342958,
+            3.313375,
+            3.307166,
+            3.447209,
+            3.259541,
+            3.3085,
+            3.344,
+            3.295167,
+            3.21225,
+            3.331625,
+            3.388458,
+            3.291625,
+            4.318292,
+            3.861625,
+            3.980667,
+            3.967125,
+            4.077542,
+            3.877917,
+            4.011708
+          ]
+        },
+        "partitioned/current_scan": {
+          "median_ms": 0.7415835,
+          "min_ms": 0.699167,
+          "max_ms": 0.911542,
+          "p95_ms": 0.86775,
+          "samples_ms": [
+            0.8,
+            0.725625,
+            0.732334,
+            0.714167,
+            0.715125,
+            0.714625,
+            0.699167,
+            0.747042,
+            0.722291,
+            0.7245,
+            0.71675,
+            0.736125,
+            0.792167,
+            0.798875,
+            0.86775,
+            0.783667,
+            0.911542,
+            0.790167,
+            0.822083,
+            0.83475
+          ]
+        },
+        "partitioned/current_point": {
+          "median_ms": 0.2712505,
+          "min_ms": 0.239625,
+          "max_ms": 0.414625,
+          "p95_ms": 0.368875,
+          "samples_ms": [
+            0.251959,
+            0.271334,
+            0.258292,
+            0.263334,
+            0.257542,
+            0.287167,
+            0.279375,
+            0.239625,
+            0.250875,
+            0.240167,
+            0.265417,
+            0.271167,
+            0.269083,
+            0.279958,
+            0.300084,
+            0.331416,
+            0.308417,
+            0.300042,
+            0.414625,
+            0.368875
+          ]
+        },
+        "partitioned/history_scan": {
+          "median_ms": 2.8455415000000004,
+          "min_ms": 2.700792,
+          "max_ms": 3.532042,
+          "p95_ms": 3.298791,
+          "samples_ms": [
+            2.884166,
+            2.746459,
+            2.8475,
+            2.773375,
+            2.799083,
+            2.886291,
+            2.715834,
+            2.720125,
+            2.700792,
+            2.77625,
+            2.723125,
+            2.763666,
+            2.843583,
+            3.147,
+            3.532042,
+            3.09225,
+            3.121542,
+            3.298791,
+            3.142541,
+            3.137333
+          ]
+        },
+        "partitioned/history_point": {
+          "median_ms": 0.288875,
+          "min_ms": 0.262333,
+          "max_ms": 0.574375,
+          "p95_ms": 0.403125,
+          "samples_ms": [
+            0.293458,
+            0.28225,
+            0.269041,
+            0.279625,
+            0.277667,
+            0.273583,
+            0.281833,
+            0.262333,
+            0.268583,
+            0.284708,
+            0.272583,
+            0.310292,
+            0.293042,
+            0.3655,
+            0.341208,
+            0.366917,
+            0.403125,
+            0.337709,
+            0.574375,
+            0.330042
+          ]
+        },
+        "partitioned/initial_asof_scan": {
+          "median_ms": 3.55025,
+          "min_ms": 3.409917,
+          "max_ms": 4.195125,
+          "p95_ms": 4.166792,
+          "samples_ms": [
+            3.503542,
+            3.5025,
+            3.53575,
+            3.46925,
+            3.613875,
+            3.463667,
+            3.437667,
+            3.469833,
+            3.634416,
+            3.436125,
+            3.409917,
+            3.448209,
+            3.56475,
+            4.086667,
+            4.028167,
+            3.897375,
+            3.790958,
+            4.195125,
+            4.166792,
+            3.76775
+          ]
+        }
+      },
+      "explain_partitions": {
+        "ordinary/current_scan": [
+          {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "wt_bench_a526d515b02d4d07_ordinary",
+            "partitions": null,
+            "type": "ALL",
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": "4940",
+            "Extra": ""
+          }
+        ],
+        "ordinary/current_point": [
+          {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "wt_bench_a526d515b02d4d07_ordinary",
+            "partitions": null,
+            "type": "const",
+            "possible_keys": "PRIMARY",
+            "key": "PRIMARY",
+            "key_len": "4",
+            "ref": "const",
+            "rows": "1",
+            "Extra": ""
+          }
+        ],
+        "versioned/current_scan": [
+          {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "wt_bench_251542c1d46e4ed8_versioned",
+            "partitions": null,
+            "type": "ALL",
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": "24422",
+            "Extra": "Using where"
+          }
+        ],
+        "versioned/current_point": [
+          {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "wt_bench_251542c1d46e4ed8_versioned",
+            "partitions": null,
+            "type": "const",
+            "possible_keys": "PRIMARY",
+            "key": "PRIMARY",
+            "key_len": "11",
+            "ref": "const,const",
+            "rows": "1",
+            "Extra": ""
+          }
+        ],
+        "versioned/history_scan": [
+          {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "wt_bench_251542c1d46e4ed8_versioned",
+            "partitions": null,
+            "type": "ALL",
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": "24422",
+            "Extra": ""
+          }
+        ],
+        "versioned/history_point": [
+          {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "wt_bench_251542c1d46e4ed8_versioned",
+            "partitions": null,
+            "type": "ref",
+            "possible_keys": "PRIMARY",
+            "key": "PRIMARY",
+            "key_len": "4",
+            "ref": "const",
+            "rows": "5",
+            "Extra": "Using where; Using filesort"
+          }
+        ],
+        "versioned/initial_asof_scan": [
+          {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "wt_bench_251542c1d46e4ed8_versioned",
+            "partitions": null,
+            "type": "ALL",
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": "24422",
+            "Extra": "Using where"
+          }
+        ],
+        "partitioned/current_scan": [
+          {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "wt_bench_78fc46a9fde14f27_partitioned",
+            "partitions": "p_current",
+            "type": "ALL",
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": "4950",
+            "Extra": ""
+          }
+        ],
+        "partitioned/current_point": [
+          {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "wt_bench_78fc46a9fde14f27_partitioned",
+            "partitions": "p_current",
+            "type": "ref",
+            "possible_keys": "PRIMARY",
+            "key": "PRIMARY",
+            "key_len": "4",
+            "ref": "const",
+            "rows": "1",
+            "Extra": ""
+          }
+        ],
+        "partitioned/history_scan": [
+          {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "wt_bench_78fc46a9fde14f27_partitioned",
+            "partitions": "p_history,p_current",
+            "type": "ALL",
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": "22626",
+            "Extra": ""
+          }
+        ],
+        "partitioned/history_point": [
+          {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "wt_bench_78fc46a9fde14f27_partitioned",
+            "partitions": "p_history,p_current",
+            "type": "ref",
+            "possible_keys": "PRIMARY",
+            "key": "PRIMARY",
+            "key_len": "4",
+            "ref": "const",
+            "rows": "5",
+            "Extra": "Using where; Using filesort"
+          }
+        ],
+        "partitioned/initial_asof_scan": [
+          {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "wt_bench_78fc46a9fde14f27_partitioned",
+            "partitions": "p_history,p_current",
+            "type": "ALL",
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": "22626",
+            "Extra": "Using where"
+          }
+        ]
+      },
+      "checks": "PASS"
+    },
+    {
+      "trial": 3,
+      "tables": {
+        "ordinary": "wt_bench_bf1852d68afc4581_ordinary",
+        "versioned": "wt_bench_c5833334438b4686_versioned",
+        "partitioned": "wt_bench_a278903e82d54471_partitioned"
+      },
+      "ddl": {
+        "ordinary": "CREATE TABLE `wt_bench_bf1852d68afc4581_ordinary` (\n  `id` int(11) NOT NULL,\n  `score` int(11) NOT NULL,\n  `payload` varchar(256) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci",
+        "versioned": "CREATE TABLE `wt_bench_c5833334438b4686_versioned` (\n  `id` int(11) NOT NULL,\n  `score` int(11) NOT NULL,\n  `payload` varchar(256) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci WITH SYSTEM VERSIONING",
+        "partitioned": "CREATE TABLE `wt_bench_a278903e82d54471_partitioned` (\n  `id` int(11) NOT NULL,\n  `score` int(11) NOT NULL,\n  `payload` varchar(256) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci WITH SYSTEM VERSIONING\n PARTITION BY SYSTEM_TIME \n(PARTITION `p_history` HISTORY ENGINE = InnoDB,\n PARTITION `p_current` CURRENT ENGINE = InnoDB)"
+      },
+      "exact_counts": {
+        "ordinary": {
+          "current": 5000
+        },
+        "versioned": {
+          "current": 5000,
+          "all_versions": 25000,
+          "historical": 20000
+        },
+        "partitioned": {
+          "current": 5000,
+          "all_versions": 25000,
+          "historical": 20000
+        }
+      },
+      "storage_estimates": {
+        "ordinary": [
+          [
+            null,
+            4940,
+            1589248,
+            0
+          ]
+        ],
+        "versioned": [
+          [
+            null,
+            24422,
+            13123584,
+            0
+          ]
+        ],
+        "partitioned": [
+          [
+            "p_history",
+            19296,
+            9977856,
+            0
+          ],
+          [
+            "p_current",
+            4821,
+            2637824,
+            0
+          ]
+        ]
+      },
+      "initial_insert_ms": {
+        "ordinary": 62.374125,
+        "versioned": 56.798875,
+        "partitioned": 57.88575
+      },
+      "committed_update_ms": {
+        "ordinary": {
+          "median_ms": 3.786937,
+          "min_ms": 3.421958,
+          "max_ms": 4.146625,
+          "p95_ms": 4.146625,
+          "samples_ms": [
+            4.146625,
+            3.918083,
+            3.421958,
+            3.655791
+          ]
+        },
+        "versioned": {
+          "median_ms": 13.246103999999999,
+          "min_ms": 10.382667,
+          "max_ms": 14.733708,
+          "p95_ms": 14.733708,
+          "samples_ms": [
+            10.382667,
+            13.479083,
+            13.013125,
+            14.733708
+          ]
+        },
+        "partitioned": {
+          "median_ms": 12.276875,
+          "min_ms": 10.83925,
+          "max_ms": 25.417125,
+          "p95_ms": 25.417125,
+          "samples_ms": [
+            25.417125,
+            10.83925,
+            13.427208,
+            11.126542
+          ]
+        }
+      },
+      "initial_system_viewpoints_utc": {
+        "versioned": "2026-12-05 17:46:59.291486",
+        "partitioned": "2026-12-05 17:46:59.351329"
+      },
+      "query_ms": {
+        "ordinary/current_scan": {
+          "median_ms": 0.7948335,
+          "min_ms": 0.710333,
+          "max_ms": 2.331417,
+          "p95_ms": 1.322417,
+          "samples_ms": [
+            0.878125,
+            2.331417,
+            0.930125,
+            1.322417,
+            0.75725,
+            1.115209,
+            0.782875,
+            0.809333,
+            0.796375,
+            0.83525,
+            0.710333,
+            0.729417,
+            0.717584,
+            0.773792,
+            0.793292,
+            0.821542,
+            0.774375,
+            0.757916,
+            0.774875,
+            0.835208
+          ]
+        },
+        "ordinary/current_point": {
+          "median_ms": 0.328375,
+          "min_ms": 0.22775,
+          "max_ms": 2.449458,
+          "p95_ms": 0.863917,
+          "samples_ms": [
+            2.449458,
+            0.63275,
+            0.863917,
+            0.266125,
+            0.254583,
+            0.291166,
+            0.27625,
+            0.250917,
+            0.331542,
+            0.288959,
+            0.325208,
+            0.350125,
+            0.331584,
+            0.352125,
+            0.22775,
+            0.232417,
+            0.377333,
+            0.266166,
+            0.417958,
+            0.343958
+          ]
+        },
+        "versioned/current_scan": {
+          "median_ms": 2.7446875000000004,
+          "min_ms": 2.636292,
+          "max_ms": 11.966042,
+          "p95_ms": 7.634709,
+          "samples_ms": [
+            2.689584,
+            7.634709,
+            11.966042,
+            3.123583,
+            2.7635,
+            2.781834,
+            2.723667,
+            2.781583,
+            2.655584,
+            2.721,
+            2.6485,
+            2.656041,
+            2.801708,
+            2.636292,
+            2.74325,
+            2.671125,
+            2.800708,
+            2.703125,
+            2.890917,
+            2.746125
+          ]
+        },
+        "versioned/current_point": {
+          "median_ms": 0.33177100000000004,
+          "min_ms": 0.249333,
+          "max_ms": 0.997333,
+          "p95_ms": 0.88,
+          "samples_ms": [
+            0.544208,
+            0.997333,
+            0.88,
+            0.288417,
+            0.253042,
+            0.273041,
+            0.249333,
+            0.301542,
+            0.338,
+            0.295583,
+            0.298333,
+            0.343667,
+            0.351708,
+            0.266625,
+            0.330708,
+            0.318083,
+            0.367208,
+            0.363875,
+            0.332834,
+            0.34325
+          ]
+        },
+        "versioned/history_scan": {
+          "median_ms": 2.8485625,
+          "min_ms": 2.734125,
+          "max_ms": 4.533,
+          "p95_ms": 4.024208,
+          "samples_ms": [
+            3.655834,
+            4.533,
+            4.024208,
+            2.957458,
+            2.848541,
+            2.886625,
+            2.864916,
+            2.783459,
+            2.840458,
+            2.826833,
+            2.808583,
+            2.794417,
+            2.840917,
+            2.779375,
+            2.757417,
+            2.734125,
+            2.854542,
+            3.327791,
+            2.926542,
+            2.848584
+          ]
+        },
+        "versioned/history_point": {
+          "median_ms": 0.333063,
+          "min_ms": 0.251041,
+          "max_ms": 1.712708,
+          "p95_ms": 0.428125,
+          "samples_ms": [
+            0.38225,
+            1.712708,
+            0.428125,
+            0.308042,
+            0.284833,
+            0.270791,
+            0.318833,
+            0.371625,
+            0.332584,
+            0.384542,
+            0.278958,
+            0.346375,
+            0.333542,
+            0.385875,
+            0.37875,
+            0.251041,
+            0.297333,
+            0.302416,
+            0.407542,
+            0.266458
+          ]
+        },
+        "versioned/initial_asof_scan": {
+          "median_ms": 3.601375,
+          "min_ms": 3.409334,
+          "max_ms": 23.089167,
+          "p95_ms": 4.622375,
+          "samples_ms": [
+            3.64025,
+            23.089167,
+            4.622375,
+            3.925208,
+            3.566792,
+            3.808,
+            3.685208,
+            3.501791,
+            3.633625,
+            3.409334,
+            3.472875,
+            3.668542,
+            3.506084,
+            3.569125,
+            3.561792,
+            3.516375,
+            3.472875,
+            3.670208,
+            3.939333,
+            3.565458
+          ]
+        },
+        "partitioned/current_scan": {
+          "median_ms": 0.802625,
+          "min_ms": 0.716583,
+          "max_ms": 1.559084,
+          "p95_ms": 1.320708,
+          "samples_ms": [
+            1.320708,
+            1.559084,
+            1.044125,
+            0.886875,
+            0.800625,
+            0.724625,
+            0.718,
+            0.77225,
+            0.827084,
+            0.793583,
+            0.734209,
+            0.805,
+            0.716583,
+            0.824625,
+            0.804625,
+            0.788292,
+            0.773125,
+            0.752083,
+            0.900875,
+            0.850542
+          ]
+        },
+        "partitioned/current_point": {
+          "median_ms": 0.319625,
+          "min_ms": 0.242833,
+          "max_ms": 1.519625,
+          "p95_ms": 0.580625,
+          "samples_ms": [
+            0.40475,
+            1.519625,
+            0.580625,
+            0.332625,
+            0.247125,
+            0.367625,
+            0.249333,
+            0.262916,
+            0.341708,
+            0.338416,
+            0.348917,
+            0.273542,
+            0.252708,
+            0.242833,
+            0.340458,
+            0.306625,
+            0.375208,
+            0.287917,
+            0.296541,
+            0.297834
+          ]
+        },
+        "partitioned/history_scan": {
+          "median_ms": 2.837375,
+          "min_ms": 2.692083,
+          "max_ms": 9.562459,
+          "p95_ms": 7.25975,
+          "samples_ms": [
+            3.61525,
+            7.25975,
+            9.562459,
+            2.97625,
+            2.83375,
+            3.366666,
+            2.80175,
+            2.841,
+            2.771959,
+            2.803334,
+            2.72075,
+            2.935,
+            2.692083,
+            2.766416,
+            2.775375,
+            2.771958,
+            2.78375,
+            2.868417,
+            2.850166,
+            2.942416
+          ]
+        },
+        "partitioned/history_point": {
+          "median_ms": 0.3272085,
+          "min_ms": 0.254667,
+          "max_ms": 0.971875,
+          "p95_ms": 0.637709,
+          "samples_ms": [
+            0.371,
+            0.971875,
+            0.637709,
+            0.322375,
+            0.260833,
+            0.303958,
+            0.309041,
+            0.337709,
+            0.387208,
+            0.331834,
+            0.382333,
+            0.392792,
+            0.254667,
+            0.312125,
+            0.315291,
+            0.35,
+            0.322583,
+            0.32,
+            0.27125,
+            0.352542
+          ]
+        },
+        "partitioned/initial_asof_scan": {
+          "median_ms": 3.496583,
+          "min_ms": 3.40325,
+          "max_ms": 17.826542,
+          "p95_ms": 5.457542,
+          "samples_ms": [
+            5.457542,
+            17.826542,
+            3.77025,
+            3.567625,
+            3.575042,
+            3.764583,
+            3.552292,
+            3.477167,
+            3.483916,
+            3.43025,
+            3.425792,
+            3.438292,
+            3.40325,
+            3.427417,
+            3.554959,
+            3.421709,
+            3.464583,
+            3.468167,
+            3.78425,
+            3.50925
+          ]
+        }
+      },
+      "explain_partitions": {
+        "ordinary/current_scan": [
+          {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "wt_bench_bf1852d68afc4581_ordinary",
+            "partitions": null,
+            "type": "ALL",
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": "4940",
+            "Extra": ""
+          }
+        ],
+        "ordinary/current_point": [
+          {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "wt_bench_bf1852d68afc4581_ordinary",
+            "partitions": null,
+            "type": "const",
+            "possible_keys": "PRIMARY",
+            "key": "PRIMARY",
+            "key_len": "4",
+            "ref": "const",
+            "rows": "1",
+            "Extra": ""
+          }
+        ],
+        "versioned/current_scan": [
+          {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "wt_bench_c5833334438b4686_versioned",
+            "partitions": null,
+            "type": "ALL",
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": "24422",
+            "Extra": "Using where"
+          }
+        ],
+        "versioned/current_point": [
+          {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "wt_bench_c5833334438b4686_versioned",
+            "partitions": null,
+            "type": "const",
+            "possible_keys": "PRIMARY",
+            "key": "PRIMARY",
+            "key_len": "11",
+            "ref": "const,const",
+            "rows": "1",
+            "Extra": ""
+          }
+        ],
+        "versioned/history_scan": [
+          {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "wt_bench_c5833334438b4686_versioned",
+            "partitions": null,
+            "type": "ALL",
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": "24422",
+            "Extra": ""
+          }
+        ],
+        "versioned/history_point": [
+          {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "wt_bench_c5833334438b4686_versioned",
+            "partitions": null,
+            "type": "ref",
+            "possible_keys": "PRIMARY",
+            "key": "PRIMARY",
+            "key_len": "4",
+            "ref": "const",
+            "rows": "5",
+            "Extra": "Using where; Using filesort"
+          }
+        ],
+        "versioned/initial_asof_scan": [
+          {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "wt_bench_c5833334438b4686_versioned",
+            "partitions": null,
+            "type": "ALL",
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": "24422",
+            "Extra": "Using where"
+          }
+        ],
+        "partitioned/current_scan": [
+          {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "wt_bench_a278903e82d54471_partitioned",
+            "partitions": "p_current",
+            "type": "ALL",
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": "4821",
+            "Extra": ""
+          }
+        ],
+        "partitioned/current_point": [
+          {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "wt_bench_a278903e82d54471_partitioned",
+            "partitions": "p_current",
+            "type": "ref",
+            "possible_keys": "PRIMARY",
+            "key": "PRIMARY",
+            "key_len": "4",
+            "ref": "const",
+            "rows": "1",
+            "Extra": ""
+          }
+        ],
+        "partitioned/history_scan": [
+          {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "wt_bench_a278903e82d54471_partitioned",
+            "partitions": "p_history,p_current",
+            "type": "ALL",
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": "24117",
+            "Extra": ""
+          }
+        ],
+        "partitioned/history_point": [
+          {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "wt_bench_a278903e82d54471_partitioned",
+            "partitions": "p_history,p_current",
+            "type": "ref",
+            "possible_keys": "PRIMARY",
+            "key": "PRIMARY",
+            "key_len": "4",
+            "ref": "const",
+            "rows": "5",
+            "Extra": "Using where; Using filesort"
+          }
+        ],
+        "partitioned/initial_asof_scan": [
+          {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "wt_bench_a278903e82d54471_partitioned",
+            "partitions": "p_history,p_current",
+            "type": "ALL",
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": "24117",
+            "Extra": "Using where"
+          }
+        ]
+      },
+      "checks": "PASS"
+    }
+  ]
+}
