@@ -116,6 +116,21 @@ performance guarantee.
 [Raw plans](results/runtime_plans_full.json) ·
 [Report generator](scripts/report_runtime_plans.py)
 
+### Concurrent application-time integrity
+
+Two independent InnoDB sessions under `READ COMMITTED` reproduced a
+check-then-write race: preflight-only validation allowed overlapping
+periods in all three full trials. Native `WITHOUT OVERLAPS` and explicit
+logical-key locking prevented overlaps in all 12 protected scenarios.
+Retries after rollback succeeded; all 24 sequential positive-control
+writes succeeded. This is a controlled synthetic integrity experiment,
+not a concurrent throughput benchmark or application schema migration.
+
+[Concurrency report](results/concurrent_integrity_2026-12-05.md) ·
+[Experiment](scripts/concurrent_integrity.py) ·
+[Raw evidence](results/concurrent_integrity_full.json) ·
+[Report generator](scripts/report_concurrent_integrity.py)
+
 ### Compression of real historical content
 
 Three equivalent system-versioned storage models compare uncompressed
