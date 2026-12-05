@@ -98,6 +98,24 @@ not universal performance guarantees.
 - [Raw full evidence](results/yearly_partitions_full.json)
 - [Reproducible benchmark](scripts/benchmark_yearly_partitions.py)
 
+### Actual query execution statistics
+
+A supplementary run captured 279 `ANALYZE FORMAT=JSON` plans
+across nine builds on the 19,507-record metadata dataset.
+Current scans read six rows with yearly partitioning versus
+19,507 without it (99.969% fewer), with one versus 96
+buffer-pool page accesses. Across 90 matched direct historical
+lookups, row reads decreased in 3 and remained equal in 87;
+median page accesses increased from 15.5 to 79. These are
+observed access counters, not physical disk reads or a universal
+performance guarantee.
+
+![Actual execution work](docs/figures/runtime-plan-access.svg)
+
+[Runtime execution report](results/runtime_plans_2026-12-05.md) ·
+[Raw plans](results/runtime_plans_full.json) ·
+[Report generator](scripts/report_runtime_plans.py)
+
 ### Compression of real historical content
 
 Three equivalent system-versioned storage models compare uncompressed

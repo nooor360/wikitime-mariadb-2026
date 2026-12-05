@@ -79,7 +79,50 @@ def stats(samples):
             'samples_ms': samples}
 
 
-def trial(conn, groups, order, repeats):
+def table_nodes(obj, table):
+    """Find the real table access nodes, even under a filesort."""
+    found = []
+    if isinstance(obj, dict):
+        if obj.get('table_name') == table and 'access_type' in obj:
+            found.append(obj)
+        for value in obj.values():
+            found.extend(table_nodes(value, table))
+    elif isinstance(obj, list):
+        for value in obj:
+            found.extend(table_nodes(value, table))
+    return found
+
+
+def runtime_access(plan, table):
+    nodes = table_nodes(plan, table)
+    require(len(nodes) == 1, 'Expected one table access in runtime plan')
+    node = nodes[0]
+    loops, rows = node.get('r_loops'), node.get('r_rows')
+    require(isinstance(loops, (int, float)) and loops > 0,
+            'Missing actual loop count')
+    require(isinstance(rows, (int, float)) and rows >= 0,
+            'Missing actual rows read')
+    index_rows = node.get('r_index_rows')
+    require(index_rows is None or
+            (isinstance(index_rows, (int, float)) and index_rows >= 0),
+            'Invalid actual index tuple count')
+    return {
+        'estimated_rows_per_loop': node.get('rows'),
+        'actual_loops': loops,
+        'actual_rows_per_loop': rows,
+        'actual_rows_read': rows * loops,
+        'actual_index_rows_per_loop': index_rows,
+        'actual_index_rows_enumerated': (None if index_rows is None
+                                         else index_rows * loops),
+        'actual_filtered_pct': node.get('r_filtered'),
+        'access_type': node['access_type'],
+        'key': node.get('key'),
+        'partitions': node.get('partitions'),
+        'engine_stats': node.get('r_engine_stats'),
+    }
+
+
+def trial(conn, groups, order, repeats, runtime_plans=False):
     created = []
     metrics = {}
     token = uuid4().hex[:16]
@@ -100,6 +143,21 @@ def trial(conn, groups, order, repeats):
                 samples.append((time.perf_counter_ns()-t)/1e6)
                 require(actual == expected, 'Timed query result mismatch')
             return stats(samples)
+
+        def capture_runtime(sql, params, table, metadata, expected):
+            # SELECT only. Runtime instrumentation is separate from timed reads.
+            require(sql.startswith('SELECT '), 'Only SELECT may be analyzed')
+            require(q(sql, params) == expected, 'Runtime query result mismatch')
+            rows = q('ANALYZE FORMAT=JSON ' + sql, params)
+            require(len(rows) == 1 and len(rows[0]) == 1, 'Invalid ANALYZE result')
+            plan = json.loads(rows[0][0])
+            access = runtime_access(plan, table)
+            partitions = q('EXPLAIN PARTITIONS ' + sql, params)
+            keys = [c[0] for c in cur.description]
+            return {**metadata, 'sql': sql, 'parameters': params,
+                    'verified_result_rows': len(expected), 'access': access,
+                    'analyze_json': plan,
+                    'explain_partitions': [dict(zip(keys, row)) for row in partitions]}
 
         try:
             probe = 'wt_year_' + token + '_sentinel'
@@ -191,6 +249,7 @@ def trial(conn, groups, order, repeats):
                 current_plan = [dict(zip(plan_columns, r)) for r in explain]
                 historical_samples = []
                 historical_plans = []
+                runtime_queries = []
                 for g in groups:
                     # Equivalent logical lookups: replay uses measured import-time mapping.
                     for i in sorted({0, len(g)//4, len(g)//2, 3*len(g)//4, len(g)-1}):
@@ -205,6 +264,11 @@ def trial(conn, groups, order, repeats):
                         keys = [c[0] for c in cur.description]
                         historical_plans.append({'revision_id': r[1], 'as_of': when,
                                                  'plan': [dict(zip(keys, row)) for row in plan]})
+                        if runtime_plans:
+                            runtime_queries.append((sql, params, {
+                                'query': 'as_of_lookup', 'article_id': r[0],
+                                'revision_id': r[1], 'source_time': r[3],
+                                'as_of': when}, ((r[1],),)))
                         if model == 'replay_yearly':
                             require(not q(sql, (r[3], r[0])), 'Replay unexpectedly covers source time')
                 metrics[model] = {'ddl': ddl, 'import_ms': elapsed, 'current': len(groups),
@@ -215,6 +279,18 @@ def trial(conn, groups, order, repeats):
                                   'historical_lookup': stats(historical_samples),
                                   'historical_explains': historical_plans,
                                   'allocation_estimate_bytes': sum(int(r[2])+int(r[3]) for r in part_meta)}
+                if runtime_plans:
+                    captured = [capture_runtime(current_sql, (), table,
+                                                {'query': 'current_scan'}, tuple(latest))]
+                    for sql, params, metadata, expected in runtime_queries:
+                        captured.append(capture_runtime(sql, params, table, metadata, expected))
+                    metrics[model]['runtime_plans'] = captured
+                    actual = captured[0]['access']['actual_rows_read']
+                    history_rows = [r['access']['actual_rows_read'] for r in captured[1:]]
+                    print(f'{model}: {len(captured)} actual plans; '
+                          f'current rows read {actual:g}; '
+                          f'AS OF rows read {min(history_rows):g}–{max(history_rows):g}',
+                          flush=True)
                 conn.commit()
                 print(f'{model}: {total:,} total / {len(groups)} current; '
                       f'{len(partition_info)} partitions; {len(end_years)} history-end years; '
@@ -238,6 +314,8 @@ def main():
     p.add_argument('--trials', type=int, choices=range(1, 6), default=3)
     p.add_argument('--repeats', type=int, choices=range(1, 51), default=10)
     p.add_argument('--validate-only', action='store_true')
+    p.add_argument('--runtime-plans', action='store_true',
+                   help='Capture actual ANALYZE JSON and partition plans after timing')
     args = p.parse_args()
     require(args.limit_per_article >= 0, 'Invalid limit')
     groups, metadata = dataset(args.input, args.limit_per_article)
@@ -269,7 +347,7 @@ def main():
             rng.shuffle(order)
             print(f'Trial {i+1}: {", ".join(order)}', flush=True)
             runs.append({'trial': i+1, 'order': order,
-                         'models': trial(conn, groups, order, args.repeats)})
+                         'models': trial(conn, groups, order, args.repeats, args.runtime_plans)})
     finally:
         conn.close()
     result = {'utc': datetime.now(timezone.utc), 'database': DATABASE, 'port': port,
@@ -280,6 +358,21 @@ def main():
                         'Replay commits per revision; direct insertion commits per article.',
                         'Replay historical lookups use measured import-time mapping; direct uses original dates.',
                         'Storage is engine metadata estimate, not exact disk size.']}
+    if args.runtime_plans:
+        result['runtime_plan_protocol'] = {
+            'instrumented_select_only': True,
+            'rows_read': 'r_rows * r_loops (after index checks)',
+            'index_tuples': 'r_index_rows * r_loops when provided; null otherwise',
+            'timing_scope': 'Plans collected after timed reads in each build; '
+                            'not a controlled timing replication of the earlier experiment.',
+            'partition_scope': 'EXPLAIN PARTITIONS shows optimizer selection; '
+                               'not a physical I/O counter.',
+        }
+        expected = sum(len({0, len(g)//4, len(g)//2, 3*len(g)//4, len(g)-1})
+                       for g in groups) + 1
+        require(all(len(m['runtime_plans']) == expected for run in runs
+                    for m in run['models'].values()), 'Incomplete runtime evidence')
+        print(f'PASS: {expected * len(runs) * len(MODELS)} runtime plans captured.', flush=True)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open('x', encoding='utf-8') as f:
         json.dump(result, f, indent=2, default=str)

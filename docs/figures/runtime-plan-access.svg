@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="670" viewBox="0 0 1060 670">
+<rect width="1060" height="670" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#233448">
+<text x="24" y="35" font-size="25" font-weight="700">Actual execution work: yearly system-time partitions</text>
+<text x="24" y="58" font-size="15" font-weight="400">19,507 metadata records | three builds per model | 30 historical lookups per build</text>
+<text x="24" y="90" font-size="18" font-weight="700">Current scan: rows read</text>
+<text x="24" y="119" font-size="15" font-weight="400">Replay yearly</text>
+<rect x="250" y="102" width="0.175" height="20" rx="1" fill="#AD520D"/>
+<text x="845" y="118" font-size="15" font-weight="400">6</text>
+<text x="24" y="148" font-size="15" font-weight="400">Direct yearly</text>
+<rect x="250" y="131" width="0.175" height="20" rx="1" fill="#087F86"/>
+<text x="845" y="147" font-size="15" font-weight="400">6</text>
+<text x="24" y="177" font-size="15" font-weight="400">Direct unpartitioned</text>
+<rect x="250" y="160" width="570.000" height="20" rx="1" fill="#637188"/>
+<text x="845" y="176" font-size="15" font-weight="400">19,507</text>
+<path d="M250 189H820" stroke="#cbd5e1"/>
+<text x="250" y="204" font-size="11" font-weight="400">0</text>
+<text x="785" y="204" font-size="11" font-weight="400">19,507</text>
+<text x="24" y="223" font-size="18" font-weight="700">Current scan: buffer-pool pages accessed</text>
+<text x="24" y="252" font-size="15" font-weight="400">Replay yearly</text>
+<rect x="250" y="235" width="5.938" height="20" rx="1" fill="#AD520D"/>
+<text x="845" y="251" font-size="15" font-weight="400">1</text>
+<text x="24" y="281" font-size="15" font-weight="400">Direct yearly</text>
+<rect x="250" y="264" width="5.938" height="20" rx="1" fill="#087F86"/>
+<text x="845" y="280" font-size="15" font-weight="400">1</text>
+<text x="24" y="310" font-size="15" font-weight="400">Direct unpartitioned</text>
+<rect x="250" y="293" width="570.000" height="20" rx="1" fill="#637188"/>
+<text x="845" y="309" font-size="15" font-weight="400">96</text>
+<path d="M250 322H820" stroke="#cbd5e1"/>
+<text x="250" y="337" font-size="11" font-weight="400">0</text>
+<text x="785" y="337" font-size="11" font-weight="400">96</text>
+<text x="24" y="356" font-size="18" font-weight="700">Historical lookup: median rows read</text>
+<text x="24" y="385" font-size="15" font-weight="400">Replay yearly</text>
+<rect x="250" y="368" width="570.000" height="20" rx="1" fill="#AD520D"/>
+<text x="845" y="384" font-size="15" font-weight="400">1,032.5</text>
+<text x="24" y="414" font-size="15" font-weight="400">Direct yearly</text>
+<rect x="250" y="397" width="570.000" height="20" rx="1" fill="#087F86"/>
+<text x="845" y="413" font-size="15" font-weight="400">1,032.5</text>
+<text x="24" y="443" font-size="15" font-weight="400">Direct unpartitioned</text>
+<rect x="250" y="426" width="570.000" height="20" rx="1" fill="#637188"/>
+<text x="845" y="442" font-size="15" font-weight="400">1,032.5</text>
+<path d="M250 455H820" stroke="#cbd5e1"/>
+<text x="250" y="470" font-size="11" font-weight="400">0</text>
+<text x="785" y="470" font-size="11" font-weight="400">1,032.5</text>
+<text x="24" y="489" font-size="18" font-weight="700">Historical lookup: median buffer-pool pages accessed</text>
+<text x="24" y="518" font-size="15" font-weight="400">Replay yearly</text>
+<rect x="250" y="501" width="140.696" height="20" rx="1" fill="#AD520D"/>
+<text x="845" y="517" font-size="15" font-weight="400">19.5</text>
+<text x="24" y="547" font-size="15" font-weight="400">Direct yearly</text>
+<rect x="250" y="530" width="570.000" height="20" rx="1" fill="#087F86"/>
+<text x="845" y="546" font-size="15" font-weight="400">79</text>
+<text x="24" y="576" font-size="15" font-weight="400">Direct unpartitioned</text>
+<rect x="250" y="559" width="111.835" height="20" rx="1" fill="#637188"/>
+<text x="845" y="575" font-size="15" font-weight="400">15.5</text>
+<path d="M250 588H820" stroke="#cbd5e1"/>
+<text x="250" y="603" font-size="11" font-weight="400">0</text>
+<text x="785" y="603" font-size="11" font-weight="400">79</text>
+<text x="24" y="644" font-size="13" font-weight="400">Independent linear scales; historical medians pool 90 recorded plans per model.</text>
+<text x="24" y="661" font-size="13" font-weight="400">Rows = r_rows × r_loops; page accesses are not physical disk reads.</text>
+</g>
+</svg>
