@@ -8,7 +8,7 @@ A project for area 3, "System-versioned tables: history for free" for the [Maria
 
 WikiTime lets a user choose a Wikipedia article and UTC date to view a saved historical revision. It then goes further: a controlled correction shows how the *same* Wikipedia-valid revision can have two different answers depending on **when MariaDB knew about the data**.
 
-The project demonstrates `WITH SYSTEM VERSIONING`, `FOR SYSTEM_TIME ALL`, `FOR SYSTEM_TIME AS OF`, `PERIOD FOR`, `UPDATE FOR PORTION OF`, and `PARTITION BY SYSTEM_TIME`. It includes pinned source data, twelve SQL files, a five-page Streamlit workspace, fourteen database/snapshot tests, five application-level tests, and reports based on actual observed results.
+The project demonstrates `WITH SYSTEM VERSIONING`, `FOR SYSTEM_TIME ALL`, `FOR SYSTEM_TIME AS OF`, `FOR SYSTEM_TIME FROM ... TO`, `FOR SYSTEM_TIME BETWEEN ... AND`, `PERIOD FOR`, `UPDATE FOR PORTION OF`, and `PARTITION BY SYSTEM_TIME`. It includes pinned source data, thirteen SQL files, a five-page Streamlit workspace, fourteen database/snapshot tests, five application-level tests, and reports based on actual observed results.
 
 ## 1. Research questions and the two clocks
 
@@ -423,6 +423,7 @@ For another experiment, follow the script-specific prerequisites in the table an
 | [`10_native_portion_lab.sql`](sql/10_native_portion_lab.sql) | Native application-time interval splitting | Creates/seeds a separate synthetic lab; bootstrap runs it if missing |
 | [`11_native_portion_queries.sql`](sql/11_native_portion_queries.sql) | Native interval and system-time inspection | Read-only after bootstrap |
 | [`12_transaction_lifecycle.sql`](sql/12_transaction_lifecycle.sql) | Rollback, deletion and recovery | Isolated research schema; [specific prerequisites and commands](results/transaction_lifecycle_2026-12-05.md) |
+| [`13_system_time_ranges.sql`](sql/13_system_time_ranges.sql) | Inclusive and exclusive system-time range boundaries | Read-only after bootstrap |
 
 Script `01` is a one-time introductory demo: it creates `article_demo` and does not overwrite an existing table. Use a disposable installation to repeat it.
 
@@ -543,6 +544,16 @@ single-machine results, not universal performance guarantees.
 - [Full scaling report](results/partition_crossover_2026-12-05.md)
 - [Benchmark implementation](scripts/benchmark_temporal.py)
 - [Reproducible report generator](scripts/report_partition_crossover.py)
+
+### Native system-time range boundaries
+
+The [range-query experiment](results/system_time_ranges_2026-12-05.md)
+uses the existing synthetic native interval lab. On MariaDB 11.8.10,
+`FOR SYSTEM_TIME FROM ... TO` returned one version before the correction,
+whereas `BETWEEN ... AND` included the correction boundary and returned
+four. Filtering both windows by April 1, 2020 application time returned
+one and two versions respectively. These are range queries over recorded
+versions, not single-point snapshots.
 
 ### Transaction lifecycle, retention and backup restoration
 
@@ -681,7 +692,7 @@ WikiTime/
 ├── data/                       # Two pinned datasets and attribution
 ├── docs/                       # Lab guides, figures and screenshots
 ├── scripts/                    # Setup, retrieval, benchmarks and reporting
-├── sql/                        # Twelve numbered SQL experiments and examples
+├── sql/                        # Thirteen numbered SQL experiments and examples
 ├── tests/                      # Snapshot, MariaDB and Streamlit checks
 └── results/                    # Reports, raw samples and retention transcript
 ```
