@@ -101,7 +101,7 @@ WHERE lab_id = 1;
 
 -- STEP E: Save a timestamp BEFORE the correction.
 --
--- Keep this timestamp: we will use it in the next experiment
--- to query what MariaDB believed at this exact point in time.
+-- This checkpoint is illustrative; script 05 derives its own
+-- checkpoint from the stored historical row.
 
 SELECT NOW(6) AS checkpoint_before_correction;

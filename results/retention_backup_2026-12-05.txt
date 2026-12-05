@@ -1,0 +1,50 @@
+MariaDB root password:
+Server / UTC / secure_timestamp / session AS OF:
+11.8.10-MariaDB-ubu2404	2026-12-05 16:13:49.606673	NO	DEFAULT
+mariadb-dump from 11.8.10-MariaDB, client 10.20 for debian-linux-gnu (aarch64)
+PASS: session system_versioning_asof = DEFAULT
+PASS: pinned source counts before = 6	72
+PASS: source current/all versions = 1	3
+Source versions (id, label, ROW_START, ROW_END):
+1	Original	2026-12-05 16:13:49.705795	2026-12-05 16:13:49.808748
+1	Intermediate	2026-12-05 16:13:49.808748	2026-12-05 16:13:49.914790
+1	Current	2026-12-05 16:13:49.914790	2106-02-07 06:28:15.999999
+PASS: cutoff strictly between historical ends = 1
+PASS: source AS OF original = Original
+PASS: source AS OF intermediate = Intermediate
+PASS: source AS OF current = Current
+Dump byte counts (default / history):
+1987 current.sql
+2474 history.sql
+4461 total
+Dump SHA-256 (default / history):
+07979bee5abe90e8243995399001f9ed4949b2f2eca4b5e1c8154c6395a2420e  current.sql
+890c8eb94e0acfccf8b7d6308c86a25692cdbf2f34872e8e6102ba33640e9831  history.sql
+PASS: default restore current/all versions = 1	1
+PASS: default restore current label = Current
+PASS: default restore old AS OF = NONE
+Default restored versions:
+1	Current	2026-12-05 16:13:50.146762	2106-02-07 06:28:15.999999
+Retention cutoff (UTC): 2026-12-05 16:13:49.808749
+PASS: after selective purge current/all versions = 1	2
+PASS: purged old AS OF = NONE
+PASS: retained middle AS OF = Intermediate
+PASS: retained current AS OF = Current
+After selective purge:
+1	Intermediate	2026-12-05 16:13:49.808748	2026-12-05 16:13:49.914790
+1	Current	2026-12-05 16:13:49.914790	2106-02-07 06:28:15.999999
+PASS: after full history purge current/all versions = 1	1
+PASS: purged middle AS OF = NONE
+PASS: current after full history purge = Current
+PASS: history restore current/all versions = 1	3
+History-aware restored versions:
+1	Original	2026-12-05 16:13:49.705795	2026-12-05 16:13:49.808748
+1	Intermediate	2026-12-05 16:13:49.808748	2026-12-05 16:13:49.914790
+1	Current	2026-12-05 16:13:49.914790	2106-02-07 06:28:15.999999
+PASS: All three row versions and exact system timestamps match the original.
+PASS: history restore original AS OF = Original
+PASS: history restore intermediate AS OF = Intermediate
+PASS: history restore current AS OF = Current
+PASS: pinned source counts after = 6	72
+PASS: Retention and historical logical backup/restore assertions.
+PASS: All three synthetic research schemas and temporary dumps removed.

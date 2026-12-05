@@ -8,7 +8,7 @@ A project for area 3, "System-versioned tables: history for free" for the [Maria
 
 WikiTime lets a user choose a Wikipedia article and UTC date to view a saved historical revision. It then goes further: a controlled correction shows how the *same* Wikipedia-valid revision can have two different answers depending on **when MariaDB knew about the data**.
 
-The project demonstrates `WITH SYSTEM VERSIONING`, `FOR SYSTEM_TIME ALL`, `FOR SYSTEM_TIME AS OF`, `PERIOD FOR`, `UPDATE FOR PORTION OF`, and `PARTITION BY SYSTEM_TIME`. It includes pinned source data, eleven SQL files, a five-page Streamlit workspace, fourteen database/snapshot tests, five application-level tests, and reports based on actual observed results.
+The project demonstrates `WITH SYSTEM VERSIONING`, `FOR SYSTEM_TIME ALL`, `FOR SYSTEM_TIME AS OF`, `PERIOD FOR`, `UPDATE FOR PORTION OF`, and `PARTITION BY SYSTEM_TIME`. It includes pinned source data, twelve SQL files, a five-page Streamlit workspace, fourteen database/snapshot tests, five application-level tests, and reports based on actual observed results.
 
 ## 1. Research questions and the two clocks
 
@@ -18,7 +18,7 @@ The project demonstrates `WITH SYSTEM VERSIONING`, `FOR SYSTEM_TIME ALL`, `FOR S
 | What editor did our database believe before a correction? | **MariaDB system time** | `FOR SYSTEM_TIME AS OF TIMESTAMP ...` |
 | What previous values did MariaDB keep after an update? | **Full system history** | `FOR SYSTEM_TIME ALL` and `ROW_START` / `ROW_END` |
 | Can historical rows be separated from current ones? | **System-time partitioning** | `PARTITION BY SYSTEM_TIME` and `EXPLAIN PARTITIONS` |
-| What storage cost accompanies retained history? | **Physical allocation** | Controlled versioned-versus-ordinary InnoDB experiment |
+| What storage cost accompanies retained history? | **Storage allocation** | Controlled versioned-versus-ordinary InnoDB experiment |
 
 **Critical timestamp distinction:** importing a Wikipedia edit from November into MariaDB in December does **not** make MariaDB's generated `ROW_START` a November timestamp. The original source edit time belongs in the **application-time period**. MariaDB system time represents when the *local database* recorded and later changed its knowledge. [Experiment 09 proves this trap](results/temporal_limitations_2026-12-01.md).
 
@@ -83,7 +83,7 @@ and direct unpartitioned insertion. All builds retained six current and
 19,501 historical records.
 
 Direct backdating populated 26 history-end years; replay populated one.
-For the direct model, yearly partitioning yielded a 8.82x current-read
+For the direct model, yearly partitioning yielded an 8.82x current-read
 speedup, but increased allocated storage estimates by 67.0% and
 historical lookup median latency by 18.3%. Import timings also
 reflect different commit batching. These are single-machine measurements,
@@ -154,15 +154,17 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-For Windows PowerShell, use `.venv\Scripts\Activate.ps1` instead of `source`. Dependencies are pinned in [`requirements.txt`](requirements.txt).
+For Windows PowerShell, use `py -3.12 -m venv .venv` (or `py -3.13`) and `.venv\Scripts\Activate.ps1` instead of the corresponding POSIX commands. Dependencies are pinned in [`requirements.txt`](requirements.txt).
 
 ### B. Set private passwords
 
 ```bash
-cp .env.example .env
+[ -f .env ] || cp .env.example .env
 ```
 
-Open the **new** `.env` file in a text editor. Replace both example password values with **two private passwords you choose**. For the standard setup, keep the port `3307`:
+On PowerShell, use `if (-not (Test-Path .env)) { Copy-Item .env.example .env }` instead of the POSIX copy command.
+
+For a new installation, open `.env` in a text editor and replace the example values with **two private passwords you choose**. On an existing installation, keep the current credentials. For the standard setup, keep the port `3307`:
 
 ```dotenv
 MARIADB_ROOT_PASSWORD=choose_a_private_root_password
@@ -194,7 +196,7 @@ Portion lab: three current intervals, four versions. PASS
 Bootstrap PASS: WikiTime is ready for automated verification.
 ```
 
-The bootstrap creates missing schema, loads the committed Wikipedia JSON snapshot, performs the separate simulated correction and verifies its system history. It **does not delete tables or existing history** and refuses to overwrite a revision if its saved contents differ. Run it a second time to check repeatability: expected `New revisions: 0`, `Already present: 72`, and the same two correction versions.
+The bootstrap creates missing schema, loads the committed Wikipedia JSON snapshot, prepares both synthetic correction labs and verifies their stored versions. It **does not delete tables or existing history** and refuses to overwrite a revision if its saved contents differ. Run it a second time to check repeatability: expected `New revisions: 0`, `Already present: 72`, and the same two typo-correction versions and four interval-lab versions.
 
 ### D. Run automated tests
 
@@ -255,7 +257,7 @@ Return to **Article**, select MariaDB and choose **2026-11-16 at 00:00 UTC**. Th
 
 ### More interface evidence
 
-The following screenshots were captured on December 3, 2026 on the developer's running application. Database system timestamps will differ when reproduced on a new database.
+Screenshots 01–07 were captured on December 3, 2026; screenshots 08–09 were captured on December 4. Database system timestamps will differ when reproduced on a new database.
 
 | Screenshot | What it demonstrates |
 | --- | --- |
@@ -266,6 +268,8 @@ The following screenshots were captured on December 3, 2026 on the developer's r
 | [Correction lab](docs/screenshots/05-correction-lab.png) | Same Wikipedia validity instant, two database system-time viewpoints. |
 | [No matching revision](docs/screenshots/06-no-matching-revision.png) | MariaDB lookup before the snapshot starts; navigation remains available. |
 | [Correction lab no match](docs/screenshots/07-correction-lab-no-match.png) | Lab validity miss: neither viewpoint matches, while stored system versions remain visible. |
+| [Native interval history](docs/screenshots/08-native-portion-history.png) | Three current intervals, four stored versions and before/after system viewpoints. |
+| [Exclusive validity end](docs/screenshots/09-native-portion-exclusive-end.png) | Both system viewpoints return no interval at the exclusive end. |
 
 ## 4. Architecture, schema and provenance
 
@@ -274,10 +278,13 @@ flowchart TD
     A["Pinned MediaWiki JSON: 6 articles, 72 revisions"] --> B["Python importer and bootstrap"]
     B --> C["wiki_articles and wiki_revisions"]
     B --> D["wiki_correction_lab: simulated typo"]
+    B --> P["wiki_portion_lab: native interval split"]
     C --> E["Streamlit: historical article and SQL"]
     D --> E
     C --> F["Tests and temporal experiments"]
     D --> F
+    P --> E
+    P --> F
 ```
 
 [`sql/02_bitemporal_schema.sql`](sql/02_bitemporal_schema.sql) defines:
@@ -316,6 +323,8 @@ Data originates from the [English Wikipedia MediaWiki Action API](https://en.wik
 **Why pin data?** Normal setup loads the committed snapshot rather than asking a changing online API for history. The optional [`scripts/fetch_wikipedia.py`](scripts/fetch_wikipedia.py) can regenerate a sample for research, but it can **overwrite** that JSON snapshot and may return different results if Wikipedia edits have since been hidden or removed. Do not run it during a standard reproduction. Twelve selected revisions per article are **not** a complete archive.
 
 ## 5. Copyable SQL: the two clocks
+
+Run these queries in a MariaDB session connected to the bootstrapped database, using `USE wikitime;` and `SET SESSION time_zone = '+00:00';` first.
 
 ### A. Which revision was valid on Wikipedia at noon on November 20?
 
@@ -398,7 +407,7 @@ SOURCE /tmp/09_temporal_limitations_readonly.sql;
 exit;
 ```
 
-For another experiment, substitute its filename in both the `docker compose cp` command and the `SOURCE` command. The bootstrap has already run the correction scripts (`04`, `05`) as needed; the regular interactive demo does not require repeating them.
+For another experiment, follow the script-specific prerequisites in the table and linked reports. Scripts that write data require the relevant privileges; use `--abort-source-on-error` for the lifecycle script. Bootstrap already prepares the two correction labs, so the interactive demo does not require repeating their setup scripts.
 
 | Script | Purpose | Database effect |
 | --- | --- | --- |
@@ -411,6 +420,11 @@ For another experiment, substitute its filename in both the `docker compose cp` 
 | [`07_storage_measurements.sql`](sql/07_storage_measurements.sql) | Physical metadata and exact logical counts | Read-only |
 | [`08_system_time_partition_lab.sql`](sql/08_system_time_partition_lab.sql) | Partitioned current/history demonstration | Adds and updates separate lab rows |
 | [`09_temporal_limitations_readonly.sql`](sql/09_temporal_limitations_readonly.sql) | Timestamp trap, boundaries, corrections | Read-only |
+| [`10_native_portion_lab.sql`](sql/10_native_portion_lab.sql) | Native application-time interval splitting | Creates/seeds a separate synthetic lab; bootstrap runs it if missing |
+| [`11_native_portion_queries.sql`](sql/11_native_portion_queries.sql) | Native interval and system-time inspection | Read-only after bootstrap |
+| [`12_transaction_lifecycle.sql`](sql/12_transaction_lifecycle.sql) | Rollback, deletion and recovery | Isolated research schema; [specific prerequisites and commands](results/transaction_lifecycle_2026-12-05.md) |
+
+Script `01` is a one-time introductory demo: it creates `article_demo` and does not overwrite an existing table. Use a disposable installation to repeat it.
 
 Scripts `06` and `08` generate a **new UUID each run** rather than removing prior experiments. Repeated runs therefore accumulate rows and may alter disk allocation/partition counts. For a strict new-run storage comparison, start with a truly fresh database and record the initial state.
 
@@ -530,9 +544,15 @@ single-machine results, not universal performance guarantees.
 - [Benchmark implementation](scripts/benchmark_temporal.py)
 - [Reproducible report generator](scripts/report_partition_crossover.py)
 
+### Transaction lifecycle, retention and backup restoration
+
+The [transaction lifecycle experiment](results/transaction_lifecycle_2026-12-05.md) verifies that a rolled-back update leaves no recorded version, committed deletion preserves prior history, and reinsertion restores a value without erasing the deletion gap. All seven system-time viewpoint checks passed.
+
+The [retention and backup experiment](results/retention_backup_2026-12-05.md) compares ordinary and history-aware logical backups of three synthetic versions. The ordinary restore retained one current version with a new system start; the history-aware restore retained all three exact versions and timestamps. Selective and full history deletion left two and one versions respectively. These experiments never target the application history.
+
 ## 7. Automated test coverage
 
-### Independent Linux verification
+### First independent Linux verification (historical baseline)
 
 On December 3, 2026, GitHub Actions successfully
 verified commit `acf7452` in a clean Ubuntu
@@ -568,12 +588,14 @@ https://github.com/nooor360/wikitime-mariadb-2026/actions/runs/47171833647
 
 
 
+### Current test suite
+
 The suite contains **19 automated checks**: 14 database/snapshot tests and five application-level tests, including three checks for the native interval lab.
 
 - [`tests/test_snapshot.py`](tests/test_snapshot.py): exactly six articles and 72 unique, complete, ordered revisions, with positive-duration validity periods.
-- [`tests/test_mariadb_integration.py`](tests/test_mariadb_integration.py): MariaDB versioning and schema exist; database rows match the pinned JSON; validity intervals are contiguous/nonoverlapping; start/end boundaries; two correction viewpoints; source metadata preserved; no lab match outside the revision interval.
+- [`tests/test_mariadb_integration.py`](tests/test_mariadb_integration.py): MariaDB versioning and schema exist; database rows match the pinned JSON; validity intervals are contiguous/nonoverlapping; start/end boundaries; two correction viewpoints; source metadata preserved; no lab match outside the revision interval; native interval splitting, four system versions and validity boundaries.
 
-- [`tests/test_workspace.py`](tests/test_workspace.py): historical revision changes, shared selection across workspace pages, independent navigation when a lookup has no match, and correction-lab boundaries plus SQL viewpoint switching. These are Streamlit `AppTest` checks against the real database, not browser pixel or responsive-layout tests.
+- [`tests/test_workspace.py`](tests/test_workspace.py): historical revision changes, shared selection across workspace pages, independent navigation when a lookup has no match, correction-lab boundaries plus SQL viewpoint switching, and native interval history/date selection. These are Streamlit `AppTest` checks against the real database, not browser pixel or responsive-layout tests.
 
 The [GitHub Actions workflow](.github/workflows/verify.yml) runs the same one-command setup in check mode on a clean Ubuntu runner, bootstraps twice and executes the suite. The first independent CI run succeeded on December 3, 2026. See the [successful verification run](https://github.com/nooor360/wikitime-mariadb-2026/actions/runs/47171833647) for the complete execution logs.
 
@@ -600,6 +622,8 @@ used to invoke quickstart. Historical benchmark reports retain
 their original measured environment information.
 
 
+### Earlier local verification
+
 The original 12 tests passed on the development database and a newly initialized Docker volume on December 1, 2026. After the final workspace redesign, the same suite was rerun on December 3 against ports 3307 and 3308; both runs passed all 12 tests (0.107 s and 0.097 s respectively). These durations are functional test timings, not performance benchmarks. This demonstrates functional correctness in those environments, **not** production-scale throughput or universal portability.
 
 On December 3, 2026, the expanded suite of 16 tests,
@@ -624,10 +648,10 @@ Without system versioning, a developer would typically use **application-written
 1. **Import-time trap:** old Wikipedia edits imported today do not receive old MariaDB system timestamps. WikiTime correctly stores their edit dates in the application-time period.
 2. **Limited historical coverage:** six selected articles, twelve sampled revisions each, fixed cutoff. Outside the sampled interval, a missing match does **not** prove Wikipedia lacked content.
 3. **Storage overhead:** automatic history increases retained versions and tablespace allocation. The one-run 8 MiB result is workload-specific.
-4. **Retention/partitioning:** current/history partitions can aid access and administration; they do not automatically cap storage. Purging history destroys evidence and is **not** performed by this project.
+4. **Retention/partitioning:** current/history partitions can aid access and administration; they do not automatically cap storage. Purging history destroys evidence. Normal setup and the application never purge history; the isolated retention experiment deliberately purges synthetic research rows and tests restoration.
 5. **Current-version sentinel:** MariaDB's far-future `ROW_END` marks an open-ended *system* version, not a future Wikipedia action.
 6. **Versioning modes:** these labs use ordinary timestamp-based system versioning; transaction-precise versioning and its incompatibility with `PARTITION BY SYSTEM_TIME` are not implemented here.
-7. **Scope of validation:** independent fresh-environment verification succeeded on GitHub Actions (Ubuntu Linux). A controlled single-machine query-latency benchmark was completed on December 3, 2026. No formal security audit or production concurrency test has been completed.
+7. **Scope of validation:** independent fresh-environment verification succeeded on GitHub Actions (Ubuntu Linux). The performance experiments use one local machine; the CI matrix verifies setup and the application test suite, not independent performance replication. No formal security audit or production concurrency test has been completed.
 8. **Live Wikipedia may change:** future API fetches can differ if edits are suppressed or removed. The committed snapshot is the reproducible baseline; content requires contributor attribution.
 
 For detailed evidence and caveats, read the [temporal limitations](results/temporal_limitations_2026-12-01.md), [storage growth](results/history_growth_2026-12-01.md), and [partitioning](results/system_time_partitioning_2026-12-01.md) reports.
@@ -650,42 +674,19 @@ For detailed evidence and caveats, read the [temporal limitations](results/tempo
 
 ```text
 WikiTime/
-├── README.md
-├── CONTRIBUTING.md              # Development and evidence guidelines
-├── compose.yaml                 # MariaDB 11.8.10, local port, healthcheck
-├── .env.example                 # Public credential placeholders
-├── requirements.txt             # Pinned Python dependencies
-├── .github/workflows/verify.yml # Clean Linux verification workflow
-├── app.py                       # Five Streamlit workspace pages
-├── .streamlit/
-│   └── config.toml              # Public theme settings
-├── docs/
-│   ├── screenshots/             # Interface evidence
-│   ├── figures/                 # Reproducible benchmark charts
-│   └── temporal_benchmark_protocol.md
-├── data/
-│   ├── README.md                # Source attribution and license
-│   └── wiki_snapshot.json       # Pinned real Wikipedia revisions
-├── scripts/
-│   ├── fetch_wikipedia.py       # Optional live snapshot retrieval
-│   ├── load_wikipedia.py        # Snapshot importer
-│   ├── bootstrap_wikitime.py    # Safe repeatable setup and lab
-│   ├── quickstart.py            # One-command setup and checks
-│   ├── benchmark_temporal.py     # Repeated temporal performance trials
-│   └── plot_temporal_benchmark.py # Charts from preserved measurements
-├── sql/                         # Nine numbered SQL files
-├── tests/
-│   ├── test_snapshot.py
-│   ├── test_mariadb_integration.py
-│   └── test_workspace.py
-└── results/
-    ├── history_growth_2026-12-01.md
-    ├── system_time_partitioning_2026-12-01.md
-    ├── fresh_install_2026-12-01.md
-    ├── temporal_limitations_2026-12-01.md
-    ├── temporal_performance_2026-12-03.md
-    └── temporal_benchmark_*.json # Raw recorded measurements
+├── README.md, CONTRIBUTING.md, LICENSE
+├── compose.yaml, .env.example, requirements.txt
+├── .github/workflows/verify.yml  # Python 3.12/3.13 CI matrix
+├── app.py, .streamlit/config.toml
+├── data/                       # Two pinned datasets and attribution
+├── docs/                       # Lab guides, figures and screenshots
+├── scripts/                    # Setup, retrieval, benchmarks and reporting
+├── sql/                        # Twelve numbered SQL experiments and examples
+├── tests/                      # Snapshot, MariaDB and Streamlit checks
+└── results/                    # Reports, raw samples and retention transcript
 ```
+
+The [experiment index](#6-actual-experiments-and-findings) and the benchmark sections above link to the corresponding scripts, evidence and reproduction protocols.
 
 ## 11. Sources and documentation
 
@@ -699,17 +700,16 @@ WikiTime/
 
 ## 12. Future work
 
-These are research directions, not completed features or measured claims.
+These directions extend the completed experiments rather than repeat them.
 
 | Direction | Question and success criterion |
 | --- | --- |
-| Native application-period correction | Use `UPDATE ... FOR PORTION OF` on synthetic data; verify split boundaries, unchanged outer intervals and preserved earlier system-time state. |
-| Historical import models | Compare automatic replay, explicit historical insertion and bitemporal modelling on equivalent source data; measure load time, storage and retrieval and explain the meaning of each clock. |
-| Interval integrity | Test overlapping and missing periods; document detection and validation strategies with reproducible cases. |
-| Scaling and partitioning | Vary history depth at controlled current-row and payload sizes; compare latency, storage estimates and update costs to identify any workload-specific crossover. |
-| Wider source coverage | Add an optional larger attributed snapshot without replacing the small pinned reproducibility fixture. |
-| Storage and recovery | Investigate compression, rollback, deletion, retention and backup restoration in disposable experiments; never purge the demonstration history. |
-| Portability and usability | Verify additional Python versions in CI; expand the SQL tutorial and expose multi-version history clearly in the workspace. |
+| Independent replication | Repeat selected research workloads on a separate machine and report the environment and trial variability. |
+| Workload scaling | Vary current-row count and payload size independently of history depth; include mixed reads/writes and controlled cache conditions. |
+| Concurrent integrity | Test overlapping validity writes under concurrent transactions and evaluate enforcement or locking strategies. |
+| Recovery scope | Evaluate larger backups, recovery time and failure scenarios without modifying the demonstration database. |
+| Wider content coverage | Expand full-text coverage with explicit attribution and storage limits; distinguish metadata from complete revision content. |
+| Usability | Add revision-to-revision comparison and improve tutorial navigation based on user feedback. |
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for reproduction, verification and data-safety guidelines.
 

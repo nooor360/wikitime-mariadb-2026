@@ -1,6 +1,6 @@
 -- =============================================================
 -- WikiTime / Area 3: Partitioning System-Versioned History
--- Target version: MariaDB 11.8.10 (verify on the student's Mac).
+-- Target version: MariaDB 11.8.10.
 -- =============================================================
 -- Question:
 -- Can MariaDB store superseded versions separately from the
@@ -116,10 +116,10 @@ SELECT
         ELSE 'CHECK RESULTS'
     END AS partition_lab_verification;
 
--- Limitations to discuss in the README:
+-- Limitations of this experiment:
 -- 1. Partitioning does not eliminate the cost of retaining history.
 -- 2. InnoDB partition row counts and sizes can be estimates.
 -- 3. PARTITION BY SYSTEM_TIME is not available for MariaDB's
 --    transaction-ID-based (transaction-precise) system versioning.
--- 4. We demonstrate partition selection; we have not benchmarked
---    query execution speed here.
+-- 4. This script demonstrates partition selection, not latency.
+--    See results/partition_crossover_2026-12-05.md for timings.

@@ -144,11 +144,11 @@ For the same valid Wikipedia instant, a historical system-time lookup returned t
 ## Limitations and follow-up
 
 - **Not an independent-machine clone test.** This was a fresh database volume on the *same* developer Mac, using the existing working tree, Python environment, and cached Docker image. Another computer or clean clone would provide stronger portability evidence.
-- **Dependencies and credentials were preconfigured.** The private `.env` values and Python packages were already available; the README must teach a new user how to create `.env`, install dependencies, and start Docker without committing secrets.
+- **Dependencies and credentials were preconfigured.** The private `.env` values and Python packages were already available; This run did not independently verify credential creation or dependency installation; the current README documents those steps.
 - **Pinned historical sample, not all Wikipedia history.** The dataset contains six articles and 72 selected revisions. Queries outside their captured coverage are not claims about Wikipedia's full historical record.
 - **System time begins at local import/correction.** Loading a Wikipedia revision dated in November does not backdate MariaDB's automatically recorded system time to that Wikipedia edit date.
 - **Very short correction intervals.** The fresh bootstrap applied the correction quickly. The system-time difference was microseconds; the interface's summary table rounds timestamps to seconds, while the SQL viewpoints retain microsecond precision.
-- **Warnings, not failures.** Streamlit logged `use_container_width` deprecation notices while the app worked. These should be removed during final UI cleanup.
+- **Warnings, not failures.** Streamlit logged `use_container_width` deprecation notices while the app worked. These were warnings in the December 1 build, not test failures.
 - **No cleanup was performed.** Both Docker volumes and both database instances were deliberately preserved after verification.
 - **No formal cross-platform testing or failure-injection test** was performed in this run. Those remain possible future checks.
 
