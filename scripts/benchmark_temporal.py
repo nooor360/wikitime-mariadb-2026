@@ -151,7 +151,7 @@ def run_trial(connection, args, trial, rng):
             return {'trial': trial, 'tables': names, 'ddl': ddl_used,
                     'exact_counts': exact_counts, 'storage_estimates': storage,
                     'initial_insert_ms': insert_ms,
-                    'committed_update_ms': {k: summary(v) for k,v in write_ms.items()},
+                    'committed_update_ms': {k: summary(v) for k,v in write_ms.items() if v},
                     'initial_system_viewpoints_utc': viewpoints,
                     'query_ms': {'/'.join(k): summary(v) for k,v in samples.items()},
                     'explain_partitions': plans, 'checks': 'PASS'}
@@ -171,7 +171,7 @@ def main():
     parser.add_argument('--repeats', type=int, default=20)
     parser.add_argument('--warmups', type=int, default=3)
     args = parser.parse_args()
-    if not (1 <= args.rows <= 100000 and 1 <= args.rounds <= 30
+    if not (1 <= args.rows <= 100000 and 0 <= args.rounds <= 30
             and 1 <= args.trials <= 10 and 1 <= args.repeats <= 100
             and 0 <= args.warmups <= 20 and args.rows*(args.rounds+1) <= 500000):
         parser.error('Invalid or excessively large benchmark parameters')
@@ -207,9 +207,12 @@ def main():
         print(f'MariaDB {version}; port {port}; source counts {after}')
         for trial in results:
             print(f"\nTrial {trial['trial']} — exact counts: {trial['exact_counts']}")
-            print('Committed update median (ms):')
-            for config, value in trial['committed_update_ms'].items():
-                print(f"  {config:12s} {value['median_ms']:.3f}")
+            if trial['committed_update_ms']:
+                print('Committed update median (ms):')
+                for config, value in trial['committed_update_ms'].items():
+                    print(f"  {config:12s} {value['median_ms']:.3f}")
+            else:
+                print('Committed update timings: not applicable (zero rounds)')
             print('Query median / p95 (ms):')
             for key, value in trial['query_ms'].items():
                 print(f"  {key:32s} {value['median_ms']:.3f} / {value['p95_ms']:.3f}")

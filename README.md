@@ -466,8 +466,12 @@ Three trials per scale produced 3,600 timed reads and
 | 310,000 | 79.697 ms | 5.188 ms | 15.36x |
 
 Partitioning benefited current aggregate scans at every
-tested scale. The exact crossover below 20,000 versions
-remains unmeasured.
+tested scale in the original five-scale experiment. A later
+zero-history baseline also showed a small benefit (1.12x).
+No current-scan latency crossover was observed across the six
+sampled depths; a workload-wide break-even is not established.
+
+- [Supplementary zero-history baseline](results/partition_zero_history_2026-12-05.md)
 
 Historical reads, committed updates and allocated storage
 showed workload-dependent trade-offs. These are synthetic
