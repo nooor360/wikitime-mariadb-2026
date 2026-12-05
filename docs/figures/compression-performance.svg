@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="770" viewBox="0 0 1100 770" role="img" aria-labelledby="title desc">
+<title id="title">Compression trade-offs for real Wikipedia revisions</title>
+<desc id="desc">Four bar panels compare import, median lookup, p95 lookup and allocated storage; dots show the three independent trial summaries.</desc>
+<rect width="1100" height="770" fill="#fff"/>
+<g font-family="Arial,sans-serif" fill="#243447">
+<text x="24" y="36" font-size="28" font-weight="bold" text-anchor="start">Real Wikipedia content compression</text>
+<text x="24" y="61" font-size="15" font-weight="normal" text-anchor="start">72 revisions | three builds per model | bars: medians; dots: individual trial summaries</text>
+<text x="24" y="90" font-size="19" font-weight="bold" text-anchor="start">Import duration (ms)</text>
+<text x="24" y="126" font-size="15" font-weight="normal" text-anchor="start">Uncompressed</text>
+<rect x="250" y="109" width="277.43" height="23" rx="3" fill="#64748b"/>
+<circle cx="505.70" cy="120.5" r="4.5" fill="#203446" stroke="white" stroke-width="1"/>
+<circle cx="528.18" cy="120.5" r="4.5" fill="#203446" stroke="white" stroke-width="1"/>
+<circle cx="527.43" cy="120.5" r="4.5" fill="#203446" stroke="white" stroke-width="1"/>
+<text x="905" y="126" font-size="15" font-weight="normal" text-anchor="start">91.336</text>
+<text x="24" y="157" font-size="15" font-weight="normal" text-anchor="start">Native compression</text>
+<rect x="250" y="140" width="558.82" height="23" rx="3" fill="#0d7f85"/>
+<circle cx="771.33" cy="151.5" r="4.5" fill="#203446" stroke="white" stroke-width="1"/>
+<circle cx="845.89" cy="151.5" r="4.5" fill="#203446" stroke="white" stroke-width="1"/>
+<circle cx="808.82" cy="151.5" r="4.5" fill="#203446" stroke="white" stroke-width="1"/>
+<text x="905" y="157" font-size="15" font-weight="normal" text-anchor="start">183.973</text>
+<text x="24" y="188" font-size="15" font-weight="normal" text-anchor="start">Explicit COMPRESS()</text>
+<rect x="250" y="171" width="590.41" height="23" rx="3" fill="#ad520b"/>
+<circle cx="823.74" cy="182.5" r="4.5" fill="#203446" stroke="white" stroke-width="1"/>
+<circle cx="846.15" cy="182.5" r="4.5" fill="#203446" stroke="white" stroke-width="1"/>
+<circle cx="840.41" cy="182.5" r="4.5" fill="#203446" stroke="white" stroke-width="1"/>
+<text x="905" y="188" font-size="15" font-weight="normal" text-anchor="start">194.373</text>
+<path d="M250 206 H870" stroke="#cbd5e1"/>
+<text x="250" y="222" font-size="12" font-weight="normal" text-anchor="start">0</text>
+<text x="870" y="222" font-size="12" font-weight="normal" text-anchor="end">204.116</text>
+<text x="24" y="248" font-size="19" font-weight="bold" text-anchor="start">Historical lookup median (ms)</text>
+<text x="24" y="284" font-size="15" font-weight="normal" text-anchor="start">Uncompressed</text>
+<rect x="250" y="267" width="438.30" height="23" rx="3" fill="#64748b"/>
+<circle cx="658.17" cy="278.5" r="4.5" fill="#203446" stroke="white" stroke-width="1"/>
+<circle cx="688.30" cy="278.5" r="4.5" fill="#203446" stroke="white" stroke-width="1"/>
+<circle cx="705.10" cy="278.5" r="4.5" fill="#203446" stroke="white" stroke-width="1"/>
+<text x="905" y="284" font-size="15" font-weight="normal" text-anchor="start">0.457</text>
+<text x="24" y="315" font-size="15" font-weight="normal" text-anchor="start">Native compression</text>
+<rect x="250" y="298" width="550.46" height="23" rx="3" fill="#0d7f85"/>
+<circle cx="798.78" cy="309.5" r="4.5" fill="#203446" stroke="white" stroke-width="1"/>
+<circle cx="817.82" cy="309.5" r="4.5" fill="#203446" stroke="white" stroke-width="1"/>
+<circle cx="800.46" cy="309.5" r="4.5" fill="#203446" stroke="white" stroke-width="1"/>
+<text x="905" y="315" font-size="15" font-weight="normal" text-anchor="start">0.574</text>
+<text x="24" y="346" font-size="15" font-weight="normal" text-anchor="start">Explicit COMPRESS()</text>
+<rect x="250" y="329" width="581.67" height="23" rx="3" fill="#ad520b"/>
+<circle cx="846.15" cy="340.5" r="4.5" fill="#203446" stroke="white" stroke-width="1"/>
+<circle cx="823.24" cy="340.5" r="4.5" fill="#203446" stroke="white" stroke-width="1"/>
+<circle cx="831.67" cy="340.5" r="4.5" fill="#203446" stroke="white" stroke-width="1"/>
+<text x="905" y="346" font-size="15" font-weight="normal" text-anchor="start">0.607</text>
+<path d="M250 364 H870" stroke="#cbd5e1"/>
+<text x="250" y="380" font-size="12" font-weight="normal" text-anchor="start">0</text>
+<text x="870" y="380" font-size="12" font-weight="normal" text-anchor="end">0.647</text>
+<text x="24" y="406" font-size="19" font-weight="bold" text-anchor="start">Historical lookup p95 (ms)</text>
+<text x="24" y="442" font-size="15" font-weight="normal" text-anchor="start">Uncompressed</text>
+<rect x="250" y="425" width="450.11" height="23" rx="3" fill="#64748b"/>
+<circle cx="671.18" cy="436.5" r="4.5" fill="#203446" stroke="white" stroke-width="1"/>
+<circle cx="700.11" cy="436.5" r="4.5" fill="#203446" stroke="white" stroke-width="1"/>
+<circle cx="816.35" cy="436.5" r="4.5" fill="#203446" stroke="white" stroke-width="1"/>
+<text x="905" y="442" font-size="15" font-weight="normal" text-anchor="start">1.046</text>
+<text x="24" y="473" font-size="15" font-weight="normal" text-anchor="start">Native compression</text>
+<rect x="250" y="456" width="492.29" height="23" rx="3" fill="#0d7f85"/>
+<circle cx="742.29" cy="467.5" r="4.5" fill="#203446" stroke="white" stroke-width="1"/>
+<circle cx="778.97" cy="467.5" r="4.5" fill="#203446" stroke="white" stroke-width="1"/>
+<circle cx="741.20" cy="467.5" r="4.5" fill="#203446" stroke="white" stroke-width="1"/>
+<text x="905" y="473" font-size="15" font-weight="normal" text-anchor="start">1.144</text>
+<text x="24" y="504" font-size="15" font-weight="normal" text-anchor="start">Explicit COMPRESS()</text>
+<rect x="250" y="487" width="557.72" height="23" rx="3" fill="#ad520b"/>
+<circle cx="846.15" cy="498.5" r="4.5" fill="#203446" stroke="white" stroke-width="1"/>
+<circle cx="807.72" cy="498.5" r="4.5" fill="#203446" stroke="white" stroke-width="1"/>
+<circle cx="804.81" cy="498.5" r="4.5" fill="#203446" stroke="white" stroke-width="1"/>
+<text x="905" y="504" font-size="15" font-weight="normal" text-anchor="start">1.296</text>
+<path d="M250 522 H870" stroke="#cbd5e1"/>
+<text x="250" y="538" font-size="12" font-weight="normal" text-anchor="start">0</text>
+<text x="870" y="538" font-size="12" font-weight="normal" text-anchor="end">1.440</text>
+<text x="24" y="564" font-size="19" font-weight="bold" text-anchor="start">Allocated data/index estimate (KiB)</text>
+<text x="24" y="600" font-size="15" font-weight="normal" text-anchor="start">Uncompressed</text>
+<rect x="250" y="583" width="596.15" height="23" rx="3" fill="#64748b"/>
+<circle cx="846.15" cy="594.5" r="4.5" fill="#203446" stroke="white" stroke-width="1"/>
+<circle cx="846.15" cy="594.5" r="4.5" fill="#203446" stroke="white" stroke-width="1"/>
+<circle cx="846.15" cy="594.5" r="4.5" fill="#203446" stroke="white" stroke-width="1"/>
+<text x="905" y="600" font-size="15" font-weight="normal" text-anchor="start">5,648</text>
+<text x="24" y="631" font-size="15" font-weight="normal" text-anchor="start">Native compression</text>
+<rect x="250" y="614" width="271.90" height="23" rx="3" fill="#0d7f85"/>
+<circle cx="521.90" cy="625.5" r="4.5" fill="#203446" stroke="white" stroke-width="1"/>
+<circle cx="521.90" cy="625.5" r="4.5" fill="#203446" stroke="white" stroke-width="1"/>
+<circle cx="521.90" cy="625.5" r="4.5" fill="#203446" stroke="white" stroke-width="1"/>
+<text x="905" y="631" font-size="15" font-weight="normal" text-anchor="start">2,576</text>
+<text x="24" y="662" font-size="15" font-weight="normal" text-anchor="start">Explicit COMPRESS()</text>
+<rect x="250" y="645" width="271.90" height="23" rx="3" fill="#ad520b"/>
+<circle cx="521.90" cy="656.5" r="4.5" fill="#203446" stroke="white" stroke-width="1"/>
+<circle cx="521.90" cy="656.5" r="4.5" fill="#203446" stroke="white" stroke-width="1"/>
+<circle cx="521.90" cy="656.5" r="4.5" fill="#203446" stroke="white" stroke-width="1"/>
+<text x="905" y="662" font-size="15" font-weight="normal" text-anchor="start">2,576</text>
+<path d="M250 680 H870" stroke="#cbd5e1"/>
+<text x="250" y="696" font-size="12" font-weight="normal" text-anchor="start">0</text>
+<text x="870" y="696" font-size="12" font-weight="normal" text-anchor="end">5,874</text>
+<text x="24" y="752" font-size="14" font-weight="normal" text-anchor="start">Warm reads include full payload transfer; allocation is engine metadata, not physical disk usage.</text>
+</g></svg>

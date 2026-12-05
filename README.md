@@ -98,6 +98,26 @@ not universal performance guarantees.
 - [Raw full evidence](results/yearly_partitions_full.json)
 - [Reproducible benchmark](scripts/benchmark_yearly_partitions.py)
 
+### Compression of real historical content
+
+Three equivalent system-versioned storage models compare uncompressed
+content, native MariaDB column compression and explicit SQL compression.
+Nine builds and 6,480 timed lookups use the 72 pinned full-content revisions.
+All content hashes and historical periods were verified.
+
+Both compression approaches reduced estimated allocation by
+54.39%, with median lookup latency increases of
+25.6% (native) and 32.7% (explicit).
+The application schema remains unchanged. These are single-machine
+warm-read measurements, not universal performance guarantees.
+
+![Real-content compression trade-offs](docs/figures/compression-performance.svg)
+
+- [Full research report](results/compression_2026-12-05.md)
+- [Raw measurements](results/compression_full.json)
+- [Benchmark implementation](scripts/benchmark_compression.py)
+- [Report generator](scripts/report_compression.py)
+
 ## 2. Quick start: reproduce from a fresh clone
 
 Prerequisites: **Git, Docker Desktop (or Docker Engine with Compose), and Python 3.12 or 3.13**. The project was tested with **MariaDB 11.8.10** on Apple Silicon macOS. A local Docker database is sufficient; no hosted server is required.
