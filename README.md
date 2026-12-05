@@ -448,6 +448,39 @@ on the original Wikipedia tables.
 - [Raw experimental evidence](results/temporal_overlap_probe.json)
 - [Reproducible experiment](scripts/overlap_probe.py)
 
+### Partitioning crossover and history-depth scaling
+
+A controlled five-scale experiment kept 10,000 current
+records and 256-byte payloads constant while increasing
+history to 300,000 records per versioned table.
+
+Three trials per scale produced 3,600 timed reads and
+576 committed update measurements.
+
+| Total versions | Unpartitioned current scan | Partitioned current scan | Speedup |
+| ---: | ---: | ---: | ---: |
+| 20,000 | 2.233 ms | 1.252 ms | 1.78x |
+| 50,000 | 5.296 ms | 1.349 ms | 3.93x |
+| 110,000 | 11.354 ms | 1.439 ms | 7.89x |
+| 200,000 | 43.954 ms | 4.679 ms | 9.39x |
+| 310,000 | 79.697 ms | 5.188 ms | 15.36x |
+
+Partitioning benefited current aggregate scans at every
+tested scale. The exact crossover below 20,000 versions
+remains unmeasured.
+
+Historical reads, committed updates and allocated storage
+showed workload-dependent trade-offs. These are synthetic
+single-machine results, not universal performance guarantees.
+
+![Current query and update scaling](docs/figures/partition-crossover-current.svg)
+
+![Historical query and storage scaling](docs/figures/partition-crossover-history.svg)
+
+- [Full scaling report](results/partition_crossover_2026-12-05.md)
+- [Benchmark implementation](scripts/benchmark_temporal.py)
+- [Reproducible report generator](scripts/report_partition_crossover.py)
+
 ## 7. Automated test coverage
 
 ### Independent Linux verification
