@@ -133,7 +133,12 @@ jobs:
           )
           test "$remaining" = 0
 
-          .venv/bin/python -m unittest discover -s tests -v
+          .venv/bin/python -m pip install coverage==7.18.0
+          export COVERAGE_FILE="$RUNNER_TEMP/wikitime.coverage"
+          .venv/bin/python -m coverage run --branch --include=app.py \
+            -m unittest discover -s tests -v
+          .venv/bin/python -m coverage report --include=app.py \
+            --precision=2 --fail-under=95 -m
           git diff --exit-code
           test -z "$(git status --porcelain)"
 

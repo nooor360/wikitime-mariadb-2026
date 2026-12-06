@@ -498,7 +498,9 @@ if page != "Correction Lab":
             if not earliest_date <= st.session_state.get(
                 "workspace_date_input", saved_date
             ) <= latest_date:
-                st.session_state.workspace_date_input = saved_date
+                # Let the widget initialize from the valid default instead
+                # of supplying both a default and a session-state value.
+                del st.session_state["workspace_date_input"]
             date_col, time_col = st.columns(2)
             with date_col:
                 selected_date = st.date_input(

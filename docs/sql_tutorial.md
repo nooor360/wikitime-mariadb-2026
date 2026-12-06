@@ -14,7 +14,7 @@ python3 scripts/quickstart.py --check
 
 Expected: six articles, 72 revisions, two typo-correction versions, three
 current interval-lab rows and four interval-lab versions. The second bootstrap
-imports zero new revisions; the 22 automated tests pass. See the
+imports zero new revisions; the 39 automated tests pass. See the
 [setup guide](../README.md#2-quick-start-reproduce-from-a-fresh-clone) for
 Windows and manual setup.
 

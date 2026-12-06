@@ -174,7 +174,6 @@ def update_docs(root,d):
         row='| Compression | [Benchmark](../scripts/benchmark_compression.py) | [Report](../results/compression_2026-12-05.md) |'
         require(guide.count(row)==1,'Research guide index anchor missing')
         guide=guide.replace(row,row+'\n| Audit-history alternatives | [Benchmark](../scripts/benchmark_audit_history.py) | [Report](../'+link+') |',1)
-    text=text.replace('the eight archived research reports','the nine archived research reports')
     guide=guide.replace('Eight report generators','Nine report generators')
     require(text.splitlines()[0]==p.read_text(encoding='utf-8').splitlines()[0],'Area declaration changed')
     p.write_text(text,encoding='utf-8'); g.write_text(guide,encoding='utf-8')

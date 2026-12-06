@@ -84,15 +84,15 @@ docker compose exec db mariadb -u wikitime_loader -p --abort-source-on-error \
   -e "SOURCE /tmp/13_system_time_ranges.sql"
 ```
 
-Enter the private loader password. Expected final counts: half-open 1, closed 4, current 3, all versions 4. This uses the local interval lab's actual checkpoints and does not change any rows. Use a disposable database for write experiments, and follow the linked report's specific prerequisites. The general performance benchmark creates uniquely named scratch tables in `wikitime`; the other live benchmark families use `wikitimeportionresearch`. The retention experiment creates three separate temporary schemas. Never purge the application history or delete its Docker volume to run these experiments.
+Enter the private loader password. Expected final counts: half-open 1, closed 4, current 3, all versions 4. This uses the local interval lab's actual checkpoints and does not change any rows. Use a disposable database for write experiments, and follow the linked report's specific prerequisites. The general performance benchmark creates uniquely named scratch tables in `wikitime`; the audit-history experiment uses `wikitimeauditresearch`, and the other live benchmark families use `wikitimeportionresearch`. The retention experiment creates three separate temporary schemas. Never purge the application history or delete its Docker volume to run these experiments.
 
 ## Three levels of verification
 
 | Level | What it establishes | What it does not establish |
 | --- | --- | --- |
-| Application regression suite | 22 snapshot, database and Streamlit checks; fresh setup and repeat bootstrap | Production reliability or all possible UI behavior |
+| Application regression suite | 39 snapshot, database and Streamlit checks (including 17 isolated edge-case tests); fresh setup and repeat bootstrap | Production reliability or all possible UI behavior |
 | Archived evidence regeneration | Nine report generators reproduce committed results; the original benchmark plot script also regenerates its figures from stored samples | A new execution of the full benchmark |
-| Live research smoke runs | Five research families execute on independent Ubuntu CI jobs, with scratch cleanup and application regression checks | Reproduction of all full-scale timings, or CI execution of every manual SQL and backup experiment |
+| Live research smoke runs | Six research families execute on independent Ubuntu CI jobs, with scratch cleanup and application regression checks | Reproduction of all full-scale timings, or CI execution of every manual SQL and backup experiment |
 
 Offline regeneration from the repository root (no database required by the generators):
 
@@ -104,4 +104,4 @@ python scripts/plot_temporal_benchmark.py
 git diff --exit-code
 ```
 
-Run the commands in a clean checkout with a supported Python version; the generators read the archived evidence, not newly named repeat files. Fresh Linux verification and live smoke execution are recorded in [workflow run 23](https://github.com/nooor360/wikitime-mariadb-2026/actions/runs/47553279654) and implemented in [verify.yml](../.github/workflows/verify.yml). Full experiments retain their original environment, raw observations and measurement limitations in their reports.
+Run the commands in a clean checkout with a supported Python version; the generators read the archived evidence, not newly named repeat files. Fresh Linux verification and live smoke execution are recorded in [workflow run 27](https://github.com/nooor360/wikitime-mariadb-2026/actions/runs/47592067060) and implemented in [verify.yml](../.github/workflows/verify.yml). Full experiments retain their original environment, raw observations and measurement limitations in their reports.

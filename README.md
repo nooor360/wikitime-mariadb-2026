@@ -8,7 +8,7 @@ A project for area 3, "System-versioned tables: history for free" for the [Maria
 
 WikiTime lets a user choose a Wikipedia article and UTC date to view a saved historical revision. It then goes further: a controlled correction shows how the *same* Wikipedia-valid revision can have two different answers depending on **when MariaDB knew about the data**.
 
-The project demonstrates `WITH SYSTEM VERSIONING`, `FOR SYSTEM_TIME ALL`, `FOR SYSTEM_TIME AS OF`, `FOR SYSTEM_TIME FROM ... TO`, `FOR SYSTEM_TIME BETWEEN ... AND`, `PERIOD FOR`, `UPDATE FOR PORTION OF`, and `PARTITION BY SYSTEM_TIME`. It includes pinned source data, thirteen SQL files, a six-page Streamlit workspace, fifteen database/snapshot tests, seven application-level tests, and reports based on actual observed results.
+The project demonstrates `WITH SYSTEM VERSIONING`, `FOR SYSTEM_TIME ALL`, `FOR SYSTEM_TIME AS OF`, `FOR SYSTEM_TIME FROM ... TO`, `FOR SYSTEM_TIME BETWEEN ... AND`, `PERIOD FOR`, `UPDATE FOR PORTION OF`, and `PARTITION BY SYSTEM_TIME`. It includes pinned source data, thirteen SQL files, a six-page Streamlit workspace, fifteen database/snapshot tests, twenty-four application-level tests, and reports based on actual observed results.
 
 ## Start here
 
@@ -275,7 +275,7 @@ The bootstrap creates missing schema, loads the committed Wikipedia JSON snapsho
 python -m unittest discover -s tests -v
 ```
 
-Expected with the expanded suite: **`Ran 22 tests`** followed by **`OK`**. The integration and application tests require a healthy running MariaDB container and configured `.env`.
+Expected with the expanded suite: **`Ran 39 tests`** followed by **`OK`**. The integration and application tests require a healthy running MariaDB container and configured `.env`.
 
 ### E. Launch the interactive time machine
 
@@ -701,26 +701,53 @@ all tests completed successfully.
 
 ### Current test suite
 
-The suite contains **22 automated checks**: 15 database/snapshot tests and seven application-level tests, including the native interval lab, system-time range boundaries and revision comparison.
+The suite contains **39 automated checks**: 4 snapshot tests, 11 MariaDB integration tests, 7 database-backed Streamlit tests and 17 isolated Streamlit edge-case tests.
 
 - [`tests/test_snapshot.py`](tests/test_snapshot.py): exactly six articles and 72 unique, complete, ordered revisions, with positive-duration validity periods.
 - [`tests/test_mariadb_integration.py`](tests/test_mariadb_integration.py): MariaDB versioning and schema exist; database rows match the pinned JSON; validity intervals are contiguous/nonoverlapping; start/end boundaries; two correction viewpoints; source metadata preserved; no lab match outside the revision interval; native interval splitting, four system versions, validity boundaries and inclusive/exclusive system-time ranges.
 
 - [`tests/test_workspace.py`](tests/test_workspace.py): historical revision changes, shared selection across workspace pages, independent navigation when a lookup has no match, correction-lab boundaries plus SQL viewpoint switching, native interval history/date selection, revision differences, identical/reversed selections and article switching. These are Streamlit `AppTest` checks against the real database, not browser pixel or responsive-layout tests.
 
+- [`tests/test_workspace_edge_cases.py`](tests/test_workspace_edge_cases.py): mocked database responses exercise missing credentials, connection/query failures, empty results, date clamping, incomplete correction history and large-content fallbacks. These complement the real-database checks.
+
 The [GitHub Actions workflow](.github/workflows/verify.yml) runs the same one-command setup in check mode on a clean Ubuntu runner, bootstraps twice and executes the suite. The first independent CI run succeeded on December 3, 2026. See the [successful verification run](https://github.com/nooor360/wikitime-mariadb-2026/actions/runs/47171833647) for the complete execution logs.
+
+### Application coverage (December 6, 2026)
+
+On macOS with Python 3.13.7 and coverage.py 7.18.0, all 39 tests passed on both local MariaDB instances (ports 3307 and 3308). A branch-instrumented run against port 3307 also passed all 39 tests and measured the following for `app.py` alone:
+
+| Metric | Covered / total | Coverage |
+| --- | ---: | ---: |
+| Executable statements | 379 / 379 | 100% |
+| Branch outcomes | 104 / 106 | 98.11% |
+| Combined | 483 / 485 | 99.59% |
+
+No statements were excluded. The two remaining branch outcomes are the final navigation conditional's false path (outside the six supported pages) and a defensive non-datetime display path. Coverage does not establish correctness for all inputs or measure the setup and research scripts.
+
+To repeat the measurement from the repository root, with the virtual environment activated and MariaDB running (macOS/Linux):
+
+```bash
+python -m pip install coverage==7.18.0
+coverage_dir=$(mktemp -d)
+COVERAGE_FILE="$coverage_dir/.coverage" python -m coverage run \
+  --branch --include=app.py -m unittest discover -s tests -v
+COVERAGE_FILE="$coverage_dir/.coverage" python -m coverage report \
+  --include=app.py --precision=2 --fail-under=95 -m
+```
+
+The CI workflow enforces a 95% combined application coverage floor after the live research checks. This is a regression guard, not an assignment grading threshold.
 
 ### Independent research verification (December 5)
 
 [Workflow run 23](https://github.com/nooor360/wikitime-mariadb-2026/actions/runs/47553279654), commit `ad96778`, passed on Ubuntu 24.04 with both Python 3.12 and 3.13. In each job the workflow:
 
 1. Creates a fresh database, bootstraps twice and runs all 22 tests.
-2. Regenerates the nine archived research reports and their figures and checks that no repository files change.
+2. Regenerates the eight archived research reports and their figures and checks that no repository files change.
 3. Provisions an isolated research schema and executes five live smoke workloads: historical timestamp models, yearly partitions with actual execution plans, compression, concurrent integrity and temporal performance.
 4. Checks that the isolated research schema has no remaining tables, reruns the 22 tests and verifies the checkout is unchanged.
 5. Removes the disposable CI database volume.
 
-This verifies that the research programs run independently on Linux and that their archived reports reproduce deterministically. The full-size timing results remain the recorded local experiments; smoke workloads are not a replication of their full-scale performance distributions. The [research guide](docs/research_guide.md#three-levels-of-verification) explains the distinction.
+[Workflow run 27](https://github.com/nooor360/wikitime-mariadb-2026/actions/runs/47592067060), commit `b5ec04d`, subsequently passed on both Python versions with nine report generators, the original plot generator, four executable SQL examples and six live research workloads, including native versus explicit audit history. This verifies that the research programs run independently on Linux and that their archived reports reproduce deterministically. The full-size timing results remain the recorded local experiments; smoke workloads are not a replication of their full-scale performance distributions. The [research guide](docs/research_guide.md#three-levels-of-verification) explains the distinction.
 
 ### Earlier Python compatibility verification (19-test baseline)
 
@@ -774,7 +801,7 @@ Without system versioning, a developer would typically use **application-written
 4. **Retention/partitioning:** current/history partitions can aid access and administration; they do not automatically cap storage. Purging history destroys evidence. Normal setup and the application never purge history; the isolated retention experiment deliberately purges synthetic research rows and tests restoration.
 5. **Current-version sentinel:** MariaDB's far-future `ROW_END` marks an open-ended *system* version, not a future Wikipedia action.
 6. **Versioning modes:** these labs use ordinary timestamp-based system versioning; transaction-precise versioning and its incompatibility with `PARTITION BY SYSTEM_TIME` are not implemented here.
-7. **Scope of validation:** independent Linux CI verifies setup, application tests, deterministic report regeneration and five live research smoke workloads. Full-scale performance measurements use one local machine; CI does not replicate those full-scale timing distributions. No formal security audit or production concurrency test has been completed.
+7. **Scope of validation:** independent Linux CI verifies setup, application tests, deterministic report regeneration and six live research smoke workloads. Full-scale performance measurements use one local machine; CI does not replicate those full-scale timing distributions. No formal security audit or production concurrency test has been completed.
 8. **Live Wikipedia may change:** future API fetches can differ if edits are suppressed or removed. The committed snapshot is the reproducible baseline; content requires contributor attribution.
 9. **Write integrity:** the main application reads a fixed snapshot and its tests verify non-overlapping intervals. The main table does not enforce `WITHOUT OVERLAPS`; the overlap and concurrency safeguards are separate research experiments. An editable multi-writer version would need a deliberately enforced integrity policy.
 
