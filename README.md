@@ -209,6 +209,8 @@ For a non-interactive verification without starting Streamlit, use:
 python3 scripts/quickstart.py --check
 ```
 
+**Final independent installation:** [63/63 tests passed from a fresh GitHub clone](results/final_install_2026-12-06.md), including manual browser verification.
+
 This mode also runs the bootstrap twice to check repeatability. If port 3307 is occupied, use a different local port in `.env` and a separate Compose project where appropriate; do not change an existing volume's credentials. To use a different Streamlit port, pass `--app-port 8502`.
 
 The manual steps below explain the same setup for readers who want to understand each component.
