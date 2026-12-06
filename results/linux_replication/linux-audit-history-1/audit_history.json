@@ -1,0 +1,2284 @@
+{
+  "parameters": {
+    "rows": 10000,
+    "rounds": 5,
+    "trials": 3,
+    "repeats": 20,
+    "warmups": 3,
+    "output": "/home/runner/work/_temp/wikitime-evidence/audit_history.json"
+  },
+  "python": "3.13.18",
+  "client_platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "seed": 20261206,
+  "port": 3307,
+  "schema": "wikitimeauditresearch",
+  "payload_bytes": 256,
+  "trials": [
+    {
+      "trial": 1,
+      "order": [
+        "native",
+        "trigger",
+        "manual",
+        "ordinary"
+      ],
+      "models": {
+        "native": {
+          "model": "native",
+          "ddl": {
+            "wt_audit_b375f12dc8b947bf_current": "CREATE TABLE `wt_audit_b375f12dc8b947bf_current` (\n  `id` int(11) NOT NULL,\n  `val` int(11) NOT NULL,\n  `payload` varchar(256) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci WITH SYSTEM VERSIONING"
+          },
+          "current": [
+            10000,
+            50000
+          ],
+          "all_versions": [
+            60000,
+            150000
+          ],
+          "historical_queries_supported": true,
+          "checkpoints": [
+            "2026-12-06 18:31:01.664743",
+            "2026-12-06 18:31:01.720803",
+            "2026-12-06 18:31:01.781674",
+            "2026-12-06 18:31:01.846468",
+            "2026-12-06 18:31:01.919719",
+            "2026-12-06 18:31:01.993906"
+          ],
+          "insert_ms": 124.300509,
+          "update_ms": {
+            "samples_ms": [
+              53.469524,
+              58.389425,
+              62.338776,
+              70.728754,
+              71.651229
+            ],
+            "median_ms": 62.338776,
+            "mean_ms": 63.3155416,
+            "stdev_ms": 7.851817638159987,
+            "p95_ms": 71.651229,
+            "min_ms": 53.469524,
+            "max_ms": 71.651229
+          },
+          "query_ms": {
+            "current_scan": {
+              "samples_ms": [
+                10.24212,
+                10.037029,
+                9.992065,
+                10.098483,
+                10.143316,
+                9.935689,
+                10.302182,
+                10.030156,
+                10.137045,
+                9.96269,
+                9.926442,
+                9.95748,
+                11.470119,
+                11.960644,
+                11.839298,
+                11.713163,
+                11.864835,
+                12.493056,
+                11.917974,
+                10.143918
+              ],
+              "median_ms": 10.143616999999999,
+              "mean_ms": 10.7083852,
+              "stdev_ms": 0.9146022407562637,
+              "p95_ms": 11.960644,
+              "min_ms": 9.926442,
+              "max_ms": 12.493056
+            },
+            "current_point": {
+              "samples_ms": [
+                0.346074,
+                0.310298,
+                0.331177,
+                0.337079,
+                0.304708,
+                0.307773,
+                0.314015,
+                0.308314,
+                0.313083,
+                0.305158,
+                0.314566,
+                0.313985,
+                0.326068,
+                0.346557,
+                0.340985,
+                0.340936,
+                0.421215,
+                0.457125,
+                0.310458,
+                0.304228
+              ],
+              "median_ms": 0.31429050000000003,
+              "mean_ms": 0.3326901,
+              "stdev_ms": 0.03964827063979356,
+              "p95_ms": 0.421215,
+              "min_ms": 0.304228,
+              "max_ms": 0.457125
+            },
+            "all_versions": {
+              "samples_ms": [
+                8.570044,
+                8.741544,
+                8.461882,
+                8.822414,
+                8.63195,
+                8.590573,
+                8.463306,
+                8.73375,
+                8.719573,
+                8.575273,
+                8.509161,
+                8.556218,
+                9.419657,
+                10.717958,
+                10.428989,
+                10.278509,
+                10.162863,
+                11.117292,
+                9.97842,
+                9.432772
+              ],
+              "median_ms": 8.737646999999999,
+              "mean_ms": 9.245607399999999,
+              "stdev_ms": 0.8738627983600895,
+              "p95_ms": 10.717958,
+              "min_ms": 8.461882,
+              "max_ms": 11.117292
+            },
+            "initial_asof_scan": {
+              "samples_ms": [
+                13.583869,
+                13.534607,
+                13.324566,
+                13.689056,
+                13.692672,
+                13.516645,
+                13.832452,
+                13.758175,
+                13.635416,
+                13.578319,
+                13.443478,
+                13.467793,
+                15.552339,
+                15.850445,
+                15.383955,
+                15.338731,
+                15.360551,
+                15.82158,
+                15.185575,
+                13.974057
+              ],
+              "median_ms": 13.7254235,
+              "mean_ms": 14.27621405,
+              "stdev_ms": 0.9417802160256463,
+              "p95_ms": 15.82158,
+              "min_ms": 13.324566,
+              "max_ms": 15.850445
+            },
+            "initial_asof_point": {
+              "samples_ms": [
+                0.373556,
+                0.344953,
+                0.353148,
+                0.390177,
+                0.381772,
+                0.383425,
+                0.338842,
+                0.352627,
+                0.381942,
+                0.376813,
+                0.382142,
+                0.348991,
+                0.40786,
+                0.513567,
+                0.409313,
+                0.398513,
+                0.428608,
+                0.475927,
+                0.422268,
+                0.326699
+              ],
+              "median_ms": 0.382042,
+              "mean_ms": 0.38955715,
+              "stdev_ms": 0.04572023459703476,
+              "p95_ms": 0.475927,
+              "min_ms": 0.326699,
+              "max_ms": 0.513567
+            }
+          },
+          "storage_estimates": [
+            [
+              "wt_audit_b375f12dc8b947bf_current",
+              29933568,
+              0
+            ]
+          ],
+          "allocated_bytes": 29933568,
+          "rollback_verified": true,
+          "delete_restore_verified": true,
+          "deletion_gap_verified": true,
+          "gap_checkpoint": "2026-12-06 18:31:03.034163",
+          "restored_checkpoint": "2026-12-06 18:31:03.037579"
+        },
+        "trigger": {
+          "model": "trigger",
+          "ddl": {
+            "wt_audit_c227e35d995c44c9_current": "CREATE TABLE `wt_audit_c227e35d995c44c9_current` (\n  `id` int(11) NOT NULL,\n  `val` int(11) NOT NULL,\n  `payload` varchar(256) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL,\n  `recorded_from` datetime(6) NOT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci",
+            "wt_audit_c227e35d995c44c9_history": "CREATE TABLE `wt_audit_c227e35d995c44c9_history` (\n  `id` int(11) NOT NULL,\n  `val` int(11) NOT NULL,\n  `payload` varchar(256) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL,\n  `recorded_from` datetime(6) NOT NULL,\n  `recorded_to` datetime(6) NOT NULL,\n  PRIMARY KEY (`id`,`recorded_from`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci",
+            "wt_audit_c227e35d995c44c9_update": "CREATE DEFINER=`wikitime_loader`@`%` TRIGGER `wt_audit_c227e35d995c44c9_update` BEFORE UPDATE ON `wt_audit_c227e35d995c44c9_current` FOR EACH ROW INSERT INTO `wt_audit_c227e35d995c44c9_history` (id,val,payload,recorded_from,recorded_to) VALUES (OLD.id,OLD.val,OLD.payload,OLD.recorded_from,NEW.recorded_from)",
+            "wt_audit_c227e35d995c44c9_delete": "CREATE DEFINER=`wikitime_loader`@`%` TRIGGER `wt_audit_c227e35d995c44c9_delete` BEFORE DELETE ON `wt_audit_c227e35d995c44c9_current` FOR EACH ROW INSERT INTO `wt_audit_c227e35d995c44c9_history` (id,val,payload,recorded_from,recorded_to) VALUES (OLD.id,OLD.val,OLD.payload,OLD.recorded_from,UTC_TIMESTAMP(6))"
+          },
+          "current": [
+            10000,
+            50000
+          ],
+          "all_versions": [
+            60000,
+            150000
+          ],
+          "historical_queries_supported": true,
+          "checkpoints": [
+            "2026-12-06 18:31:03.239018",
+            "2026-12-06 18:31:03.331598",
+            "2026-12-06 18:31:03.418557",
+            "2026-12-06 18:31:03.513556",
+            "2026-12-06 18:31:03.606552",
+            "2026-12-06 18:31:03.707158"
+          ],
+          "insert_ms": 167.407678,
+          "update_ms": {
+            "samples_ms": [
+              90.011066,
+              84.453256,
+              92.504533,
+              90.449322,
+              98.092699
+            ],
+            "median_ms": 90.449322,
+            "mean_ms": 91.10217519999999,
+            "stdev_ms": 4.915762746329169,
+            "p95_ms": 98.092699,
+            "min_ms": 84.453256,
+            "max_ms": 98.092699
+          },
+          "query_ms": {
+            "current_scan": {
+              "samples_ms": [
+                3.348351,
+                3.057319,
+                1.598099,
+                1.559346,
+                1.577801,
+                1.601294,
+                1.674761,
+                1.666866,
+                1.592027,
+                1.607577,
+                1.581037,
+                1.597828,
+                1.594111,
+                1.611524,
+                1.606655,
+                1.638704,
+                1.619478,
+                1.585606,
+                1.601586,
+                1.614288
+              ],
+              "median_ms": 1.6041205,
+              "mean_ms": 1.7667129,
+              "stdev_ms": 0.4941683856037333,
+              "p95_ms": 3.057319,
+              "min_ms": 1.559346,
+              "max_ms": 3.348351
+            },
+            "current_point": {
+              "samples_ms": [
+                0.322421,
+                0.307453,
+                0.301431,
+                0.277898,
+                0.26872,
+                0.335646,
+                0.28952,
+                0.326989,
+                0.317612,
+                0.287296,
+                0.308846,
+                0.293698,
+                0.411337,
+                0.314496,
+                0.31131,
+                0.382433,
+                0.295711,
+                0.324925,
+                0.288778,
+                0.303074
+              ],
+              "median_ms": 0.30814949999999997,
+              "mean_ms": 0.31347970000000003,
+              "stdev_ms": 0.033557345082081434,
+              "p95_ms": 0.382433,
+              "min_ms": 0.26872,
+              "max_ms": 0.411337
+            },
+            "all_versions": {
+              "samples_ms": [
+                15.405204,
+                22.825435,
+                15.110235,
+                15.244575,
+                15.149779,
+                16.378258,
+                17.019684,
+                16.544418,
+                17.713056,
+                15.396268,
+                15.383244,
+                15.279831,
+                15.387391,
+                26.624546,
+                15.267698,
+                16.850318,
+                16.300764,
+                15.324043,
+                15.191566,
+                15.3815
+              ],
+              "median_ms": 15.3918295,
+              "mean_ms": 16.68889065,
+              "stdev_ms": 2.9137652636355207,
+              "p95_ms": 22.825435,
+              "min_ms": 15.110235,
+              "max_ms": 26.624546
+            },
+            "initial_asof_scan": {
+              "samples_ms": [
+                11.59944,
+                11.401282,
+                10.873849,
+                11.603698,
+                12.142192,
+                12.244723,
+                12.576432,
+                12.120452,
+                11.190608,
+                11.973658,
+                11.302873,
+                11.472935,
+                14.708897,
+                11.236063,
+                11.303088,
+                12.483158,
+                12.249512,
+                11.784155,
+                11.069032,
+                11.066647
+              ],
+              "median_ms": 11.601569,
+              "mean_ms": 11.8201347,
+              "stdev_ms": 0.8470127363995558,
+              "p95_ms": 12.576432,
+              "min_ms": 10.873849,
+              "max_ms": 14.708897
+            },
+            "initial_asof_point": {
+              "samples_ms": [
+                0.386571,
+                0.395738,
+                0.360752,
+                0.422397,
+                0.466239,
+                0.475125,
+                0.424872,
+                0.535708,
+                0.379266,
+                0.425654,
+                0.410505,
+                0.405566,
+                0.698742,
+                0.416627,
+                0.395086,
+                0.451492,
+                0.435381,
+                0.427517,
+                0.427377,
+                0.41324
+              ],
+              "median_ms": 0.4236345,
+              "mean_ms": 0.43769275,
+              "stdev_ms": 0.07227662041939979,
+              "p95_ms": 0.535708,
+              "min_ms": 0.360752,
+              "max_ms": 0.698742
+            }
+          },
+          "storage_estimates": [
+            [
+              "wt_audit_c227e35d995c44c9_current",
+              3686400,
+              0
+            ],
+            [
+              "wt_audit_c227e35d995c44c9_history",
+              26787840,
+              0
+            ]
+          ],
+          "allocated_bytes": 30474240,
+          "rollback_verified": true,
+          "delete_restore_verified": true,
+          "deletion_gap_verified": true,
+          "gap_checkpoint": "2026-12-06 18:31:04.609537",
+          "restored_checkpoint": "2026-12-06 18:31:04.613461"
+        },
+        "manual": {
+          "model": "manual",
+          "ddl": {
+            "wt_audit_5b18ca50746b44b9_current": "CREATE TABLE `wt_audit_5b18ca50746b44b9_current` (\n  `id` int(11) NOT NULL,\n  `val` int(11) NOT NULL,\n  `payload` varchar(256) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL,\n  `recorded_from` datetime(6) NOT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci",
+            "wt_audit_5b18ca50746b44b9_history": "CREATE TABLE `wt_audit_5b18ca50746b44b9_history` (\n  `id` int(11) NOT NULL,\n  `val` int(11) NOT NULL,\n  `payload` varchar(256) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL,\n  `recorded_from` datetime(6) NOT NULL,\n  `recorded_to` datetime(6) NOT NULL,\n  PRIMARY KEY (`id`,`recorded_from`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci"
+          },
+          "current": [
+            10000,
+            50000
+          ],
+          "all_versions": [
+            60000,
+            150000
+          ],
+          "historical_queries_supported": true,
+          "checkpoints": [
+            "2026-12-06 18:31:04.817285",
+            "2026-12-06 18:31:04.875090",
+            "2026-12-06 18:31:04.926853",
+            "2026-12-06 18:31:04.983824",
+            "2026-12-06 18:31:05.037903",
+            "2026-12-06 18:31:05.094447"
+          ],
+          "insert_ms": 175.294238,
+          "update_ms": {
+            "samples_ms": [
+              55.208713,
+              49.313981,
+              54.467761,
+              51.609852,
+              54.096268
+            ],
+            "median_ms": 54.096268,
+            "mean_ms": 52.939315,
+            "stdev_ms": 2.4359481306800257,
+            "p95_ms": 55.208713,
+            "min_ms": 49.313981,
+            "max_ms": 55.208713
+          },
+          "query_ms": {
+            "current_scan": {
+              "samples_ms": [
+                1.568054,
+                1.581299,
+                1.570689,
+                1.546153,
+                1.56034,
+                1.539832,
+                1.559909,
+                1.577863,
+                1.5762,
+                2.363507,
+                1.615684,
+                1.607167,
+                1.599563,
+                1.604041,
+                1.588512,
+                1.585728,
+                1.591959,
+                1.611225,
+                1.609131,
+                1.642703
+              ],
+              "median_ms": 1.58712,
+              "mean_ms": 1.62497795,
+              "stdev_ms": 0.17564885497775767,
+              "p95_ms": 1.642703,
+              "min_ms": 1.539832,
+              "max_ms": 2.363507
+            },
+            "current_point": {
+              "samples_ms": [
+                0.289029,
+                0.263532,
+                0.296693,
+                0.296182,
+                0.299027,
+                0.283088,
+                0.286364,
+                0.317852,
+                0.292205,
+                0.407605,
+                0.309898,
+                0.296472,
+                0.303055,
+                0.302584,
+                0.326479,
+                0.317733,
+                0.299749,
+                0.346927,
+                0.31637,
+                0.292856
+              ],
+              "median_ms": 0.299388,
+              "mean_ms": 0.307185,
+              "stdev_ms": 0.02950267215908274,
+              "p95_ms": 0.346927,
+              "min_ms": 0.263532,
+              "max_ms": 0.407605
+            },
+            "all_versions": {
+              "samples_ms": [
+                15.114987,
+                15.058461,
+                15.191439,
+                15.172844,
+                15.083829,
+                15.241993,
+                15.144832,
+                15.132709,
+                15.581116,
+                20.374615,
+                17.420054,
+                16.748202,
+                16.488458,
+                16.169733,
+                15.876647,
+                15.569915,
+                16.11414,
+                15.586746,
+                15.346909,
+                17.140994
+              ],
+              "median_ms": 15.5755155,
+              "mean_ms": 15.97793115,
+              "stdev_ms": 1.2599975397606837,
+              "p95_ms": 17.420054,
+              "min_ms": 15.058461,
+              "max_ms": 20.374615
+            },
+            "initial_asof_scan": {
+              "samples_ms": [
+                11.080823,
+                10.956116,
+                10.871403,
+                11.126789,
+                11.013728,
+                11.128121,
+                10.904915,
+                10.956842,
+                11.020401,
+                14.104773,
+                13.737718,
+                12.486515,
+                12.202225,
+                12.120853,
+                11.564896,
+                11.300754,
+                11.599642,
+                11.377046,
+                11.328124,
+                12.185975
+              ],
+              "median_ms": 11.314439,
+              "mean_ms": 11.65338295,
+              "stdev_ms": 0.9177318677456063,
+              "p95_ms": 13.737718,
+              "min_ms": 10.871403,
+              "max_ms": 14.104773
+            },
+            "initial_asof_point": {
+              "samples_ms": [
+                0.352758,
+                0.40763,
+                0.390118,
+                0.406989,
+                0.395548,
+                0.397521,
+                0.377935,
+                0.430733,
+                0.431445,
+                0.470297,
+                0.59547,
+                0.454708,
+                0.399575,
+                0.411357,
+                0.408562,
+                0.400957,
+                0.426525,
+                0.42907,
+                0.39652,
+                0.466129
+              ],
+              "median_ms": 0.408096,
+              "mean_ms": 0.42249235,
+              "stdev_ms": 0.04975988572955551,
+              "p95_ms": 0.470297,
+              "min_ms": 0.352758,
+              "max_ms": 0.59547
+            }
+          },
+          "storage_estimates": [
+            [
+              "wt_audit_5b18ca50746b44b9_history",
+              26787840,
+              0
+            ],
+            [
+              "wt_audit_5b18ca50746b44b9_current",
+              3686400,
+              0
+            ]
+          ],
+          "allocated_bytes": 30474240,
+          "rollback_verified": true,
+          "delete_restore_verified": true,
+          "deletion_gap_verified": true,
+          "gap_checkpoint": "2026-12-06 18:31:05.965552",
+          "restored_checkpoint": "2026-12-06 18:31:05.969229"
+        },
+        "ordinary": {
+          "model": "ordinary",
+          "ddl": {
+            "wt_audit_2a071719177244d6_current": "CREATE TABLE `wt_audit_2a071719177244d6_current` (\n  `id` int(11) NOT NULL,\n  `val` int(11) NOT NULL,\n  `payload` varchar(256) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci"
+          },
+          "current": [
+            10000,
+            50000
+          ],
+          "all_versions": [
+            10000,
+            50000
+          ],
+          "historical_queries_supported": false,
+          "checkpoints": [
+            "2026-12-06 18:31:06.130843",
+            "2026-12-06 18:31:06.151261",
+            "2026-12-06 18:31:06.171549",
+            "2026-12-06 18:31:06.191904",
+            "2026-12-06 18:31:06.211989",
+            "2026-12-06 18:31:06.232293"
+          ],
+          "insert_ms": 132.37899,
+          "update_ms": {
+            "samples_ms": [
+              17.81407,
+              17.823357,
+              17.836833,
+              17.602716,
+              17.818368
+            ],
+            "median_ms": 17.818368,
+            "mean_ms": 17.7790688,
+            "stdev_ms": 0.09895449541430605,
+            "p95_ms": 17.836833,
+            "min_ms": 17.602716,
+            "max_ms": 17.836833
+          },
+          "query_ms": {
+            "current_scan": {
+              "samples_ms": [
+                1.759782,
+                1.550321,
+                1.558086,
+                1.617404,
+                1.613769,
+                1.601195,
+                1.586218,
+                1.669243,
+                1.580597,
+                1.588953,
+                1.576419,
+                1.595035,
+                1.591268,
+                1.547135,
+                1.548358,
+                1.548838,
+                1.547306,
+                1.542556,
+                1.547906,
+                1.529202
+              ],
+              "median_ms": 1.578508,
+              "mean_ms": 1.58497955,
+              "stdev_ms": 0.05319204879488445,
+              "p95_ms": 1.669243,
+              "min_ms": 1.529202,
+              "max_ms": 1.759782
+            },
+            "current_point": {
+              "samples_ms": [
+                0.286945,
+                0.297725,
+                0.267549,
+                0.293928,
+                0.349512,
+                0.301142,
+                0.302213,
+                0.294799,
+                0.293718,
+                0.301402,
+                0.311782,
+                0.290592,
+                0.335505,
+                0.268781,
+                0.287387,
+                0.282226,
+                0.266547,
+                0.277127,
+                0.272328,
+                0.271296
+              ],
+              "median_ms": 0.292155,
+              "mean_ms": 0.2926252,
+              "stdev_ms": 0.02161067876524791,
+              "p95_ms": 0.335505,
+              "min_ms": 0.266547,
+              "max_ms": 0.349512
+            }
+          },
+          "storage_estimates": [
+            [
+              "wt_audit_2a071719177244d6_current",
+              3686400,
+              0
+            ]
+          ],
+          "allocated_bytes": 3686400,
+          "rollback_verified": true,
+          "delete_restore_verified": true,
+          "deletion_gap_verified": null,
+          "gap_checkpoint": "2026-12-06 18:31:06.297470",
+          "restored_checkpoint": "2026-12-06 18:31:06.300921"
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "order": [
+        "native",
+        "ordinary",
+        "manual",
+        "trigger"
+      ],
+      "models": {
+        "native": {
+          "model": "native",
+          "ddl": {
+            "wt_audit_4a14606f273d49d8_current": "CREATE TABLE `wt_audit_4a14606f273d49d8_current` (\n  `id` int(11) NOT NULL,\n  `val` int(11) NOT NULL,\n  `payload` varchar(256) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci WITH SYSTEM VERSIONING"
+          },
+          "current": [
+            10000,
+            50000
+          ],
+          "all_versions": [
+            60000,
+            150000
+          ],
+          "historical_queries_supported": true,
+          "checkpoints": [
+            "2026-12-06 18:31:06.431160",
+            "2026-12-06 18:31:06.482735",
+            "2026-12-06 18:31:06.541653",
+            "2026-12-06 18:31:06.604390",
+            "2026-12-06 18:31:06.673167",
+            "2026-12-06 18:31:06.746843"
+          ],
+          "insert_ms": 120.756837,
+          "update_ms": {
+            "samples_ms": [
+              48.978826,
+              56.417407,
+              60.256095,
+              66.281552,
+              71.198661
+            ],
+            "median_ms": 60.256095,
+            "mean_ms": 60.6265082,
+            "stdev_ms": 8.620791359980227,
+            "p95_ms": 71.198661,
+            "min_ms": 48.978826,
+            "max_ms": 71.198661
+          },
+          "query_ms": {
+            "current_scan": {
+              "samples_ms": [
+                11.124725,
+                10.839483,
+                10.302963,
+                10.892532,
+                10.340913,
+                10.21042,
+                10.324804,
+                10.128377,
+                9.964763,
+                10.765085,
+                10.495622,
+                10.28509,
+                10.072413,
+                10.037017,
+                9.956547,
+                10.141362,
+                9.981884,
+                10.069628,
+                10.21554,
+                9.972055
+              ],
+              "median_ms": 10.21298,
+              "mean_ms": 10.30606115,
+              "stdev_ms": 0.34500649078474993,
+              "p95_ms": 10.892532,
+              "min_ms": 9.956547,
+              "max_ms": 11.124725
+            },
+            "current_point": {
+              "samples_ms": [
+                0.316871,
+                0.31073,
+                0.31108,
+                0.350193,
+                0.308696,
+                0.341136,
+                0.301903,
+                0.328293,
+                0.306682,
+                0.324094,
+                0.325998,
+                0.307002,
+                0.304478,
+                0.329204,
+                0.342167,
+                0.340896,
+                0.332239,
+                0.347758,
+                0.311752,
+                0.311662
+              ],
+              "median_ms": 0.3204825,
+              "mean_ms": 0.3226417,
+              "stdev_ms": 0.015608182719330264,
+              "p95_ms": 0.347758,
+              "min_ms": 0.301903,
+              "max_ms": 0.350193
+            },
+            "all_versions": {
+              "samples_ms": [
+                9.99551,
+                9.399228,
+                9.218421,
+                9.810875,
+                9.137109,
+                8.877465,
+                8.884779,
+                8.763943,
+                8.60181,
+                8.754164,
+                9.450383,
+                8.849342,
+                8.73529,
+                8.731442,
+                8.635564,
+                8.805361,
+                8.708239,
+                9.083118,
+                8.899035,
+                8.833864
+              ],
+              "median_ms": 8.8634035,
+              "mean_ms": 9.0087471,
+              "stdev_ms": 0.3869030622012783,
+              "p95_ms": 9.810875,
+              "min_ms": 8.60181,
+              "max_ms": 9.99551
+            },
+            "initial_asof_scan": {
+              "samples_ms": [
+                14.912559,
+                14.775573,
+                14.391687,
+                14.647074,
+                14.485502,
+                14.152982,
+                14.081499,
+                13.939424,
+                13.764248,
+                14.67139,
+                14.33912,
+                14.166597,
+                13.992674,
+                13.893308,
+                13.912634,
+                13.907906,
+                13.758827,
+                13.881325,
+                14.161409,
+                13.991621
+              ],
+              "median_ms": 14.117240500000001,
+              "mean_ms": 14.19136795,
+              "stdev_ms": 0.34931639589926194,
+              "p95_ms": 14.775573,
+              "min_ms": 13.758827,
+              "max_ms": 14.912559
+            },
+            "initial_asof_point": {
+              "samples_ms": [
+                0.381481,
+                0.384827,
+                0.400898,
+                0.383314,
+                0.338091,
+                0.363919,
+                0.35933,
+                0.363378,
+                0.368387,
+                0.39151,
+                0.360191,
+                0.377333,
+                0.340675,
+                0.381642,
+                0.360392,
+                0.368908,
+                0.386961,
+                0.346696,
+                0.378667,
+                0.388805
+              ],
+              "median_ms": 0.37312049999999997,
+              "mean_ms": 0.37127024999999997,
+              "stdev_ms": 0.01721070692109084,
+              "p95_ms": 0.39151,
+              "min_ms": 0.338091,
+              "max_ms": 0.400898
+            }
+          },
+          "storage_estimates": [
+            [
+              "wt_audit_4a14606f273d49d8_current",
+              29933568,
+              0
+            ]
+          ],
+          "allocated_bytes": 29933568,
+          "rollback_verified": true,
+          "delete_restore_verified": true,
+          "deletion_gap_verified": true,
+          "gap_checkpoint": "2026-12-06 18:31:07.755588",
+          "restored_checkpoint": "2026-12-06 18:31:07.759158"
+        },
+        "ordinary": {
+          "model": "ordinary",
+          "ddl": {
+            "wt_audit_604aca9919e54f40_current": "CREATE TABLE `wt_audit_604aca9919e54f40_current` (\n  `id` int(11) NOT NULL,\n  `val` int(11) NOT NULL,\n  `payload` varchar(256) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci"
+          },
+          "current": [
+            10000,
+            50000
+          ],
+          "all_versions": [
+            10000,
+            50000
+          ],
+          "historical_queries_supported": false,
+          "checkpoints": [
+            "2026-12-06 18:31:07.905095",
+            "2026-12-06 18:31:07.925831",
+            "2026-12-06 18:31:07.946082",
+            "2026-12-06 18:31:07.966399",
+            "2026-12-06 18:31:07.986507",
+            "2026-12-06 18:31:08.015111"
+          ],
+          "insert_ms": 120.14654,
+          "update_ms": {
+            "samples_ms": [
+              18.147537,
+              17.747886,
+              17.841661,
+              17.583159,
+              26.110892
+            ],
+            "median_ms": 17.841661,
+            "mean_ms": 19.486227,
+            "stdev_ms": 3.7089881319433338,
+            "p95_ms": 26.110892,
+            "min_ms": 17.583159,
+            "max_ms": 26.110892
+          },
+          "query_ms": {
+            "current_scan": {
+              "samples_ms": [
+                1.547636,
+                1.53346,
+                1.529913,
+                1.543267,
+                1.548057,
+                1.534702,
+                1.550442,
+                1.532348,
+                1.531727,
+                1.537558,
+                1.539581,
+                1.532347,
+                1.525484,
+                1.538269,
+                1.5341,
+                1.54971,
+                1.544069,
+                1.54986,
+                1.548668,
+                1.535493
+              ],
+              "median_ms": 1.5379135000000002,
+              "mean_ms": 1.53933455,
+              "stdev_ms": 0.0077812027718287555,
+              "p95_ms": 1.54986,
+              "min_ms": 1.525484,
+              "max_ms": 1.550442
+            },
+            "current_point": {
+              "samples_ms": [
+                0.281465,
+                0.265184,
+                0.28416,
+                0.265245,
+                0.263581,
+                0.285883,
+                0.261278,
+                0.265615,
+                0.288728,
+                0.266137,
+                0.265475,
+                0.281776,
+                0.261898,
+                0.281996,
+                0.281295,
+                0.266838,
+                0.271527,
+                0.265095,
+                0.264312,
+                0.261397
+              ],
+              "median_ms": 0.265876,
+              "mean_ms": 0.27144425,
+              "stdev_ms": 0.009540774694767497,
+              "p95_ms": 0.285883,
+              "min_ms": 0.261278,
+              "max_ms": 0.288728
+            }
+          },
+          "storage_estimates": [
+            [
+              "wt_audit_604aca9919e54f40_current",
+              3686400,
+              0
+            ]
+          ],
+          "allocated_bytes": 3686400,
+          "rollback_verified": true,
+          "delete_restore_verified": true,
+          "deletion_gap_verified": null,
+          "gap_checkpoint": "2026-12-06 18:31:08.078506",
+          "restored_checkpoint": "2026-12-06 18:31:08.081804"
+        },
+        "manual": {
+          "model": "manual",
+          "ddl": {
+            "wt_audit_1cc616e616ca4278_current": "CREATE TABLE `wt_audit_1cc616e616ca4278_current` (\n  `id` int(11) NOT NULL,\n  `val` int(11) NOT NULL,\n  `payload` varchar(256) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL,\n  `recorded_from` datetime(6) NOT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci",
+            "wt_audit_1cc616e616ca4278_history": "CREATE TABLE `wt_audit_1cc616e616ca4278_history` (\n  `id` int(11) NOT NULL,\n  `val` int(11) NOT NULL,\n  `payload` varchar(256) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL,\n  `recorded_from` datetime(6) NOT NULL,\n  `recorded_to` datetime(6) NOT NULL,\n  PRIMARY KEY (`id`,`recorded_from`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci"
+          },
+          "current": [
+            10000,
+            50000
+          ],
+          "all_versions": [
+            60000,
+            150000
+          ],
+          "historical_queries_supported": true,
+          "checkpoints": [
+            "2026-12-06 18:31:08.255336",
+            "2026-12-06 18:31:08.308483",
+            "2026-12-06 18:31:08.358313",
+            "2026-12-06 18:31:08.415063",
+            "2026-12-06 18:31:08.470534",
+            "2026-12-06 18:31:08.526260"
+          ],
+          "insert_ms": 162.852988,
+          "update_ms": {
+            "samples_ms": [
+              50.552721,
+              47.316145,
+              54.245507,
+              53.002729,
+              53.262003
+            ],
+            "median_ms": 53.002729,
+            "mean_ms": 51.675821,
+            "stdev_ms": 2.7905229237169884,
+            "p95_ms": 54.245507,
+            "min_ms": 47.316145,
+            "max_ms": 54.245507
+          },
+          "query_ms": {
+            "current_scan": {
+              "samples_ms": [
+                1.56035,
+                1.572363,
+                1.572632,
+                1.578825,
+                1.564648,
+                1.57143,
+                1.545622,
+                1.622155,
+                1.641821,
+                1.579134,
+                1.575308,
+                1.556011,
+                1.707619,
+                1.605594,
+                1.573544,
+                1.593331,
+                1.589444,
+                1.660356,
+                1.587971,
+                1.600174
+              ],
+              "median_ms": 1.5789795,
+              "mean_ms": 1.5929166,
+              "stdev_ms": 0.03908782041075144,
+              "p95_ms": 1.660356,
+              "min_ms": 1.545622,
+              "max_ms": 1.707619
+            },
+            "current_point": {
+              "samples_ms": [
+                0.253874,
+                0.315428,
+                0.284861,
+                0.281435,
+                0.256418,
+                0.303647,
+                0.290362,
+                0.382223,
+                0.313785,
+                0.288218,
+                0.27371,
+                0.28429,
+                0.31603,
+                0.325877,
+                0.301923,
+                0.327811,
+                0.292205,
+                0.296763,
+                0.32169,
+                0.297274
+              ],
+              "median_ms": 0.29701849999999996,
+              "mean_ms": 0.30039119999999997,
+              "stdev_ms": 0.028305002311475466,
+              "p95_ms": 0.327811,
+              "min_ms": 0.253874,
+              "max_ms": 0.382223
+            },
+            "all_versions": {
+              "samples_ms": [
+                15.751022,
+                15.499634,
+                15.647941,
+                15.423292,
+                15.362578,
+                15.45463,
+                16.08732,
+                21.8792,
+                16.498827,
+                16.137453,
+                15.79788,
+                15.750742,
+                15.951045,
+                15.617654,
+                15.554596,
+                15.483494,
+                15.404126,
+                15.533567,
+                15.677856,
+                15.484936
+              ],
+              "median_ms": 15.632797499999999,
+              "mean_ms": 15.99988965,
+              "stdev_ms": 1.4136811127117102,
+              "p95_ms": 16.498827,
+              "min_ms": 15.362578,
+              "max_ms": 21.8792
+            },
+            "initial_asof_scan": {
+              "samples_ms": [
+                11.393135,
+                11.334076,
+                11.439202,
+                11.330119,
+                11.246823,
+                11.155713,
+                11.201779,
+                12.968987,
+                12.471236,
+                12.051774,
+                12.020355,
+                11.561781,
+                11.685812,
+                11.349174,
+                11.310322,
+                11.136488,
+                11.911533,
+                11.984188,
+                11.745062,
+                11.310952
+              ],
+              "median_ms": 11.4161685,
+              "mean_ms": 11.63042555,
+              "stdev_ms": 0.48166959988449776,
+              "p95_ms": 12.471236,
+              "min_ms": 11.136488,
+              "max_ms": 12.968987
+            },
+            "initial_asof_point": {
+              "samples_ms": [
+                0.3593,
+                0.378445,
+                0.387302,
+                0.362536,
+                0.385869,
+                0.366713,
+                0.506294,
+                0.555727,
+                0.438518,
+                0.399374,
+                0.422689,
+                0.44524,
+                0.411808,
+                0.402981,
+                0.442354,
+                0.388795,
+                0.400416,
+                0.438879,
+                0.443598,
+                0.422839
+              ],
+              "median_ms": 0.4073945,
+              "mean_ms": 0.41798385,
+              "stdev_ms": 0.048189267265729356,
+              "p95_ms": 0.506294,
+              "min_ms": 0.3593,
+              "max_ms": 0.555727
+            }
+          },
+          "storage_estimates": [
+            [
+              "wt_audit_1cc616e616ca4278_current",
+              3686400,
+              0
+            ],
+            [
+              "wt_audit_1cc616e616ca4278_history",
+              26787840,
+              0
+            ]
+          ],
+          "allocated_bytes": 30474240,
+          "rollback_verified": true,
+          "delete_restore_verified": true,
+          "deletion_gap_verified": true,
+          "gap_checkpoint": "2026-12-06 18:31:09.399751",
+          "restored_checkpoint": "2026-12-06 18:31:09.403570"
+        },
+        "trigger": {
+          "model": "trigger",
+          "ddl": {
+            "wt_audit_d2b69378f6784ac6_current": "CREATE TABLE `wt_audit_d2b69378f6784ac6_current` (\n  `id` int(11) NOT NULL,\n  `val` int(11) NOT NULL,\n  `payload` varchar(256) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL,\n  `recorded_from` datetime(6) NOT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci",
+            "wt_audit_d2b69378f6784ac6_history": "CREATE TABLE `wt_audit_d2b69378f6784ac6_history` (\n  `id` int(11) NOT NULL,\n  `val` int(11) NOT NULL,\n  `payload` varchar(256) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL,\n  `recorded_from` datetime(6) NOT NULL,\n  `recorded_to` datetime(6) NOT NULL,\n  PRIMARY KEY (`id`,`recorded_from`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci",
+            "wt_audit_d2b69378f6784ac6_update": "CREATE DEFINER=`wikitime_loader`@`%` TRIGGER `wt_audit_d2b69378f6784ac6_update` BEFORE UPDATE ON `wt_audit_d2b69378f6784ac6_current` FOR EACH ROW INSERT INTO `wt_audit_d2b69378f6784ac6_history` (id,val,payload,recorded_from,recorded_to) VALUES (OLD.id,OLD.val,OLD.payload,OLD.recorded_from,NEW.recorded_from)",
+            "wt_audit_d2b69378f6784ac6_delete": "CREATE DEFINER=`wikitime_loader`@`%` TRIGGER `wt_audit_d2b69378f6784ac6_delete` BEFORE DELETE ON `wt_audit_d2b69378f6784ac6_current` FOR EACH ROW INSERT INTO `wt_audit_d2b69378f6784ac6_history` (id,val,payload,recorded_from,recorded_to) VALUES (OLD.id,OLD.val,OLD.payload,OLD.recorded_from,UTC_TIMESTAMP(6))"
+          },
+          "current": [
+            10000,
+            50000
+          ],
+          "all_versions": [
+            60000,
+            150000
+          ],
+          "historical_queries_supported": true,
+          "checkpoints": [
+            "2026-12-06 18:31:09.598197",
+            "2026-12-06 18:31:09.687969",
+            "2026-12-06 18:31:09.775839",
+            "2026-12-06 18:31:09.868129",
+            "2026-12-06 18:31:09.962876",
+            "2026-12-06 18:31:10.059384"
+          ],
+          "insert_ms": 162.742212,
+          "update_ms": {
+            "samples_ms": [
+              87.217603,
+              85.363175,
+              89.778349,
+              92.226203,
+              93.982638
+            ],
+            "median_ms": 89.778349,
+            "mean_ms": 89.7135936,
+            "stdev_ms": 3.524849302398727,
+            "p95_ms": 93.982638,
+            "min_ms": 85.363175,
+            "max_ms": 93.982638
+          },
+          "query_ms": {
+            "current_scan": {
+              "samples_ms": [
+                1.611204,
+                1.608089,
+                1.638184,
+                1.664705,
+                1.635941,
+                1.629709,
+                1.608359,
+                1.602999,
+                1.587851,
+                1.632775,
+                1.628056,
+                1.849649,
+                1.596266,
+                1.849118,
+                1.596847,
+                1.575418,
+                1.580327,
+                1.585727,
+                1.5606,
+                1.629128
+              ],
+              "median_ms": 1.6097815,
+              "mean_ms": 1.6335476,
+              "stdev_ms": 0.07799904789054532,
+              "p95_ms": 1.849118,
+              "min_ms": 1.5606,
+              "max_ms": 1.849649
+            },
+            "current_point": {
+              "samples_ms": [
+                0.292957,
+                0.32173,
+                0.32731,
+                0.35933,
+                0.309858,
+                0.292516,
+                0.294789,
+                0.325928,
+                0.388645,
+                0.295672,
+                0.295031,
+                0.307523,
+                0.292085,
+                0.293297,
+                0.293427,
+                0.304588,
+                0.325608,
+                0.259564,
+                0.261718,
+                0.301512
+              ],
+              "median_ms": 0.29859199999999997,
+              "mean_ms": 0.3071544,
+              "stdev_ms": 0.029473451140770202,
+              "p95_ms": 0.35933,
+              "min_ms": 0.259564,
+              "max_ms": 0.388645
+            },
+            "all_versions": {
+              "samples_ms": [
+                15.40143,
+                15.277559,
+                17.125074,
+                16.988279,
+                16.986116,
+                16.746929,
+                16.268187,
+                15.649303,
+                16.557917,
+                16.400123,
+                16.661179,
+                18.297031,
+                16.508786,
+                16.319192,
+                15.936258,
+                15.667156,
+                15.428912,
+                15.361556,
+                15.844917,
+                17.166583
+              ],
+              "median_ms": 16.3596575,
+              "mean_ms": 16.32962435,
+              "stdev_ms": 0.7764318756151031,
+              "p95_ms": 17.166583,
+              "min_ms": 15.277559,
+              "max_ms": 18.297031
+            },
+            "initial_asof_scan": {
+              "samples_ms": [
+                11.611073,
+                11.097033,
+                11.716078,
+                12.883706,
+                12.988952,
+                12.417135,
+                11.944254,
+                11.391853,
+                12.530957,
+                12.085618,
+                19.544321,
+                14.841105,
+                12.717565,
+                12.15686,
+                11.5939,
+                11.531443,
+                11.378899,
+                11.223249,
+                11.789384,
+                11.624998
+              ],
+              "median_ms": 11.866819,
+              "mean_ms": 12.45341915,
+              "stdev_ms": 1.872478311791095,
+              "p95_ms": 14.841105,
+              "min_ms": 11.097033,
+              "max_ms": 19.544321
+            },
+            "initial_asof_point": {
+              "samples_ms": [
+                0.394937,
+                0.402059,
+                0.508929,
+                0.481839,
+                0.419543,
+                0.41832,
+                0.401719,
+                0.401358,
+                0.447265,
+                0.429782,
+                0.54182,
+                0.411027,
+                0.431746,
+                0.360552,
+                0.403413,
+                0.378165,
+                0.36443,
+                0.395829,
+                0.383896,
+                0.383695
+              ],
+              "median_ms": 0.402736,
+              "mean_ms": 0.4180162,
+              "stdev_ms": 0.04647542724313117,
+              "p95_ms": 0.508929,
+              "min_ms": 0.360552,
+              "max_ms": 0.54182
+            }
+          },
+          "storage_estimates": [
+            [
+              "wt_audit_d2b69378f6784ac6_history",
+              26787840,
+              0
+            ],
+            [
+              "wt_audit_d2b69378f6784ac6_current",
+              3686400,
+              0
+            ]
+          ],
+          "allocated_bytes": 30474240,
+          "rollback_verified": true,
+          "delete_restore_verified": true,
+          "deletion_gap_verified": true,
+          "gap_checkpoint": "2026-12-06 18:31:10.969784",
+          "restored_checkpoint": "2026-12-06 18:31:10.973492"
+        }
+      }
+    },
+    {
+      "trial": 3,
+      "order": [
+        "native",
+        "trigger",
+        "ordinary",
+        "manual"
+      ],
+      "models": {
+        "native": {
+          "model": "native",
+          "ddl": {
+            "wt_audit_2397fbb75ceb4f92_current": "CREATE TABLE `wt_audit_2397fbb75ceb4f92_current` (\n  `id` int(11) NOT NULL,\n  `val` int(11) NOT NULL,\n  `payload` varchar(256) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci WITH SYSTEM VERSIONING"
+          },
+          "current": [
+            10000,
+            50000
+          ],
+          "all_versions": [
+            60000,
+            150000
+          ],
+          "historical_queries_supported": true,
+          "checkpoints": [
+            "2026-12-06 18:31:11.124276",
+            "2026-12-06 18:31:11.175541",
+            "2026-12-06 18:31:11.233065",
+            "2026-12-06 18:31:11.297297",
+            "2026-12-06 18:31:11.369744",
+            "2026-12-06 18:31:11.440824"
+          ],
+          "insert_ms": 123.191126,
+          "update_ms": {
+            "samples_ms": [
+              48.642578,
+              55.056089,
+              61.760741,
+              69.910118,
+              68.590137
+            ],
+            "median_ms": 61.760741,
+            "mean_ms": 60.7919326,
+            "stdev_ms": 9.01940415949226,
+            "p95_ms": 69.910118,
+            "min_ms": 48.642578,
+            "max_ms": 69.910118
+          },
+          "query_ms": {
+            "current_scan": {
+              "samples_ms": [
+                9.897354,
+                9.800364,
+                9.817947,
+                9.842552,
+                9.876095,
+                9.999435,
+                10.067181,
+                9.999655,
+                12.068541,
+                11.157012,
+                11.197588,
+                10.339829,
+                10.134948,
+                9.963759,
+                9.898297,
+                10.008903,
+                9.933802,
+                9.933492,
+                9.800174,
+                9.778844
+              ],
+              "median_ms": 9.9487805,
+              "mean_ms": 10.1757886,
+              "stdev_ms": 0.5984624982163087,
+              "p95_ms": 11.197588,
+              "min_ms": 9.778844,
+              "max_ms": 12.068541
+            },
+            "current_point": {
+              "samples_ms": [
+                0.284791,
+                0.3168,
+                0.293667,
+                0.301632,
+                0.278449,
+                0.341806,
+                0.36466,
+                0.351405,
+                0.285422,
+                0.339463,
+                0.332199,
+                0.326218,
+                0.321258,
+                0.346506,
+                0.344743,
+                0.352067,
+                0.305639,
+                0.275103,
+                0.290701,
+                0.303035
+              ],
+              "median_ms": 0.319029,
+              "mean_ms": 0.3177782,
+              "stdev_ms": 0.02794692264689583,
+              "p95_ms": 0.352067,
+              "min_ms": 0.275103,
+              "max_ms": 0.36466
+            },
+            "all_versions": {
+              "samples_ms": [
+                8.576493,
+                8.427295,
+                8.43501,
+                8.442323,
+                8.584458,
+                8.474463,
+                8.629642,
+                8.551797,
+                9.821362,
+                10.064516,
+                9.483753,
+                9.289341,
+                8.753402,
+                8.598414,
+                8.612791,
+                8.527151,
+                8.597161,
+                8.504088,
+                8.474002,
+                8.449907
+              ],
+              "median_ms": 8.580475499999999,
+              "mean_ms": 8.76486845,
+              "stdev_ms": 0.4881432580002541,
+              "p95_ms": 9.821362,
+              "min_ms": 8.427295,
+              "max_ms": 10.064516
+            },
+            "initial_asof_scan": {
+              "samples_ms": [
+                13.837828,
+                13.609272,
+                13.522581,
+                13.493406,
+                13.572814,
+                13.539883,
+                15.466834,
+                13.831166,
+                15.250621,
+                15.137189,
+                14.982411,
+                14.409113,
+                14.174976,
+                13.84418,
+                13.794487,
+                13.697176,
+                13.985784,
+                13.675395,
+                13.674865,
+                13.603902
+              ],
+              "median_ms": 13.8128265,
+              "mean_ms": 14.05519415,
+              "stdev_ms": 0.6375808276586772,
+              "p95_ms": 15.250621,
+              "min_ms": 13.493406,
+              "max_ms": 15.466834
+            },
+            "initial_asof_point": {
+              "samples_ms": [
+                0.395257,
+                0.360973,
+                0.328653,
+                0.308916,
+                0.364149,
+                0.392521,
+                0.345624,
+                0.342879,
+                0.307413,
+                0.370971,
+                0.40757,
+                0.476698,
+                0.330736,
+                0.356535,
+                0.36521,
+                0.344673,
+                0.379917,
+                0.342348,
+                0.363077,
+                0.369479
+              ],
+              "median_ms": 0.362025,
+              "mean_ms": 0.36267995,
+              "stdev_ms": 0.03767753001245536,
+              "p95_ms": 0.40757,
+              "min_ms": 0.307413,
+              "max_ms": 0.476698
+            }
+          },
+          "storage_estimates": [
+            [
+              "wt_audit_2397fbb75ceb4f92_current",
+              29933568,
+              0
+            ]
+          ],
+          "allocated_bytes": 29933568,
+          "rollback_verified": true,
+          "delete_restore_verified": true,
+          "deletion_gap_verified": true,
+          "gap_checkpoint": "2026-12-06 18:31:12.421809",
+          "restored_checkpoint": "2026-12-06 18:31:12.425188"
+        },
+        "trigger": {
+          "model": "trigger",
+          "ddl": {
+            "wt_audit_0628111c4afd46e2_current": "CREATE TABLE `wt_audit_0628111c4afd46e2_current` (\n  `id` int(11) NOT NULL,\n  `val` int(11) NOT NULL,\n  `payload` varchar(256) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL,\n  `recorded_from` datetime(6) NOT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci",
+            "wt_audit_0628111c4afd46e2_history": "CREATE TABLE `wt_audit_0628111c4afd46e2_history` (\n  `id` int(11) NOT NULL,\n  `val` int(11) NOT NULL,\n  `payload` varchar(256) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL,\n  `recorded_from` datetime(6) NOT NULL,\n  `recorded_to` datetime(6) NOT NULL,\n  PRIMARY KEY (`id`,`recorded_from`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci",
+            "wt_audit_0628111c4afd46e2_update": "CREATE DEFINER=`wikitime_loader`@`%` TRIGGER `wt_audit_0628111c4afd46e2_update` BEFORE UPDATE ON `wt_audit_0628111c4afd46e2_current` FOR EACH ROW INSERT INTO `wt_audit_0628111c4afd46e2_history` (id,val,payload,recorded_from,recorded_to) VALUES (OLD.id,OLD.val,OLD.payload,OLD.recorded_from,NEW.recorded_from)",
+            "wt_audit_0628111c4afd46e2_delete": "CREATE DEFINER=`wikitime_loader`@`%` TRIGGER `wt_audit_0628111c4afd46e2_delete` BEFORE DELETE ON `wt_audit_0628111c4afd46e2_current` FOR EACH ROW INSERT INTO `wt_audit_0628111c4afd46e2_history` (id,val,payload,recorded_from,recorded_to) VALUES (OLD.id,OLD.val,OLD.payload,OLD.recorded_from,UTC_TIMESTAMP(6))"
+          },
+          "current": [
+            10000,
+            50000
+          ],
+          "all_versions": [
+            60000,
+            150000
+          ],
+          "historical_queries_supported": true,
+          "checkpoints": [
+            "2026-12-06 18:31:12.626311",
+            "2026-12-06 18:31:12.718129",
+            "2026-12-06 18:31:12.804950",
+            "2026-12-06 18:31:12.896959",
+            "2026-12-06 18:31:12.990003",
+            "2026-12-06 18:31:13.089836"
+          ],
+          "insert_ms": 168.6632,
+          "update_ms": {
+            "samples_ms": [
+              89.238082,
+              84.338766,
+              89.517127,
+              90.571443,
+              97.325452
+            ],
+            "median_ms": 89.517127,
+            "mean_ms": 90.19817400000001,
+            "stdev_ms": 4.654451772517948,
+            "p95_ms": 97.325452,
+            "min_ms": 84.338766,
+            "max_ms": 97.325452
+          },
+          "query_ms": {
+            "current_scan": {
+              "samples_ms": [
+                1.561611,
+                1.568013,
+                1.619849,
+                1.564977,
+                1.583722,
+                1.605292,
+                1.573102,
+                1.584473,
+                1.574174,
+                1.58266,
+                1.553907,
+                1.60398,
+                1.576047,
+                1.663722,
+                1.618998,
+                1.636621,
+                1.56099,
+                1.560209,
+                1.574975,
+                1.57696
+              ],
+              "median_ms": 1.5765034999999998,
+              "mean_ms": 1.5872141,
+              "stdev_ms": 0.028848041795989505,
+              "p95_ms": 1.636621,
+              "min_ms": 1.553907,
+              "max_ms": 1.663722
+            },
+            "current_point": {
+              "samples_ms": [
+                0.287366,
+                0.292786,
+                0.290171,
+                0.305079,
+                0.287325,
+                0.318493,
+                0.334773,
+                0.255506,
+                0.278279,
+                0.285402,
+                0.261338,
+                0.256819,
+                0.282597,
+                0.292465,
+                0.3116,
+                0.290351,
+                0.253523,
+                0.285312,
+                0.265765,
+                0.276926
+              ],
+              "median_ms": 0.2863635,
+              "mean_ms": 0.2855938,
+              "stdev_ms": 0.02125864203614738,
+              "p95_ms": 0.318493,
+              "min_ms": 0.253523,
+              "max_ms": 0.334773
+            },
+            "all_versions": {
+              "samples_ms": [
+                15.212146,
+                15.192027,
+                15.181398,
+                15.223316,
+                15.281424,
+                15.406487,
+                15.684445,
+                15.441953,
+                15.47791,
+                15.310799,
+                15.249245,
+                15.222424,
+                15.343369,
+                15.385298,
+                16.653342,
+                16.423142,
+                16.059304,
+                15.716355,
+                15.462151,
+                15.462271
+              ],
+              "median_ms": 15.3958925,
+              "mean_ms": 15.5194403,
+              "stdev_ms": 0.4104488125839679,
+              "p95_ms": 16.423142,
+              "min_ms": 15.181398,
+              "max_ms": 16.653342
+            },
+            "initial_asof_scan": {
+              "samples_ms": [
+                10.964487,
+                10.983634,
+                11.010754,
+                11.037624,
+                11.045168,
+                11.223641,
+                11.329508,
+                11.218621,
+                11.161725,
+                11.020863,
+                10.999784,
+                11.074522,
+                11.047482,
+                12.71451,
+                12.628349,
+                11.992062,
+                11.693917,
+                11.365124,
+                11.257414,
+                11.205808
+              ],
+              "median_ms": 11.1837665,
+              "mean_ms": 11.34874985,
+              "stdev_ms": 0.5187060214182044,
+              "p95_ms": 12.628349,
+              "min_ms": 10.964487,
+              "max_ms": 12.71451
+            },
+            "initial_asof_point": {
+              "samples_ms": [
+                0.399805,
+                0.367635,
+                0.376021,
+                0.377925,
+                0.369769,
+                0.392822,
+                0.384287,
+                0.425293,
+                0.400877,
+                0.436333,
+                0.386851,
+                0.39188,
+                0.371893,
+                0.521582,
+                0.382343,
+                0.392461,
+                0.448446,
+                0.353218,
+                0.409343,
+                0.433969
+              ],
+              "median_ms": 0.3921705,
+              "mean_ms": 0.40113765,
+              "stdev_ms": 0.037845426366617314,
+              "p95_ms": 0.448446,
+              "min_ms": 0.353218,
+              "max_ms": 0.521582
+            }
+          },
+          "storage_estimates": [
+            [
+              "wt_audit_0628111c4afd46e2_history",
+              26787840,
+              0
+            ],
+            [
+              "wt_audit_0628111c4afd46e2_current",
+              3686400,
+              0
+            ]
+          ],
+          "allocated_bytes": 30474240,
+          "rollback_verified": true,
+          "delete_restore_verified": true,
+          "deletion_gap_verified": true,
+          "gap_checkpoint": "2026-12-06 18:31:13.941480",
+          "restored_checkpoint": "2026-12-06 18:31:13.945011"
+        },
+        "ordinary": {
+          "model": "ordinary",
+          "ddl": {
+            "wt_audit_37a32e337afc4c86_current": "CREATE TABLE `wt_audit_37a32e337afc4c86_current` (\n  `id` int(11) NOT NULL,\n  `val` int(11) NOT NULL,\n  `payload` varchar(256) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci"
+          },
+          "current": [
+            10000,
+            50000
+          ],
+          "all_versions": [
+            10000,
+            50000
+          ],
+          "historical_queries_supported": false,
+          "checkpoints": [
+            "2026-12-06 18:31:14.091672",
+            "2026-12-06 18:31:14.112061",
+            "2026-12-06 18:31:14.132208",
+            "2026-12-06 18:31:14.152397",
+            "2026-12-06 18:31:14.172763",
+            "2026-12-06 18:31:14.192868"
+          ],
+          "insert_ms": 119.319248,
+          "update_ms": {
+            "samples_ms": [
+              17.770233,
+              17.699612,
+              17.743363,
+              17.822841,
+              17.615726
+            ],
+            "median_ms": 17.743363,
+            "mean_ms": 17.730355,
+            "stdev_ms": 0.07809939633889709,
+            "p95_ms": 17.822841,
+            "min_ms": 17.615726,
+            "max_ms": 17.822841
+          },
+          "query_ms": {
+            "current_scan": {
+              "samples_ms": [
+                1.568523,
+                1.565378,
+                1.556641,
+                1.553115,
+                1.585225,
+                1.554868,
+                1.543557,
+                2.992468,
+                2.801091,
+                2.191725,
+                2.052609,
+                1.646089,
+                1.616573,
+                1.618978,
+                1.997624,
+                2.050452,
+                1.649414,
+                2.4732,
+                3.037722,
+                3.241627
+              ],
+              "median_ms": 1.6477515,
+              "mean_ms": 2.01484395,
+              "stdev_ms": 0.5802473774547392,
+              "p95_ms": 3.037722,
+              "min_ms": 1.543557,
+              "max_ms": 3.241627
+            },
+            "current_point": {
+              "samples_ms": [
+                0.263651,
+                0.263761,
+                0.278339,
+                0.260065,
+                0.274802,
+                0.258742,
+                0.311411,
+                0.365511,
+                0.36469,
+                0.334844,
+                0.330374,
+                0.296653,
+                0.30583,
+                0.341997,
+                0.322631,
+                0.339102,
+                0.374831,
+                0.420053,
+                0.366033,
+                0.345274
+              ],
+              "median_ms": 0.32650250000000003,
+              "mean_ms": 0.3209297,
+              "stdev_ms": 0.04547444439416379,
+              "p95_ms": 0.374831,
+              "min_ms": 0.258742,
+              "max_ms": 0.420053
+            }
+          },
+          "storage_estimates": [
+            [
+              "wt_audit_37a32e337afc4c86_current",
+              3686400,
+              0
+            ]
+          ],
+          "allocated_bytes": 3686400,
+          "rollback_verified": true,
+          "delete_restore_verified": true,
+          "deletion_gap_verified": null,
+          "gap_checkpoint": "2026-12-06 18:31:14.267148",
+          "restored_checkpoint": "2026-12-06 18:31:14.270754"
+        },
+        "manual": {
+          "model": "manual",
+          "ddl": {
+            "wt_audit_f2413d466e2b48fc_current": "CREATE TABLE `wt_audit_f2413d466e2b48fc_current` (\n  `id` int(11) NOT NULL,\n  `val` int(11) NOT NULL,\n  `payload` varchar(256) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL,\n  `recorded_from` datetime(6) NOT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci",
+            "wt_audit_f2413d466e2b48fc_history": "CREATE TABLE `wt_audit_f2413d466e2b48fc_history` (\n  `id` int(11) NOT NULL,\n  `val` int(11) NOT NULL,\n  `payload` varchar(256) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL,\n  `recorded_from` datetime(6) NOT NULL,\n  `recorded_to` datetime(6) NOT NULL,\n  PRIMARY KEY (`id`,`recorded_from`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci"
+          },
+          "current": [
+            10000,
+            50000
+          ],
+          "all_versions": [
+            60000,
+            150000
+          ],
+          "historical_queries_supported": true,
+          "checkpoints": [
+            "2026-12-06 18:31:14.447832",
+            "2026-12-06 18:31:14.501673",
+            "2026-12-06 18:31:14.551205",
+            "2026-12-06 18:31:14.605309",
+            "2026-12-06 18:31:14.662362",
+            "2026-12-06 18:31:14.718876"
+          ],
+          "insert_ms": 164.633503,
+          "update_ms": {
+            "samples_ms": [
+              51.238978,
+              47.079715,
+              51.652489,
+              54.520485,
+              53.991659
+            ],
+            "median_ms": 51.652489,
+            "mean_ms": 51.6966652,
+            "stdev_ms": 2.9482457947006724,
+            "p95_ms": 54.520485,
+            "min_ms": 47.079715,
+            "max_ms": 54.520485
+          },
+          "query_ms": {
+            "current_scan": {
+              "samples_ms": [
+                1.585054,
+                1.686143,
+                1.664052,
+                1.633836,
+                1.602517,
+                1.576509,
+                1.630218,
+                1.591556,
+                1.610652,
+                1.596596,
+                1.608058,
+                1.652491,
+                1.582249,
+                1.608138,
+                1.579774,
+                1.604742,
+                1.597788,
+                1.592118,
+                1.605642,
+                1.595384
+              ],
+              "median_ms": 1.6036294999999998,
+              "mean_ms": 1.61017585,
+              "stdev_ms": 0.02923724685410539,
+              "p95_ms": 1.664052,
+              "min_ms": 1.576509,
+              "max_ms": 1.686143
+            },
+            "current_point": {
+              "samples_ms": [
+                0.318624,
+                0.316209,
+                0.301742,
+                0.349011,
+                0.294779,
+                0.287816,
+                0.304607,
+                0.304627,
+                0.302684,
+                0.364931,
+                0.295671,
+                0.306401,
+                0.332279,
+                0.319085,
+                0.326639,
+                0.326499,
+                0.296743,
+                0.307022,
+                0.322331,
+                0.313484
+              ],
+              "median_ms": 0.310253,
+              "mean_ms": 0.3145592,
+              "stdev_ms": 0.018966727544501936,
+              "p95_ms": 0.349011,
+              "min_ms": 0.287816,
+              "max_ms": 0.364931
+            },
+            "all_versions": {
+              "samples_ms": [
+                15.125593,
+                16.142399,
+                15.956452,
+                16.440905,
+                16.423944,
+                15.96074,
+                16.017847,
+                15.73002,
+                15.567097,
+                15.320818,
+                15.945422,
+                15.814818,
+                15.612922,
+                15.411336,
+                15.199341,
+                15.170868,
+                15.336647,
+                15.373456,
+                15.304367,
+                15.234146
+              ],
+              "median_ms": 15.5900095,
+              "mean_ms": 15.6544569,
+              "stdev_ms": 0.4143162756148471,
+              "p95_ms": 16.423944,
+              "min_ms": 15.125593,
+              "max_ms": 16.440905
+            },
+            "initial_asof_scan": {
+              "samples_ms": [
+                10.893625,
+                11.386801,
+                11.86161,
+                12.607881,
+                12.342526,
+                12.024253,
+                11.836503,
+                11.457015,
+                11.263616,
+                11.186932,
+                11.633535,
+                11.779526,
+                11.351038,
+                11.2235,
+                11.108155,
+                11.161996,
+                11.317966,
+                11.211197,
+                11.258296,
+                11.081105
+              ],
+              "median_ms": 11.334502,
+              "mean_ms": 11.4993538,
+              "stdev_ms": 0.4475168642508406,
+              "p95_ms": 12.342526,
+              "min_ms": 10.893625,
+              "max_ms": 12.607881
+            },
+            "initial_asof_point": {
+              "samples_ms": [
+                0.417739,
+                0.446453,
+                0.44499,
+                0.472631,
+                0.451261,
+                0.401178,
+                0.411938,
+                0.400947,
+                0.430622,
+                0.406778,
+                0.438898,
+                0.487008,
+                0.440801,
+                0.398042,
+                0.396069,
+                0.409524,
+                0.426154,
+                0.389707,
+                0.403673,
+                0.400927
+              ],
+              "median_ms": 0.4148385,
+              "mean_ms": 0.423767,
+              "stdev_ms": 0.02704103843186656,
+              "p95_ms": 0.472631,
+              "min_ms": 0.389707,
+              "max_ms": 0.487008
+            }
+          },
+          "storage_estimates": [
+            [
+              "wt_audit_f2413d466e2b48fc_history",
+              26787840,
+              0
+            ],
+            [
+              "wt_audit_f2413d466e2b48fc_current",
+              3686400,
+              0
+            ]
+          ],
+          "allocated_bytes": 30474240,
+          "rollback_verified": true,
+          "delete_restore_verified": true,
+          "deletion_gap_verified": true,
+          "gap_checkpoint": "2026-12-06 18:31:15.577868",
+          "restored_checkpoint": "2026-12-06 18:31:15.581762"
+        }
+      }
+    }
+  ],
+  "protocol": "Single writer; equivalent full-table increments in one transaction; manual archival uses separate SQL statements; triggers archive per row; native uses engine-managed system time. Historical checkpoints are sampled after each commit; not a test of transaction-precise timestamps. Storage figures are engine allocation estimates. Ordinary retains no history.",
+  "server_version": "11.8.10-MariaDB-ubu2404",
+  "innodb_buffer_pool_bytes": 134217728,
+  "source_counts_before": [
+    6,
+    72
+  ],
+  "source_counts_after": [
+    6,
+    72
+  ],
+  "scratch_cleanup_completed": true,
+  "utc": "2026-12-06T18:31:15.604938+00:00"
+}

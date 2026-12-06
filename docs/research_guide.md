@@ -95,7 +95,7 @@ Enter the private loader password. Expected final counts: half-open 1, closed 4,
 | Archived evidence regeneration | Nine report generators reproduce committed results; the original benchmark plot script also regenerates its figures from stored samples | A new execution of the full benchmark |
 | Live research smoke runs | Six research families execute on independent Ubuntu CI jobs, with scratch cleanup and application regression checks | Reproduction of all full-scale timings, or production reliability |
 
-In addition to these three levels, the [selected full-size replication workflow](../.github/workflows/research-replication.yml) repeats eight published workload configurations on independent Linux runners. It uploads raw JSON and environment details. The standard verification workflow includes a separate standalone-probe step for native interval splitting, overlap, transaction lifecycle and retention/backup restoration. Consult the corresponding run logs for results; a workflow definition alone does not establish a successful execution.
+In addition to these three levels, the [selected full-size replication workflow](../.github/workflows/research-replication.yml) repeats eight published workload configurations on independent Linux runners. [Run 1](https://github.com/nooor360/wikitime-mariadb-2026/actions/runs/47685632205) passed all eight jobs. The [independent replication report](../results/linux_replication_2026-12-06.md) compares original and new observations, links the archived JSON and environment records, and explains the limits of cross-machine timing comparisons. The standard verification workflow includes a separate standalone-probe step for native interval splitting, overlap, transaction lifecycle and retention/backup restoration. Consult the corresponding run logs for results; a workflow definition alone does not establish a successful execution.
 
 Offline regeneration from the repository root (no database required by the generators):
 
@@ -104,6 +104,7 @@ for script in scripts/report_*.py; do
   python "$script" || exit 1
 done
 python scripts/plot_temporal_benchmark.py
+python scripts/verify_linux_replication.py
 git diff --exit-code
 ```
 

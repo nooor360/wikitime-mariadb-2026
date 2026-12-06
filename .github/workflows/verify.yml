@@ -39,6 +39,7 @@ jobs:
             .venv/bin/python "$script"
           done
           .venv/bin/python scripts/plot_temporal_benchmark.py
+          .venv/bin/python scripts/verify_linux_replication.py
           git diff --exit-code --stat
           if [ -n "$(git status --porcelain)" ]; then
             git status --short

@@ -1,0 +1,720 @@
+{
+  "synthetic": true,
+  "trials": 3,
+  "port": 3307,
+  "python": "3.13.18",
+  "cases": [
+    {
+      "trial": 1,
+      "mode": "preflight_only",
+      "article_id": 10,
+      "preflight_counts": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          "2020-01-01",
+          "2020-04-01"
+        ],
+        [
+          "2020-03-01",
+          "2020-06-01"
+        ]
+      ],
+      "overlap_pairs": 1
+    },
+    {
+      "trial": 1,
+      "mode": "native",
+      "article_id": 11,
+      "writer_a": "commit",
+      "writer_b_while_a_open": {
+        "outcome": "sql_rejected",
+        "stage": "insert",
+        "code": 1205,
+        "message": "Lock wait timeout exceeded; try restarting transaction",
+        "elapsed_ms": 2001.277440999985
+      },
+      "writer_b_retry": {
+        "outcome": "sql_rejected",
+        "stage": "insert",
+        "code": 1062,
+        "message": "Duplicate entry '11-2020-06-01-2020-03-01' for key 'no_overlap'",
+        "elapsed_ms": 0.952356999988524
+      },
+      "rows_before_controls": [
+        [
+          "2020-01-01",
+          "2020-04-01"
+        ]
+      ],
+      "overlap_pairs": 0,
+      "adjacent_control": {
+        "outcome": "committed",
+        "stage": "commit",
+        "elapsed_ms": 1.2450790000002598
+      },
+      "different_key_control": {
+        "outcome": "committed",
+        "stage": "commit",
+        "elapsed_ms": 0.8088600000064616
+      },
+      "final_rows": [
+        [
+          "2020-01-01",
+          "2020-04-01"
+        ],
+        [
+          "2020-04-01",
+          "2020-07-01"
+        ]
+      ],
+      "different_key_rows": [
+        [
+          "2020-03-01",
+          "2020-06-01"
+        ]
+      ]
+    },
+    {
+      "trial": 1,
+      "mode": "native",
+      "article_id": 12,
+      "writer_a": "rollback",
+      "writer_b_while_a_open": {
+        "outcome": "sql_rejected",
+        "stage": "insert",
+        "code": 1205,
+        "message": "Lock wait timeout exceeded; try restarting transaction",
+        "elapsed_ms": 2001.2773149999816
+      },
+      "writer_b_retry": {
+        "outcome": "committed",
+        "stage": "commit",
+        "elapsed_ms": 0.8971400000064023
+      },
+      "rows_before_controls": [
+        [
+          "2020-03-01",
+          "2020-06-01"
+        ]
+      ],
+      "overlap_pairs": 0,
+      "adjacent_control": {
+        "outcome": "committed",
+        "stage": "commit",
+        "elapsed_ms": 0.8341130000246721
+      },
+      "different_key_control": {
+        "outcome": "committed",
+        "stage": "commit",
+        "elapsed_ms": 0.8314670000117985
+      },
+      "final_rows": [
+        [
+          "2020-03-01",
+          "2020-06-01"
+        ],
+        [
+          "2020-06-01",
+          "2020-07-01"
+        ]
+      ],
+      "different_key_rows": [
+        [
+          "2020-03-01",
+          "2020-06-01"
+        ]
+      ]
+    },
+    {
+      "trial": 1,
+      "mode": "key_lock",
+      "article_id": 13,
+      "writer_a": "commit",
+      "writer_b_while_a_open": {
+        "outcome": "sql_rejected",
+        "stage": "logical_key_lock",
+        "code": 1205,
+        "message": "Lock wait timeout exceeded; try restarting transaction",
+        "elapsed_ms": 2001.2764099999742
+      },
+      "writer_b_retry": {
+        "outcome": "application_rejected",
+        "stage": "overlap_check",
+        "elapsed_ms": 1.003628000006529
+      },
+      "rows_before_controls": [
+        [
+          "2020-01-01",
+          "2020-04-01"
+        ]
+      ],
+      "overlap_pairs": 0,
+      "adjacent_control": {
+        "outcome": "committed",
+        "stage": "commit",
+        "elapsed_ms": 1.8469769999853725
+      },
+      "different_key_control": {
+        "outcome": "committed",
+        "stage": "commit",
+        "elapsed_ms": 1.53304200000548
+      },
+      "final_rows": [
+        [
+          "2020-01-01",
+          "2020-04-01"
+        ],
+        [
+          "2020-04-01",
+          "2020-07-01"
+        ]
+      ],
+      "different_key_rows": [
+        [
+          "2020-03-01",
+          "2020-06-01"
+        ]
+      ]
+    },
+    {
+      "trial": 1,
+      "mode": "key_lock",
+      "article_id": 14,
+      "writer_a": "rollback",
+      "writer_b_while_a_open": {
+        "outcome": "sql_rejected",
+        "stage": "logical_key_lock",
+        "code": 1205,
+        "message": "Lock wait timeout exceeded; try restarting transaction",
+        "elapsed_ms": 2001.2737400000162
+      },
+      "writer_b_retry": {
+        "outcome": "committed",
+        "stage": "commit",
+        "elapsed_ms": 1.7805089999853863
+      },
+      "rows_before_controls": [
+        [
+          "2020-03-01",
+          "2020-06-01"
+        ]
+      ],
+      "overlap_pairs": 0,
+      "adjacent_control": {
+        "outcome": "committed",
+        "stage": "commit",
+        "elapsed_ms": 1.6107939999869814
+      },
+      "different_key_control": {
+        "outcome": "committed",
+        "stage": "commit",
+        "elapsed_ms": 1.5765800000053787
+      },
+      "final_rows": [
+        [
+          "2020-03-01",
+          "2020-06-01"
+        ],
+        [
+          "2020-06-01",
+          "2020-07-01"
+        ]
+      ],
+      "different_key_rows": [
+        [
+          "2020-03-01",
+          "2020-06-01"
+        ]
+      ]
+    },
+    {
+      "trial": 2,
+      "mode": "preflight_only",
+      "article_id": 20,
+      "preflight_counts": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          "2020-01-01",
+          "2020-04-01"
+        ],
+        [
+          "2020-03-01",
+          "2020-06-01"
+        ]
+      ],
+      "overlap_pairs": 1
+    },
+    {
+      "trial": 2,
+      "mode": "native",
+      "article_id": 21,
+      "writer_a": "commit",
+      "writer_b_while_a_open": {
+        "outcome": "sql_rejected",
+        "stage": "insert",
+        "code": 1205,
+        "message": "Lock wait timeout exceeded; try restarting transaction",
+        "elapsed_ms": 2001.7731779999792
+      },
+      "writer_b_retry": {
+        "outcome": "sql_rejected",
+        "stage": "insert",
+        "code": 1062,
+        "message": "Duplicate entry '21-2020-06-01-2020-03-01' for key 'no_overlap'",
+        "elapsed_ms": 0.9204710000005889
+      },
+      "rows_before_controls": [
+        [
+          "2020-01-01",
+          "2020-04-01"
+        ]
+      ],
+      "overlap_pairs": 0,
+      "adjacent_control": {
+        "outcome": "committed",
+        "stage": "commit",
+        "elapsed_ms": 1.3089729999933297
+      },
+      "different_key_control": {
+        "outcome": "committed",
+        "stage": "commit",
+        "elapsed_ms": 0.9579199999905086
+      },
+      "final_rows": [
+        [
+          "2020-01-01",
+          "2020-04-01"
+        ],
+        [
+          "2020-04-01",
+          "2020-07-01"
+        ]
+      ],
+      "different_key_rows": [
+        [
+          "2020-03-01",
+          "2020-06-01"
+        ]
+      ]
+    },
+    {
+      "trial": 2,
+      "mode": "native",
+      "article_id": 22,
+      "writer_a": "rollback",
+      "writer_b_while_a_open": {
+        "outcome": "sql_rejected",
+        "stage": "insert",
+        "code": 1205,
+        "message": "Lock wait timeout exceeded; try restarting transaction",
+        "elapsed_ms": 2001.212608000003
+      },
+      "writer_b_retry": {
+        "outcome": "committed",
+        "stage": "commit",
+        "elapsed_ms": 1.2405059999878176
+      },
+      "rows_before_controls": [
+        [
+          "2020-03-01",
+          "2020-06-01"
+        ]
+      ],
+      "overlap_pairs": 0,
+      "adjacent_control": {
+        "outcome": "committed",
+        "stage": "commit",
+        "elapsed_ms": 0.9585819999813339
+      },
+      "different_key_control": {
+        "outcome": "committed",
+        "stage": "commit",
+        "elapsed_ms": 0.9441050000020823
+      },
+      "final_rows": [
+        [
+          "2020-03-01",
+          "2020-06-01"
+        ],
+        [
+          "2020-06-01",
+          "2020-07-01"
+        ]
+      ],
+      "different_key_rows": [
+        [
+          "2020-03-01",
+          "2020-06-01"
+        ]
+      ]
+    },
+    {
+      "trial": 2,
+      "mode": "key_lock",
+      "article_id": 23,
+      "writer_a": "commit",
+      "writer_b_while_a_open": {
+        "outcome": "sql_rejected",
+        "stage": "logical_key_lock",
+        "code": 1205,
+        "message": "Lock wait timeout exceeded; try restarting transaction",
+        "elapsed_ms": 2001.220786999994
+      },
+      "writer_b_retry": {
+        "outcome": "application_rejected",
+        "stage": "overlap_check",
+        "elapsed_ms": 1.0745490000090285
+      },
+      "rows_before_controls": [
+        [
+          "2020-01-01",
+          "2020-04-01"
+        ]
+      ],
+      "overlap_pairs": 0,
+      "adjacent_control": {
+        "outcome": "committed",
+        "stage": "commit",
+        "elapsed_ms": 1.5600430000120014
+      },
+      "different_key_control": {
+        "outcome": "committed",
+        "stage": "commit",
+        "elapsed_ms": 1.562137000007624
+      },
+      "final_rows": [
+        [
+          "2020-01-01",
+          "2020-04-01"
+        ],
+        [
+          "2020-04-01",
+          "2020-07-01"
+        ]
+      ],
+      "different_key_rows": [
+        [
+          "2020-03-01",
+          "2020-06-01"
+        ]
+      ]
+    },
+    {
+      "trial": 2,
+      "mode": "key_lock",
+      "article_id": 24,
+      "writer_a": "rollback",
+      "writer_b_while_a_open": {
+        "outcome": "sql_rejected",
+        "stage": "logical_key_lock",
+        "code": 1205,
+        "message": "Lock wait timeout exceeded; try restarting transaction",
+        "elapsed_ms": 2001.268232000001
+      },
+      "writer_b_retry": {
+        "outcome": "committed",
+        "stage": "commit",
+        "elapsed_ms": 2.026465000000144
+      },
+      "rows_before_controls": [
+        [
+          "2020-03-01",
+          "2020-06-01"
+        ]
+      ],
+      "overlap_pairs": 0,
+      "adjacent_control": {
+        "outcome": "committed",
+        "stage": "commit",
+        "elapsed_ms": 1.439304999991009
+      },
+      "different_key_control": {
+        "outcome": "committed",
+        "stage": "commit",
+        "elapsed_ms": 1.3574519999792756
+      },
+      "final_rows": [
+        [
+          "2020-03-01",
+          "2020-06-01"
+        ],
+        [
+          "2020-06-01",
+          "2020-07-01"
+        ]
+      ],
+      "different_key_rows": [
+        [
+          "2020-03-01",
+          "2020-06-01"
+        ]
+      ]
+    },
+    {
+      "trial": 3,
+      "mode": "preflight_only",
+      "article_id": 30,
+      "preflight_counts": [
+        0,
+        0
+      ],
+      "rows": [
+        [
+          "2020-01-01",
+          "2020-04-01"
+        ],
+        [
+          "2020-03-01",
+          "2020-06-01"
+        ]
+      ],
+      "overlap_pairs": 1
+    },
+    {
+      "trial": 3,
+      "mode": "native",
+      "article_id": 31,
+      "writer_a": "commit",
+      "writer_b_while_a_open": {
+        "outcome": "sql_rejected",
+        "stage": "insert",
+        "code": 1205,
+        "message": "Lock wait timeout exceeded; try restarting transaction",
+        "elapsed_ms": 2001.2353410000117
+      },
+      "writer_b_retry": {
+        "outcome": "sql_rejected",
+        "stage": "insert",
+        "code": 1062,
+        "message": "Duplicate entry '31-2020-06-01-2020-03-01' for key 'no_overlap'",
+        "elapsed_ms": 0.8334180000133529
+      },
+      "rows_before_controls": [
+        [
+          "2020-01-01",
+          "2020-04-01"
+        ]
+      ],
+      "overlap_pairs": 0,
+      "adjacent_control": {
+        "outcome": "committed",
+        "stage": "commit",
+        "elapsed_ms": 1.1148709999986295
+      },
+      "different_key_control": {
+        "outcome": "committed",
+        "stage": "commit",
+        "elapsed_ms": 0.8181999999976597
+      },
+      "final_rows": [
+        [
+          "2020-01-01",
+          "2020-04-01"
+        ],
+        [
+          "2020-04-01",
+          "2020-07-01"
+        ]
+      ],
+      "different_key_rows": [
+        [
+          "2020-03-01",
+          "2020-06-01"
+        ]
+      ]
+    },
+    {
+      "trial": 3,
+      "mode": "native",
+      "article_id": 32,
+      "writer_a": "rollback",
+      "writer_b_while_a_open": {
+        "outcome": "sql_rejected",
+        "stage": "insert",
+        "code": 1205,
+        "message": "Lock wait timeout exceeded; try restarting transaction",
+        "elapsed_ms": 2001.45307599999
+      },
+      "writer_b_retry": {
+        "outcome": "committed",
+        "stage": "commit",
+        "elapsed_ms": 0.9418090000110624
+      },
+      "rows_before_controls": [
+        [
+          "2020-03-01",
+          "2020-06-01"
+        ]
+      ],
+      "overlap_pairs": 0,
+      "adjacent_control": {
+        "outcome": "committed",
+        "stage": "commit",
+        "elapsed_ms": 0.8785219999936089
+      },
+      "different_key_control": {
+        "outcome": "committed",
+        "stage": "commit",
+        "elapsed_ms": 0.8288800000002539
+      },
+      "final_rows": [
+        [
+          "2020-03-01",
+          "2020-06-01"
+        ],
+        [
+          "2020-06-01",
+          "2020-07-01"
+        ]
+      ],
+      "different_key_rows": [
+        [
+          "2020-03-01",
+          "2020-06-01"
+        ]
+      ]
+    },
+    {
+      "trial": 3,
+      "mode": "key_lock",
+      "article_id": 33,
+      "writer_a": "commit",
+      "writer_b_while_a_open": {
+        "outcome": "sql_rejected",
+        "stage": "logical_key_lock",
+        "code": 1205,
+        "message": "Lock wait timeout exceeded; try restarting transaction",
+        "elapsed_ms": 2001.2613090000002
+      },
+      "writer_b_retry": {
+        "outcome": "application_rejected",
+        "stage": "overlap_check",
+        "elapsed_ms": 0.9701630000051864
+      },
+      "rows_before_controls": [
+        [
+          "2020-01-01",
+          "2020-04-01"
+        ]
+      ],
+      "overlap_pairs": 0,
+      "adjacent_control": {
+        "outcome": "committed",
+        "stage": "commit",
+        "elapsed_ms": 1.4382720000014615
+      },
+      "different_key_control": {
+        "outcome": "committed",
+        "stage": "commit",
+        "elapsed_ms": 1.3529739999853518
+      },
+      "final_rows": [
+        [
+          "2020-01-01",
+          "2020-04-01"
+        ],
+        [
+          "2020-04-01",
+          "2020-07-01"
+        ]
+      ],
+      "different_key_rows": [
+        [
+          "2020-03-01",
+          "2020-06-01"
+        ]
+      ]
+    },
+    {
+      "trial": 3,
+      "mode": "key_lock",
+      "article_id": 34,
+      "writer_a": "rollback",
+      "writer_b_while_a_open": {
+        "outcome": "sql_rejected",
+        "stage": "logical_key_lock",
+        "code": 1205,
+        "message": "Lock wait timeout exceeded; try restarting transaction",
+        "elapsed_ms": 2001.2430679999795
+      },
+      "writer_b_retry": {
+        "outcome": "committed",
+        "stage": "commit",
+        "elapsed_ms": 1.5091820000066036
+      },
+      "rows_before_controls": [
+        [
+          "2020-03-01",
+          "2020-06-01"
+        ]
+      ],
+      "overlap_pairs": 0,
+      "adjacent_control": {
+        "outcome": "committed",
+        "stage": "commit",
+        "elapsed_ms": 1.784963000005746
+      },
+      "different_key_control": {
+        "outcome": "committed",
+        "stage": "commit",
+        "elapsed_ms": 1.3599159999841959
+      },
+      "final_rows": [
+        [
+          "2020-03-01",
+          "2020-06-01"
+        ],
+        [
+          "2020-06-01",
+          "2020-07-01"
+        ]
+      ],
+      "different_key_rows": [
+        [
+          "2020-03-01",
+          "2020-06-01"
+        ]
+      ]
+    }
+  ],
+  "period_a": [
+    "2020-01-01",
+    "2020-04-01"
+  ],
+  "period_b": [
+    "2020-03-01",
+    "2020-06-01"
+  ],
+  "protocol": "READ COMMITTED; A held open during bounded B attempt; B rolls back failures and retries in a fresh transaction; positive controls are sequential, not a throughput test.",
+  "sessions": [
+    [
+      101,
+      "wikitimeportionresearch",
+      "11.8.10-MariaDB-ubu2404",
+      "READ-COMMITTED",
+      2,
+      "DEFAULT"
+    ],
+    [
+      102,
+      "wikitimeportionresearch",
+      "11.8.10-MariaDB-ubu2404",
+      "READ-COMMITTED",
+      2,
+      "DEFAULT"
+    ]
+  ],
+  "ddl": {
+    "plain": "CREATE TABLE `wt_concurrent_fede596af7924eb9_plain` (\n  `id` int(11) NOT NULL AUTO_INCREMENT,\n  `article_id` int(11) NOT NULL,\n  `valid_from` date NOT NULL,\n  `valid_to` date NOT NULL,\n  PERIOD FOR `validity` (`valid_from`, `valid_to`),\n  PRIMARY KEY (`id`),\n  KEY `article_idx` (`article_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci",
+    "native": "CREATE TABLE `wt_concurrent_fede596af7924eb9_native` (\n  `id` int(11) NOT NULL AUTO_INCREMENT,\n  `article_id` int(11) NOT NULL,\n  `valid_from` date NOT NULL,\n  `valid_to` date NOT NULL,\n  PERIOD FOR `validity` (`valid_from`, `valid_to`),\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `no_overlap` (`article_id`,`validity` WITHOUT OVERLAPS)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci",
+    "locks": "CREATE TABLE `wt_concurrent_fede596af7924eb9_keys` (\n  `article_id` int(11) NOT NULL,\n  PRIMARY KEY (`article_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci"
+  },
+  "utc": "2026-12-06T18:31:19.645894+00:00",
+  "scratch_cleanup_completed": true
+}
