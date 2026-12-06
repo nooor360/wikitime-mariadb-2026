@@ -275,7 +275,7 @@ The bootstrap creates missing schema, loads the committed Wikipedia JSON snapsho
 python -m unittest discover -s tests -v
 ```
 
-Expected with the expanded suite: **`Ran 39 tests`** followed by **`OK`**. The integration and application tests require a healthy running MariaDB container and configured `.env`.
+Expected with the expanded suite: **`Ran 61 tests`** followed by **`OK`**. The integration and application tests require a healthy running MariaDB container and configured `.env`.
 
 ### E. Launch the interactive time machine
 
@@ -701,7 +701,7 @@ all tests completed successfully.
 
 ### Current test suite
 
-The suite contains **39 automated checks**: 4 snapshot tests, 11 MariaDB integration tests, 7 database-backed Streamlit tests and 17 isolated Streamlit edge-case tests.
+The suite contains **61 automated checks**: 4 snapshot tests, 11 MariaDB integration tests, 7 database-backed Streamlit tests, 17 isolated Streamlit edge-case tests and 22 isolated setup/import tests.
 
 - [`tests/test_snapshot.py`](tests/test_snapshot.py): exactly six articles and 72 unique, complete, ordered revisions, with positive-duration validity periods.
 - [`tests/test_mariadb_integration.py`](tests/test_mariadb_integration.py): MariaDB versioning and schema exist; database rows match the pinned JSON; validity intervals are contiguous/nonoverlapping; start/end boundaries; two correction viewpoints; source metadata preserved; no lab match outside the revision interval; native interval splitting, four system versions, validity boundaries and inclusive/exclusive system-time ranges.
@@ -709,6 +709,8 @@ The suite contains **39 automated checks**: 4 snapshot tests, 11 MariaDB integra
 - [`tests/test_workspace.py`](tests/test_workspace.py): historical revision changes, shared selection across workspace pages, independent navigation when a lookup has no match, correction-lab boundaries plus SQL viewpoint switching, native interval history/date selection, revision differences, identical/reversed selections and article switching. These are Streamlit `AppTest` checks against the real database, not browser pixel or responsive-layout tests.
 
 - [`tests/test_workspace_edge_cases.py`](tests/test_workspace_edge_cases.py): mocked database responses exercise missing credentials, connection/query failures, empty results, date clamping, incomplete correction history and large-content fallbacks. These complement the real-database checks.
+
+- [`tests/test_setup_and_loader.py`](tests/test_setup_and_loader.py): UTC normalization and rejection of timezone-free timestamps, ordered validity intervals, duplicate imports, rollback and connection cleanup, bootstrap safeguards, private credential-file creation and setup failure handling. These use mocked database and subprocess calls; actual transaction behavior is covered separately by live database experiments.
 
 The [GitHub Actions workflow](.github/workflows/verify.yml) runs the same one-command setup in check mode on a clean Ubuntu runner, bootstraps twice and executes the suite. The first independent CI run succeeded on December 3, 2026. See the [successful verification run](https://github.com/nooor360/wikitime-mariadb-2026/actions/runs/47171833647) for the complete execution logs.
 

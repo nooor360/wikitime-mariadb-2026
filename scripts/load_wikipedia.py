@@ -32,6 +32,9 @@ def parse_timestamp(value):
         value.replace("Z", "+00:00")
     )
 
+    if parsed.utcoffset() is None:
+        raise ValueError("Wikipedia timestamp must include a timezone")
+
     return parsed.astimezone(timezone.utc).replace(
         tzinfo=None
     )

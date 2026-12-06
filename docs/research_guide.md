@@ -90,7 +90,7 @@ Enter the private loader password. Expected final counts: half-open 1, closed 4,
 
 | Level | What it establishes | What it does not establish |
 | --- | --- | --- |
-| Application regression suite | 39 snapshot, database and Streamlit checks (including 17 isolated edge-case tests); fresh setup and repeat bootstrap | Production reliability or all possible UI behavior |
+| Application regression suite | 61 snapshot, database, Streamlit and setup/import checks (including 17 isolated UI edge-case tests and 22 isolated setup/import tests); fresh setup and repeat bootstrap | Production reliability or all possible UI behavior |
 | Archived evidence regeneration | Nine report generators reproduce committed results; the original benchmark plot script also regenerates its figures from stored samples | A new execution of the full benchmark |
 | Live research smoke runs | Six research families execute on independent Ubuntu CI jobs, with scratch cleanup and application regression checks | Reproduction of all full-scale timings, or CI execution of every manual SQL and backup experiment |
 
