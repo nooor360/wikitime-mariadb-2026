@@ -661,6 +661,10 @@ The [transaction lifecycle experiment](results/transaction_lifecycle_2026-12-05.
 
 The [retention and backup experiment](results/retention_backup_2026-12-05.md) compares ordinary and history-aware logical backups of three synthetic versions. The ordinary restore retained one current version with a new system start; the history-aware restore retained all three exact versions and timestamps. Selective and full history deletion left two and one versions respectively. These experiments never target the application history.
 
+### Native versioning versus manual audit history
+
+Native system versioning, explicit application-managed auditing and trigger-maintained auditing all retained 60,000 versions per full build and preserved tested rollback and deletion-gap semantics. Native committed updates took 29.079 ms versus 24.471 ms for manual and 35.098 ms for trigger auditing. Native full-history scans were faster, but its current scans were slower than both explicit-history models. Ordinary InnoDB retained no history. These single-writer results do not establish a universal winner. See the [audit-history report](results/audit_history_2026-12-06.md) for the workload, raw samples, storage and variability.
+
 ## 7. Automated test coverage
 
 ### First independent Linux verification (historical baseline)
@@ -711,7 +715,7 @@ The [GitHub Actions workflow](.github/workflows/verify.yml) runs the same one-co
 [Workflow run 23](https://github.com/nooor360/wikitime-mariadb-2026/actions/runs/47553279654), commit `ad96778`, passed on Ubuntu 24.04 with both Python 3.12 and 3.13. In each job the workflow:
 
 1. Creates a fresh database, bootstraps twice and runs all 22 tests.
-2. Regenerates the eight archived research reports and their figures and checks that no repository files change.
+2. Regenerates the nine archived research reports and their figures and checks that no repository files change.
 3. Provisions an isolated research schema and executes five live smoke workloads: historical timestamp models, yearly partitions with actual execution plans, compression, concurrent integrity and temporal performance.
 4. Checks that the isolated research schema has no remaining tables, reruns the 22 tests and verifies the checkout is unchanged.
 5. Removes the disposable CI database volume.

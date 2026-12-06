@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="940" viewBox="0 0 1080 940" role="img" aria-labelledby="title desc">
+<title id="title">Audit history: measured latency</title>
+<desc id="desc">Four models compared on synthetic rows; ordinary InnoDB has no historical query support.</desc>
+<rect width="1080" height="940" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#203047">
+<text x="28" y="39" font-size="27" font-weight="bold">Audit history: measured latency</text>
+<text x="28" y="65" font-size="16">10,000 current rows; five updates; three builds per model</text>
+<text x="28" y="105" font-size="19" font-weight="bold">Committed full-table update (ms)</text>
+<text x="28" y="143" font-size="15">Ordinary InnoDB</text>
+<rect x="255" y="125" width="126.583" height="23" fill="#64748b" rx="2"/>
+<text x="391.583" y="142" font-size="15">6.731</text>
+<text x="28" y="177" font-size="15">Manual audit</text>
+<rect x="255" y="159" width="460.164" height="23" fill="#a84e09" rx="2"/>
+<text x="725.164" y="176" font-size="15">24.471</text>
+<text x="28" y="211" font-size="15">Trigger audit</text>
+<rect x="255" y="193" width="660.000" height="23" fill="#8757a0" rx="2"/>
+<text x="925.000" y="210" font-size="15">35.098</text>
+<text x="28" y="245" font-size="15">Native versioning</text>
+<rect x="255" y="227" width="546.817" height="23" fill="#087c83" rx="2"/>
+<text x="811.817" y="244" font-size="15">29.079</text>
+<text x="28" y="299" font-size="19" font-weight="bold">Current aggregate scan (ms)</text>
+<text x="28" y="337" font-size="15">Ordinary InnoDB</text>
+<rect x="255" y="319" width="121.482" height="23" fill="#64748b" rx="2"/>
+<text x="386.482" y="336" font-size="15">0.882</text>
+<text x="28" y="371" font-size="15">Manual audit</text>
+<rect x="255" y="353" width="132.999" height="23" fill="#a84e09" rx="2"/>
+<text x="397.999" y="370" font-size="15">0.966</text>
+<text x="28" y="405" font-size="15">Trigger audit</text>
+<rect x="255" y="387" width="134.482" height="23" fill="#8757a0" rx="2"/>
+<text x="399.482" y="404" font-size="15">0.976</text>
+<text x="28" y="439" font-size="15">Native versioning</text>
+<rect x="255" y="421" width="660.000" height="23" fill="#087c83" rx="2"/>
+<text x="925.000" y="438" font-size="15">4.792</text>
+<text x="28" y="493" font-size="19" font-weight="bold">Full-history aggregate (ms)</text>
+<text x="28" y="531" font-size="15">Ordinary InnoDB</text>
+<text x="255" y="531" font-size="14" fill="#64748b">N/A — no history</text>
+<text x="28" y="565" font-size="15">Manual audit</text>
+<rect x="255" y="547" width="659.453" height="23" fill="#a84e09" rx="2"/>
+<text x="924.453" y="564" font-size="15">7.662</text>
+<text x="28" y="599" font-size="15">Trigger audit</text>
+<rect x="255" y="581" width="660.000" height="23" fill="#8757a0" rx="2"/>
+<text x="925.000" y="598" font-size="15">7.668</text>
+<text x="28" y="633" font-size="15">Native versioning</text>
+<rect x="255" y="615" width="377.404" height="23" fill="#087c83" rx="2"/>
+<text x="642.404" y="632" font-size="15">4.385</text>
+<text x="28" y="687" font-size="19" font-weight="bold">Initial-state AS OF scan (ms)</text>
+<text x="28" y="725" font-size="15">Ordinary InnoDB</text>
+<text x="255" y="725" font-size="14" fill="#64748b">N/A — no history</text>
+<text x="28" y="759" font-size="15">Manual audit</text>
+<rect x="255" y="741" width="510.608" height="23" fill="#a84e09" rx="2"/>
+<text x="775.608" y="758" font-size="15">5.360</text>
+<text x="28" y="793" font-size="15">Trigger audit</text>
+<rect x="255" y="775" width="513.948" height="23" fill="#8757a0" rx="2"/>
+<text x="778.948" y="792" font-size="15">5.395</text>
+<text x="28" y="827" font-size="15">Native versioning</text>
+<rect x="255" y="809" width="660.000" height="23" fill="#087c83" rx="2"/>
+<text x="925.000" y="826" font-size="15">6.928</text>
+<text x="28" y="906" font-size="14">Independent linear scales starting at zero. Median of trial medians; lower is faster.</text>
+<text x="28" y="926" font-size="14">Client round-trip included. Ordinary InnoDB is a no-history reference, not an equivalent alternative.</text>
+</g></svg>

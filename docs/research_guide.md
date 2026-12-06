@@ -47,6 +47,10 @@ See the [history-depth sweep](../results/partition_crossover_2026-12-05.md), [ze
 
 On 72 full-content revisions, both native column compression and explicit SQL compression reduced estimated data/index allocation from 5,648 to 2,576 KiB (54.39%). Median lookups increased from 0.457 ms to 0.574 and 0.607 ms, respectively. All content hashes matched. Native compression retained transparent SQL reads, whereas explicit compression required decoding at retrieval. Native compression is a candidate for storage-sensitive deployments, not an implemented migration. See [compression measurements](../results/compression_2026-12-05.md).
 
+### Native versioning replaces explicit archival logic, not every design choice
+
+Native system versioning, explicit application-managed auditing and trigger-maintained auditing all retained 60,000 versions per full build and preserved tested rollback and deletion-gap semantics. Native committed updates took 29.079 ms versus 24.471 ms for manual and 35.098 ms for trigger auditing. Native full-history scans were faster, but its current scans were slower than both explicit-history models. Ordinary InnoDB retained no history. These single-writer results do not establish a universal winner. See the [audit-history experiment](../results/audit_history_2026-12-06.md).
+
 ### History retention does not replace integrity controls or backups
 
 Directly imported system-time history can overlap. The [overlap probe](../results/temporal_overlap_2026-12-05.md) observed two matches at one system instant. Native application-time `WITHOUT OVERLAPS` rejects conflicting periods in the separate application-time probe. The [two-session experiment](../results/concurrent_integrity_2026-12-05.md) reproduced the check-then-write race in all three unguarded trials; the native constraint and logical-key locking prevented overlaps in all twelve protected full-run cases. Key locking depends on every writer obeying the protocol. These safeguards are not installed on the main application table.
@@ -68,6 +72,7 @@ The following map connects each research question to its implementation and meas
 | Temporal scaling | [Benchmark](../scripts/benchmark_temporal.py) | [Original benchmark](../results/temporal_performance_2026-12-03.md), [history depth](../results/partition_crossover_2026-12-05.md), [zero history](../results/partition_zero_history_2026-12-05.md), [population](../results/partition_population_scaling_2026-12-05.md) |
 | Yearly partitions and actual plans | [Benchmark](../scripts/benchmark_yearly_partitions.py) | [Yearly report](../results/yearly_partitions_2026-12-05.md), [runtime report](../results/runtime_plans_2026-12-05.md) |
 | Compression | [Benchmark](../scripts/benchmark_compression.py) | [Report](../results/compression_2026-12-05.md) |
+| Audit-history alternatives | [Benchmark](../scripts/benchmark_audit_history.py) | [Report](../results/audit_history_2026-12-06.md) |
 | Overlap and concurrency | [Overlap probe](../scripts/overlap_probe.py), [concurrency probe](../scripts/concurrent_integrity.py) | [Overlap report](../results/temporal_overlap_2026-12-05.md), [concurrency report](../results/concurrent_integrity_2026-12-05.md) |
 | Transaction recovery and retention | [SQL 12](../sql/12_transaction_lifecycle.sql), [backup script](../scripts/retention_backup.sh) | [Lifecycle report](../results/transaction_lifecycle_2026-12-05.md), [retention report](../results/retention_backup_2026-12-05.md), [raw transcript](../results/retention_backup_2026-12-05.txt) |
 
@@ -86,7 +91,7 @@ Enter the private loader password. Expected final counts: half-open 1, closed 4,
 | Level | What it establishes | What it does not establish |
 | --- | --- | --- |
 | Application regression suite | 22 snapshot, database and Streamlit checks; fresh setup and repeat bootstrap | Production reliability or all possible UI behavior |
-| Archived evidence regeneration | Eight report generators reproduce committed results; the original benchmark plot script also regenerates its figures from stored samples | A new execution of the full benchmark |
+| Archived evidence regeneration | Nine report generators reproduce committed results; the original benchmark plot script also regenerates its figures from stored samples | A new execution of the full benchmark |
 | Live research smoke runs | Five research families execute on independent Ubuntu CI jobs, with scratch cleanup and application regression checks | Reproduction of all full-scale timings, or CI execution of every manual SQL and backup experiment |
 
 Offline regeneration from the repository root (no database required by the generators):
