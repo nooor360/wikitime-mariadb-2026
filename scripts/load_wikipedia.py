@@ -128,14 +128,17 @@ def main():
 
                     if index + 1 < len(revisions):
 
-                        valid_to = parse_timestamp(
-                            revisions[index + 1]["timestamp"]
+                        valid_to = min(
+                            parse_timestamp(
+                                revisions[index + 1]["timestamp"]
+                            ),
+                            cutoff,
                         )
 
                     else:
                         valid_to = cutoff
 
-                    # A period must have positive duration.
+                    # Skip zero-length and out-of-snapshot periods.
                     if valid_from >= valid_to:
                         zero_length += 1
                         continue

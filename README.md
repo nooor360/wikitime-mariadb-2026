@@ -8,7 +8,7 @@ A project for area 3, "System-versioned tables: history for free" for the [Maria
 
 WikiTime lets a user choose a Wikipedia article and UTC date to view a saved historical revision. It then goes further: a controlled correction shows how the *same* Wikipedia-valid revision can have two different answers depending on **when MariaDB knew about the data**.
 
-The project demonstrates `WITH SYSTEM VERSIONING`, `FOR SYSTEM_TIME ALL`, `FOR SYSTEM_TIME AS OF`, `FOR SYSTEM_TIME FROM ... TO`, `FOR SYSTEM_TIME BETWEEN ... AND`, `PERIOD FOR`, `UPDATE FOR PORTION OF`, and `PARTITION BY SYSTEM_TIME`. It includes pinned source data, thirteen SQL files, a six-page Streamlit workspace, 61 automated tests covering database behavior, snapshot integrity, application behavior, setup and importing, and reports based on actual observed results.
+The project demonstrates `WITH SYSTEM VERSIONING`, `FOR SYSTEM_TIME ALL`, `FOR SYSTEM_TIME AS OF`, `FOR SYSTEM_TIME FROM ... TO`, `FOR SYSTEM_TIME BETWEEN ... AND`, `PERIOD FOR`, `UPDATE FOR PORTION OF`, and `PARTITION BY SYSTEM_TIME`. It includes pinned source data, thirteen SQL files, a six-page Streamlit workspace, 63 automated tests covering database behavior, snapshot integrity, application behavior, setup and importing, and reports based on actual observed results.
 
 ## Start here
 
@@ -275,7 +275,7 @@ The bootstrap creates missing schema, loads the committed Wikipedia JSON snapsho
 python -m unittest discover -s tests -v
 ```
 
-Expected with the expanded suite: **`Ran 61 tests`** followed by **`OK`**. The integration and application tests require a healthy running MariaDB container and configured `.env`.
+Expected with the expanded suite: **`Ran 63 tests`** followed by **`OK`**. The integration and application tests require a healthy running MariaDB container and configured `.env`.
 
 ### E. Launch the interactive time machine
 
@@ -408,7 +408,7 @@ CREATE TABLE IF NOT EXISTS wiki_revisions (
 ) ENGINE=InnoDB WITH SYSTEM VERSIONING;
 ```
 
-The importer gives each revision a **half-open** Wikipedia interval **`[valid_from, valid_to)`**: from the real edit timestamp up to the *next imported* edit timestamp, or to the fixed snapshot cutoff for the last selected revision. Thus adjacent captured periods do not overlap at the boundary. All historical dates in WikiTime are treated as **UTC**.
+The importer gives each revision a **half-open** Wikipedia interval **`[valid_from, valid_to)`**: from the real edit timestamp up to the next edit timestamp or the fixed snapshot cutoff, whichever is earlier. Revisions at or after the exclusive cutoff are not imported. Thus adjacent captured periods do not overlap at the boundary. All historical dates in WikiTime are treated as **UTC**.
 
 For versioned rows, MariaDB additionally maintains `ROW_START` (when the local database began storing that version) and `ROW_END` (when it was superseded). The far-future value `2106-02-07 ...` marks an **active** version, **not** a future Wikipedia edit.
 
@@ -701,7 +701,7 @@ all tests completed successfully.
 
 ### Current test suite
 
-The suite contains **61 automated checks**: 4 snapshot tests, 11 MariaDB integration tests, 7 database-backed Streamlit tests, 17 isolated Streamlit edge-case tests and 22 isolated setup/import tests.
+The suite contains **63 automated checks**: 4 snapshot tests, 11 MariaDB integration tests, 7 database-backed Streamlit tests, 17 isolated Streamlit edge-case tests and 24 isolated setup/import tests.
 
 - [`tests/test_snapshot.py`](tests/test_snapshot.py): exactly six articles and 72 unique, complete, ordered revisions, with positive-duration validity periods.
 - [`tests/test_mariadb_integration.py`](tests/test_mariadb_integration.py): MariaDB versioning and schema exist; database rows match the pinned JSON; validity intervals are contiguous/nonoverlapping; start/end boundaries; two correction viewpoints; source metadata preserved; no lab match outside the revision interval; native interval splitting, four system versions, validity boundaries and inclusive/exclusive system-time ranges.

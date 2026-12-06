@@ -103,6 +103,25 @@ class LoaderTests(unittest.TestCase):
         self.assertEqual([row[0] for row in self.inserted_values()], [1, 3])
         self.assertIn("Zero-length periods skipped: 2", self.output.getvalue())
 
+    def test_future_revisions_cannot_extend_snapshot_cutoff(self):
+        self.snapshot["articles"][0]["revisions"] += [
+            self.revision(4, 5), self.revision(3, 4),
+        ]
+        loader.main()
+        values = self.inserted_values()
+        self.assertEqual([row[0] for row in values], [1, 2])
+        self.assertEqual(values[-1][-2:],
+                         (datetime(2020, 1, 2), datetime(2020, 1, 3)))
+        self.connection.commit.assert_called_once_with()
+
+    def test_no_revisions_at_or_after_exclusive_cutoff_are_inserted(self):
+        self.snapshot["articles"][0]["revisions"] = [
+            self.revision(3, 3), self.revision(4, 4),
+        ]
+        loader.main()
+        self.assertEqual(self.inserted_values(), [])
+        self.connection.commit.assert_called_once_with()
+
     def test_invalid_revision_timestamp_rolls_back(self):
         self.snapshot["articles"][0]["revisions"][0]["timestamp"] = "2020-01-02T00:00:00"
         with self.assertRaisesRegex(ValueError, "timezone"):
