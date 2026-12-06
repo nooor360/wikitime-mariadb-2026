@@ -62,6 +62,9 @@ jobs:
           CREATE DATABASE IF NOT EXISTS wikitimeportionresearch;
           GRANT SELECT, INSERT, UPDATE, CREATE, DROP
           ON wikitimeportionresearch.* TO 'wikitime_loader'@'%';
+          CREATE DATABASE IF NOT EXISTS wikitimeauditresearch;
+          GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, TRIGGER
+          ON wikitimeauditresearch.* TO 'wikitime_loader'@'%';
           SELECT VERSION(), @@GLOBAL.secure_timestamp;
           SQL
 
@@ -108,6 +111,12 @@ jobs:
             --rows 1000 --rounds 2 --trials 1 \
             --repeats 3 --warmups 1
 
+          echo "Native versus explicit audit history"
+          "$python" scripts/benchmark_audit_history.py \
+            --rows 100 --rounds 2 --trials 1 \
+            --repeats 3 --warmups 1 \
+            --output results/ci_audit_history.json
+
           echo "All live research smoke tests passed."
 
       - name: Verify database integrity after research
@@ -116,7 +125,10 @@ jobs:
           set -euo pipefail
           remaining=$(docker compose exec -T db sh -c 'MYSQL_PWD="$MARIADB_ROOT_PASSWORD" exec mariadb -uroot -N -B' <<'SQL'
           SELECT COUNT(*) FROM information_schema.TABLES
-          WHERE TABLE_SCHEMA = 'wikitimeportionresearch';
+          WHERE TABLE_SCHEMA IN (
+            'wikitimeportionresearch',
+            'wikitimeauditresearch'
+          );
           SQL
           )
           test "$remaining" = 0
