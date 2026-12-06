@@ -71,7 +71,7 @@ The following map connects each research question to its implementation and meas
 | Overlap and concurrency | [Overlap probe](../scripts/overlap_probe.py), [concurrency probe](../scripts/concurrent_integrity.py) | [Overlap report](../results/temporal_overlap_2026-12-05.md), [concurrency report](../results/concurrent_integrity_2026-12-05.md) |
 | Transaction recovery and retention | [SQL 12](../sql/12_transaction_lifecycle.sql), [backup script](../scripts/retention_backup.sh) | [Lifecycle report](../results/transaction_lifecycle_2026-12-05.md), [retention report](../results/retention_backup_2026-12-05.md), [raw transcript](../results/retention_backup_2026-12-05.txt) |
 
-For a read-only SQL walkthrough after bootstrap, run from the repository root:
+For a complete beginner walkthrough, see the [SQL tutorial](sql_tutorial.md). To run just the range-query example after bootstrap, use the repository root:
 
 ```bash
 docker compose cp sql/13_system_time_ranges.sql db:/tmp/13_system_time_ranges.sql

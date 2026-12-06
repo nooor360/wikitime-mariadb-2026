@@ -7,7 +7,6 @@ The table is dropped after the probe; successful evidence is saved as JSON.
 import argparse
 import json
 import os
-from datetime import datetime
 from pathlib import Path
 from uuid import uuid4
 

@@ -38,6 +38,7 @@ jobs:
             echo "Verifying $script"
             .venv/bin/python "$script"
           done
+          .venv/bin/python scripts/plot_temporal_benchmark.py
           git diff --exit-code --stat
           if [ -n "$(git status --porcelain)" ]; then
             git status --short
@@ -45,6 +46,12 @@ jobs:
             exit 1
           fi
           echo "All archived research reports reproduced successfully."
+      - name: Execute documented read-only SQL examples
+        shell: bash
+        run: |
+          set -euo pipefail
+          .venv/bin/python scripts/verify_sql_examples.py
+
       - name: Provision isolated CI research schema
         shell: bash
         run: |

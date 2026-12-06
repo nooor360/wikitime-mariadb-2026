@@ -2,7 +2,6 @@
 import argparse
 import json
 from pathlib import Path
-from statistics import median
 
 from report_partition_crossover import (
     MODELS, QUERIES, load, med, nversions, require, validate_stats,

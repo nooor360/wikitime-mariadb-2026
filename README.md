@@ -16,10 +16,19 @@ The project demonstrates `WITH SYSTEM VERSIONING`, `FOR SYSTEM_TIME ALL`, `FOR S
 | --- | --- |
 | Install and run WikiTime | [Quick start](#2-quick-start-reproduce-from-a-fresh-clone) |
 | Explore the two clocks in the app | [Guided demonstration](#3-guided-demonstration-six-workspace-pages) |
-| Run temporal SQL directly | [Copyable SQL](#5-copyable-sql-the-two-clocks) |
+| Learn temporal SQL step by step | [SQL tutorial](docs/sql_tutorial.md) and [copyable SQL](#5-copyable-sql-the-two-clocks) |
 | Understand the research results and design decisions | [Research guide and synthesis](docs/research_guide.md) |
 | Reproduce experiments | [SQL experiment index](#6-actual-experiments-and-findings) and [research evidence map](docs/research_guide.md#evidence-and-reproduction) |
 | Verify the application and research | [Automated verification](#7-automated-test-coverage) |
+
+### Try one historical question
+
+After the [one-command setup](#one-command-setup), open the Article page,
+choose **MariaDB**, and set **November 20, 2026 at 12:00 UTC**.
+The saved revision is **1386178565**, edited by **GreenC bot**.
+Open Correction Lab to see how the same validity date can have different
+answers at two database recording times. The [SQL tutorial](docs/sql_tutorial.md)
+reproduces these questions directly in MariaDB, with expected results.
 
 ## 1. Research questions and the two clocks
 
