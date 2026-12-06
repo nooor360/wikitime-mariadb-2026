@@ -1,0 +1,161 @@
+name: WikiTime selected full-size research replication
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replicate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        workload:
+          - historical-models
+          - yearly-runtime-plans
+          - compression
+          - concurrent-integrity
+          - temporal-baseline
+          - temporal-deep-history
+          - temporal-large-population
+          - audit-history
+    env:
+      COMPOSE_PROJECT_NAME: wikitime_research_ci
+      STREAMLIT_BROWSER_GATHER_USAGE_STATS: 'false'
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Bootstrap isolated MariaDB and run tests
+        run: python scripts/quickstart.py --check
+      - name: Provision research schemas
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_ACTIONS" = true
+          test "$COMPOSE_PROJECT_NAME" = wikitime_research_ci
+          docker compose exec -T db sh -c 'MYSQL_PWD="$MARIADB_ROOT_PASSWORD" exec mariadb -uroot' <<'SQL'
+          CREATE DATABASE IF NOT EXISTS wikitimeportionresearch;
+          GRANT SELECT, INSERT, UPDATE, CREATE, DROP
+          ON wikitimeportionresearch.* TO 'wikitime_loader'@'%';
+          CREATE DATABASE IF NOT EXISTS wikitimeauditresearch;
+          GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, TRIGGER
+          ON wikitimeauditresearch.* TO 'wikitime_loader'@'%';
+          SQL
+      - name: Replicate published full-size workload
+        shell: bash
+        env:
+          WORKLOAD: ${{ matrix.workload }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_ACTIONS" = true
+          test "$COMPOSE_PROJECT_NAME" = wikitime_research_ci
+          python="$GITHUB_WORKSPACE/.venv/bin/python"
+          work=$(mktemp -d "$RUNNER_TEMP/wikitime-full.XXXXXX")
+          evidence="$RUNNER_TEMP/wikitime-evidence"
+          mkdir -p "$evidence"
+          git archive HEAD | tar -x -C "$work"
+          install -m 600 .env "$work/.env"
+          {
+            echo "Commit: $(git rev-parse HEAD)"
+            echo "Run: $GITHUB_RUN_ID / attempt $GITHUB_RUN_ATTEMPT"
+            echo "Workload: $WORKLOAD"
+            date -u
+            uname -a
+            lscpu
+            free -h
+            "$python" --version
+            docker compose exec -T db sh -c 'MYSQL_PWD="$MARIADB_ROOT_PASSWORD" exec mariadb -uroot -N -B' <<'SQL'
+          SELECT VERSION(), @@innodb_buffer_pool_size, @@GLOBAL.secure_timestamp;
+          SQL
+          } > "$evidence/environment.txt"
+          cd "$work"
+          export WIKITIME_DB_PORT=3307
+          case "$WORKLOAD" in
+            historical-models)
+              "$python" scripts/benchmark_historical_models.py --trials 3 --repeats 5 \
+                --output "$evidence/historical_models.json"
+              ;;
+            yearly-runtime-plans)
+              "$python" scripts/benchmark_yearly_partitions.py \
+                --input data/wiki_extended_metadata.json.gz --trials 3 --repeats 10 \
+                --runtime-plans --output "$evidence/yearly_runtime_plans.json"
+              ;;
+            compression)
+              "$python" scripts/benchmark_compression.py --trials 3 --repeats 10 \
+                --output "$evidence/compression.json"
+              ;;
+            concurrent-integrity)
+              "$python" scripts/concurrent_integrity.py --trials 3 \
+                --output "$evidence/concurrent_integrity.json"
+              ;;
+            audit-history)
+              "$python" scripts/benchmark_audit_history.py \
+                --rows 10000 --rounds 5 --trials 3 --repeats 20 --warmups 3 \
+                --output "$evidence/audit_history.json"
+              ;;
+            temporal-baseline|temporal-deep-history|temporal-large-population)
+              case "$WORKLOAD" in
+                temporal-baseline) rows=10000; rounds=10 ;;
+                temporal-deep-history) rows=10000; rounds=30 ;;
+                temporal-large-population) rows=100000; rounds=4 ;;
+              esac
+              "$python" scripts/benchmark_temporal.py --rows "$rows" --rounds "$rounds" \
+                --trials 3 --repeats 20 --warmups 3
+              found=0
+              for path in results/temporal_benchmark_*.json; do
+                if [ ! -e "$GITHUB_WORKSPACE/$path" ]; then
+                  cp "$path" "$evidence/"
+                  found=$((found + 1))
+                fi
+              done
+              test "$found" = 1
+              ;;
+            *) echo "Unknown workload: $WORKLOAD"; exit 1 ;;
+          esac
+          "$python" - "$evidence" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+          paths = list(Path(sys.argv[1]).glob('*.json'))
+          assert len(paths) == 1, paths
+          for path in paths:
+              with path.open(encoding='utf-8') as file:
+                  json.load(file)
+              print(f'PASS: parseable raw evidence: {path.name}')
+          PY
+      - name: Verify scratch cleanup and application integrity
+        shell: bash
+        run: |
+          set -euo pipefail
+          remaining=$(docker compose exec -T db sh -c 'MYSQL_PWD="$MARIADB_ROOT_PASSWORD" exec mariadb -uroot -N -B' <<'SQL'
+          SELECT COUNT(*) FROM information_schema.TABLES
+          WHERE TABLE_SCHEMA IN ('wikitimeportionresearch', 'wikitimeauditresearch')
+             OR (TABLE_SCHEMA = 'wikitime' AND LEFT(TABLE_NAME, 9) = 'wt_bench_');
+          SQL
+          )
+          test "$remaining" = 0
+          .venv/bin/python -m unittest discover -s tests -v
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
+      - name: Upload independent raw measurements
+        uses: actions/upload-artifact@v6
+        with:
+          name: linux-${{ matrix.workload }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/wikitime-evidence/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Clean up disposable CI database
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_ACTIONS" = true
+          test "$COMPOSE_PROJECT_NAME" = wikitime_research_ci
+          if [ -f .env ]; then
+            docker compose down --volumes
+          fi
