@@ -80,7 +80,8 @@ For a complete beginner walkthrough, see the [SQL tutorial](sql_tutorial.md). To
 
 ```bash
 docker compose cp sql/13_system_time_ranges.sql db:/tmp/13_system_time_ranges.sql
-docker compose exec db mariadb -u wikitime_loader -p --abort-source-on-error \
+docker compose exec db mariadb --protocol=TCP -h 127.0.0.1 \
+  -u wikitime_loader -p --abort-source-on-error \
   -e "SOURCE /tmp/13_system_time_ranges.sql"
 ```
 
@@ -92,7 +93,9 @@ Enter the private loader password. Expected final counts: half-open 1, closed 4,
 | --- | --- | --- |
 | Application regression suite | 61 snapshot, database, Streamlit and setup/import checks (including 17 isolated UI edge-case tests and 22 isolated setup/import tests); fresh setup and repeat bootstrap | Production reliability or all possible UI behavior |
 | Archived evidence regeneration | Nine report generators reproduce committed results; the original benchmark plot script also regenerates its figures from stored samples | A new execution of the full benchmark |
-| Live research smoke runs | Six research families execute on independent Ubuntu CI jobs, with scratch cleanup and application regression checks | Reproduction of all full-scale timings, or CI execution of every manual SQL and backup experiment |
+| Live research smoke runs | Six research families execute on independent Ubuntu CI jobs, with scratch cleanup and application regression checks | Reproduction of all full-scale timings, or production reliability |
+
+In addition to these three levels, the [selected full-size replication workflow](../.github/workflows/research-replication.yml) repeats eight published workload configurations on independent Linux runners. It uploads raw JSON and environment details. The standard verification workflow includes a separate standalone-probe step for native interval splitting, overlap, transaction lifecycle and retention/backup restoration. Consult the corresponding run logs for results; a workflow definition alone does not establish a successful execution.
 
 Offline regeneration from the repository root (no database required by the generators):
 

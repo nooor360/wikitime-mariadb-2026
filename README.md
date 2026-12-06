@@ -8,7 +8,7 @@ A project for area 3, "System-versioned tables: history for free" for the [Maria
 
 WikiTime lets a user choose a Wikipedia article and UTC date to view a saved historical revision. It then goes further: a controlled correction shows how the *same* Wikipedia-valid revision can have two different answers depending on **when MariaDB knew about the data**.
 
-The project demonstrates `WITH SYSTEM VERSIONING`, `FOR SYSTEM_TIME ALL`, `FOR SYSTEM_TIME AS OF`, `FOR SYSTEM_TIME FROM ... TO`, `FOR SYSTEM_TIME BETWEEN ... AND`, `PERIOD FOR`, `UPDATE FOR PORTION OF`, and `PARTITION BY SYSTEM_TIME`. It includes pinned source data, thirteen SQL files, a six-page Streamlit workspace, fifteen database/snapshot tests, twenty-four application-level tests, and reports based on actual observed results.
+The project demonstrates `WITH SYSTEM VERSIONING`, `FOR SYSTEM_TIME ALL`, `FOR SYSTEM_TIME AS OF`, `FOR SYSTEM_TIME FROM ... TO`, `FOR SYSTEM_TIME BETWEEN ... AND`, `PERIOD FOR`, `UPDATE FOR PORTION OF`, and `PARTITION BY SYSTEM_TIME`. It includes pinned source data, thirteen SQL files, a six-page Streamlit workspace, 61 automated tests covering database behavior, snapshot integrity, application behavior, setup and importing, and reports based on actual observed results.
 
 ## Start here
 
@@ -739,7 +739,7 @@ COVERAGE_FILE="$coverage_dir/.coverage" python -m coverage report \
 
 The CI workflow enforces a 95% combined application coverage floor after the live research checks. This is a regression guard, not an assignment grading threshold.
 
-### Independent research verification (December 5)
+### Independent research verification (December 5–6)
 
 [Workflow run 23](https://github.com/nooor360/wikitime-mariadb-2026/actions/runs/47553279654), commit `ad96778`, passed on Ubuntu 24.04 with both Python 3.12 and 3.13. In each job the workflow:
 
@@ -750,6 +750,12 @@ The CI workflow enforces a 95% combined application coverage floor after the liv
 5. Removes the disposable CI database volume.
 
 [Workflow run 27](https://github.com/nooor360/wikitime-mariadb-2026/actions/runs/47592067060), commit `b5ec04d`, subsequently passed on both Python versions with nine report generators, the original plot generator, four executable SQL examples and six live research workloads, including native versus explicit audit history. This verifies that the research programs run independently on Linux and that their archived reports reproduce deterministically. The full-size timing results remain the recorded local experiments; smoke workloads are not a replication of their full-scale performance distributions. The [research guide](docs/research_guide.md#three-levels-of-verification) explains the distinction.
+
+[Workflow run 28](https://github.com/nooor360/wikitime-mariadb-2026/actions/runs/47657636056), commit `e0abc97`, added the application coverage gate and passed both Python jobs. The subsequent 61-test setup/import expansion passed locally on both database instances and in the standard verification workflow (run 29, commit `453f031`).
+
+Selected full-size workloads can be repeated independently using the [research replication workflow](.github/workflows/research-replication.yml). It runs eight configurations on disposable Linux runners and saves raw measurements and environment details as separate artifacts. See the [workflow page](https://github.com/nooor360/wikitime-mariadb-2026/actions/workflows/research-replication.yml). These new measurements are distinct from the original local evidence; results must be compared by workload rather than assumed to match exactly.
+
+The standard verification workflow also includes a separate step for the native portion and overlap probes, transaction lifecycle and history-aware backup/retention experiment, using isolated research tables and disposable CI schemas. Consult the current run logs for their outcomes.
 
 ### Earlier Python compatibility verification (19-test baseline)
 
@@ -803,7 +809,7 @@ Without system versioning, a developer would typically use **application-written
 4. **Retention/partitioning:** current/history partitions can aid access and administration; they do not automatically cap storage. Purging history destroys evidence. Normal setup and the application never purge history; the isolated retention experiment deliberately purges synthetic research rows and tests restoration.
 5. **Current-version sentinel:** MariaDB's far-future `ROW_END` marks an open-ended *system* version, not a future Wikipedia action.
 6. **Versioning modes:** these labs use ordinary timestamp-based system versioning; transaction-precise versioning and its incompatibility with `PARTITION BY SYSTEM_TIME` are not implemented here.
-7. **Scope of validation:** independent Linux CI verifies setup, application tests, deterministic report regeneration and six live research smoke workloads. Full-scale performance measurements use one local machine; CI does not replicate those full-scale timing distributions. No formal security audit or production concurrency test has been completed.
+7. **Scope of validation:** independent Linux CI verifies setup, application tests, deterministic report regeneration and six live research smoke workloads. The original full-scale performance measurements use one local machine; the separate, manually triggered replication workflow repeats selected workloads on Linux. Exact timings remain environment-dependent. No formal security audit or production concurrency test has been completed.
 8. **Live Wikipedia may change:** future API fetches can differ if edits are suppressed or removed. The committed snapshot is the reproducible baseline; content requires contributor attribution.
 9. **Write integrity:** the main application reads a fixed snapshot and its tests verify non-overlapping intervals. The main table does not enforce `WITHOUT OVERLAPS`; the overlap and concurrency safeguards are separate research experiments. An editable multi-writer version would need a deliberately enforced integrity policy.
 
@@ -829,13 +835,13 @@ For detailed evidence and caveats, read the [temporal limitations](results/tempo
 WikiTime/
 ├── README.md, CONTRIBUTING.md, LICENSE
 ├── compose.yaml, .env.example, requirements.txt
-├── .github/workflows/verify.yml  # Python 3.12/3.13 CI matrix
+├── .github/workflows/          # Python 3.12/3.13 CI and full-size replication
 ├── app.py, .streamlit/config.toml
 ├── data/                       # Two pinned datasets and attribution
 ├── docs/                       # Research synthesis, lab guides, figures and screenshots
 ├── scripts/                    # Setup, retrieval, benchmarks and reporting
 ├── sql/                        # Thirteen numbered SQL experiments and examples
-├── tests/                      # Snapshot, MariaDB and Streamlit checks
+├── tests/                      # Snapshot, MariaDB, Streamlit and setup/import checks
 └── results/                    # Reports, raw samples and retention transcript
 ```
 
@@ -857,7 +863,7 @@ These directions extend the completed experiments rather than repeat them.
 
 | Direction | Question and success criterion |
 | --- | --- |
-| Full-scale independent replication | Repeat the full benchmarks on another machine and compare trial distributions; Linux CI already executes smoke workloads. |
+| Full-scale independent replication | Extend selected independent Linux replications to the remaining workloads and compare trial distributions across additional environments. |
 | Workload scaling | Extend the completed population and history-depth sweeps into a factorial design varying payload size, history and population; include mixed reads/writes and controlled cache conditions. |
 | Concurrent integrity | Extend the completed two-session overlap experiments to additional isolation levels, multi-writer schedules, deadlocks and throughput; evaluate a safe enforcement policy for an editable application. |
 | Recovery scope | Extend the synthetic retention and restore checks to larger backups, recovery time and failure scenarios in disposable environments. |

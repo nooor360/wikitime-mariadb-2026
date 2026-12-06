@@ -10,8 +10,8 @@
 From the repository root, with the primary container running and the isolated research schema already provisioned:
 
 ```bash
-docker cp sql/12_transaction_lifecycle.sql wikitime-db-1:/tmp/12_transaction_lifecycle.sql
-docker exec -it wikitime-db-1 mariadb -u root -p --abort-source-on-error \
+docker compose cp sql/12_transaction_lifecycle.sql db:/tmp/12_transaction_lifecycle.sql
+docker compose exec db mariadb -u root -p --abort-source-on-error \
   -e "SOURCE /tmp/12_transaction_lifecycle.sql"
 ```
 

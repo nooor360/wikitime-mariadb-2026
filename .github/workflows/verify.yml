@@ -119,6 +119,25 @@ jobs:
 
           echo "All live research smoke tests passed."
 
+      - name: Execute standalone temporal and recovery experiments
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_ACTIONS" = true
+          test "$COMPOSE_PROJECT_NAME" = wikitime_ci
+          evidence=$(mktemp -d "$RUNNER_TEMP/wikitime-probes.XXXXXX")
+          export WIKITIME_DB_PORT=3307
+          .venv/bin/python scripts/portion_probe.py \
+            --database wikitimeportionresearch --output "$evidence/portion.json"
+          .venv/bin/python scripts/overlap_probe.py \
+            --output "$evidence/overlap.json"
+
+          docker compose cp sql/12_transaction_lifecycle.sql db:/tmp/wikitime_lifecycle.sql
+          docker compose exec -T db sh -c 'MYSQL_PWD="$MARIADB_ROOT_PASSWORD" exec mariadb -uroot --batch --abort-source-on-error -e "SOURCE /tmp/wikitime_lifecycle.sql"'
+
+          docker compose cp scripts/retention_backup.sh db:/tmp/wikitime_retention_backup.sh
+          docker compose exec -T db bash -c 'printf "%s\n" "$MARIADB_ROOT_PASSWORD" | bash /tmp/wikitime_retention_backup.sh'
+
       - name: Verify database integrity after research
         shell: bash
         run: |
@@ -128,10 +147,17 @@ jobs:
           WHERE TABLE_SCHEMA IN (
             'wikitimeportionresearch',
             'wikitimeauditresearch'
-          );
+          ) OR (TABLE_SCHEMA = 'wikitime' AND LEFT(TABLE_NAME, 9) = 'wt_bench_')
+            OR LEFT(TABLE_SCHEMA, 10) = 'wt_backup_';
           SQL
           )
           test "$remaining" = 0
+          schemas=$(docker compose exec -T db sh -c 'MYSQL_PWD="$MARIADB_ROOT_PASSWORD" exec mariadb -uroot -N -B' <<'SQL'
+          SELECT COUNT(*) FROM information_schema.SCHEMATA
+          WHERE LEFT(SCHEMA_NAME, 10) = 'wt_backup_';
+          SQL
+          )
+          test "$schemas" = 0
 
           .venv/bin/python -m pip install coverage==7.18.0
           export COVERAGE_FILE="$RUNNER_TEMP/wikitime.coverage"
